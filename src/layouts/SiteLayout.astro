@@ -36,6 +36,7 @@ interface Props {
   structuredData?: Record<string, unknown>[];
   locale?: Locale;
   alternates?: AlternateLink[];
+  noindex?: boolean;
 }
 
 const {
@@ -46,6 +47,7 @@ const {
   structuredData = [],
   locale = "en",
   alternates = [],
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = "https://typeittestit.com";
@@ -59,7 +61,7 @@ const themeMap = Object.fromEntries(
   THEMES.map((theme) => [theme.id, { type: theme.type, variables: theme.variables }])
 );
 
-const isPrivatePage = pageKey === "account";
+const isPrivatePage = pageKey === "account" || noindex;
 const robotsContent = isPrivatePage
   ? "noindex, follow"
   : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";

@@ -1,0 +1,19 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+
+const title = "Page not found | GOATTYPE";
+const description = "This page does not exist. Go back to the GOATTYPE typing test.";
+---
+<SiteLayout title={title} description={description} noindex={true}>
+  <div class="relative min-h-screen">
+    <Header client:load />
+    <main style="max-width:40rem;margin:0 auto;padding:6rem 1.5rem;text-align:center">
+      <h1 style="font-size:2.5rem;font-weight:700">404</h1>
+      <p style="margin-top:1rem">This page does not exist.</p>
+      <p style="margin-top:1.5rem"><a href="/" style="text-decoration:underline">Back to the typing test</a></p>
+    </main>
+    <Footer />
+  </div>
+</SiteLayout>
