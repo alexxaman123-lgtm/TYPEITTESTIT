@@ -1,4 +1,3 @@
-import { GOAT_FACE_PATH } from "./GoatMark";
 import { useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 
 // The arc is inset from the SVG edges so the entire runner stays on-screen.
@@ -76,21 +75,33 @@ function solveJoint(
   };
 }
 
-/** Rounded limb, with endpoints driven by the unchanged two-bone IK. */
-function setLimb(el: SVGPathElement | null, a: Vec, b: Vec, width: number) {
+/** Tapered limb: a capsule that narrows from wa at a to wb at b, so thigh,
+    cannon bone and joints read as anatomy instead of a stick. */
+function setLimb(el: SVGPathElement | null, a: Vec, b: Vec, wa: number, wb: number) {
   if (!el) return;
-  el.setAttribute("d", `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} L ${b.x.toFixed(2)} ${b.y.toFixed(2)}`);
-  el.setAttribute("stroke-width", width.toString());
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 0.0001;
+  const nx = (-dy / len) * 0.5;
+  const ny = (dx / len) * 0.5;
+  const p = (x: number, y: number) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+  const ra = wa / 2;
+  const rb = wb / 2;
+  el.setAttribute(
+    "d",
+    `M ${p(a.x + nx * wa, a.y + ny * wa)} L ${p(b.x + nx * wb, b.y + ny * wb)} A ${rb.toFixed(2)} ${rb.toFixed(2)} 0 0 0 ${p(b.x - nx * wb, b.y - ny * wb)} L ${p(a.x - nx * wa, a.y - ny * wa)} A ${ra.toFixed(2)} ${ra.toFixed(2)} 0 0 0 ${p(a.x + nx * wa, a.y + ny * wa)} Z`,
+  );
 }
 
 /** Compact hoof sitting on the ground at the hoof point.
     The first point stays the exact hoof position (used by verification). */
 function setHoofBox(el: SVGPolygonElement | null, hoof: Vec) {
   if (!el) return;
-  const front = hoof.x + FWD * 5.6;
+  const toe = hoof.x + FWD * 4.6;
+  const heel = hoof.x + FWD * -0.6;
   el.setAttribute(
     "points",
-    `${hoof.x.toFixed(2)},${hoof.y.toFixed(2)} ${front.toFixed(2)},${hoof.y.toFixed(2)} ${front.toFixed(2)},${(hoof.y - 3.4).toFixed(2)} ${hoof.x.toFixed(2)},${(hoof.y - 3.4).toFixed(2)}`,
+    `${hoof.x.toFixed(2)},${hoof.y.toFixed(2)} ${toe.toFixed(2)},${hoof.y.toFixed(2)} ${(toe - FWD * 0.9).toFixed(2)},${(hoof.y - 3.6).toFixed(2)} ${heel.toFixed(2)},${(hoof.y - 3.6).toFixed(2)}`,
   );
 }
 
@@ -265,10 +276,11 @@ export default function TypingArcRunner({
       // Head: up and eager while running; dips down curiously when idle.
       if (headRef.current) {
         const headBob = move * Math.sin(phase * 2 + 0.6) * 0.7 + kick * 0.9;
-        const tilt = lerp(6, -4 - 3 * intensity, move) + kick * 1.4;
+        // Positive tilt raises the muzzle: head low when idle, up when running.
+        const tilt = lerp(-9, 4 + 3 * intensity, move) - kick * 1.4;
         headRef.current.setAttribute(
           "transform",
-          `translate(-11 ${(-36 + headBob).toFixed(2)}) rotate(${tilt.toFixed(2)} 0 0)`,
+          `translate(-24 ${(-47 + headBob).toFixed(2)}) rotate(${(-tilt).toFixed(2)} 0 0)`,
         );
       }
       // Blink: a soft 200ms blink every ~4.3s (ported detail).
@@ -279,7 +291,7 @@ export default function TypingArcRunner({
         const scaleY = 1 - 0.88 * blinkAmt;
         eyeRef.current.setAttribute(
           "transform",
-          `translate(-14.8 -17.2) scale(1 ${scaleY.toFixed(3)}) translate(14.8 17.2)`,
+          `translate(-7 0.2) scale(1 ${scaleY.toFixed(3)}) translate(7 -0.2)`,
         );
       }
       // Tail: lazy sway when idle, happy wagging while moving.
@@ -311,9 +323,10 @@ export default function TypingArcRunner({
             hopLift,
         };
         const joint = solveJoint(attach, hoof, UPPER_LEG, LOWER_LEG, cfg.pole);
-        setLimb(upperRefs.current[i], attach, joint, 3.4);
+        const hind = cfg.pole === -1;
+        setLimb(upperRefs.current[i], attach, joint, hind ? 7.2 : 5.6, hind ? 3.4 : 3.1);
         // End the rounded shank inside the hoof, not below the ground.
-        setLimb(lowerRefs.current[i], joint, { x: hoof.x, y: hoof.y - 1.2 }, 2.5);
+        setLimb(lowerRefs.current[i], joint, { x: hoof.x, y: hoof.y - 2.4 }, hind ? 3.2 : 3, 2.1);
         setHoofBox(hoofRefs.current[i], hoof);
       });
 
@@ -597,29 +610,28 @@ export default function TypingArcRunner({
         <g ref={bodyRef}>
           {/* A short, upturned goat tail, not a stack of voxel cubes. */}
           <g ref={tailRef} transform="translate(14 -43)">
-            <path className="focus-arc-runner-head" d="M -2 4 C 2 2 4 -2 3 -8 C 8 -6 8 1 3 6 Z" />
+            <path className="goat-body" d="M -2 4 C 2 2 4 -2 3 -8 C 8 -6 8 1 3 6 Z" />
           </g>
-          {/* Rounded ribcage, tucked belly, soft haunch and raised chest.
-              The footprint and leg attachment points are unchanged. */}
-          <path className="focus-arc-runner-head" d="M -14 -39 C -12 -46 -5 -47 4 -45 C 12 -45 17 -40 17 -34 C 18 -27 12 -22 6 -22 L -5 -22 C -12 -23 -16 -28 -16 -34 Z" />
-          {/* The neck grows into the head instead of a box sitting on a box. */}
-          <path className="focus-arc-runner-coat" d="M -15 -25 C -22 -28 -24 -38 -21 -45 Q -18 -50 -13 -47 C -9 -42 -9 -35 -4 -29 Q -8 -24 -15 -25 Z" />
-          {/* Exact header face, with its splayed ears, swept horns, tapered
-              muzzle and beard. A small three-quarter presentation lets the
-              familiar face stay readable while the body travels left. */}
-          <g ref={headRef} transform="translate(-11 -36)">
-            <g transform="translate(-31 -34) scale(0.09)">
-              {/* Fill the face inside the logo outline, keeping its actual
-                  horns, ears, muzzle and beard rather than a hollow badge. */}
-              <path className="focus-arc-runner-coat" d="M 122 106 Q 180 84 238 106 L 251 151 Q 264 175 264 200 Q 264 223 244 257 L 229 285 L 219 324 L 207 338 L 181 391 L 155 338 L 142 324 L 130 285 L 111 250 Q 96 222 97 195 Q 96 173 110 151 Z" />
-              <path className="focus-arc-runner-face" d={GOAT_FACE_PATH} />
-              <path className="focus-arc-runner-dark" d={GOAT_FACE_PATH.split(" M ").slice(0, 2).join(" M ")} />
-            </g>
-            {/* Bright, rounded eyes add warmth without changing the logo's
-                silhouette. The existing blink clock animates both together. */}
+          {/* Barrel, withers to rump, with a deeper chest and tucked flank. */}
+          <path className="goat-body" d="M -13 -43 C -6 -46 6 -45 13 -44 C 17 -43 19 -38 17 -33 C 16 -28 12 -25 8 -25 C 2 -23 -6 -23 -11 -25 C -15 -27 -17 -33 -16 -37 C -16 -40 -15 -42 -13 -43 Z" />
+          {/* Neck rising from the withers to the head. */}
+          <path className="goat-body" d="M -10 -44 C -14 -48 -19 -50 -24 -50 L -26 -42 C -22 -38 -17 -33 -14 -30 Z" />
+          {/* Quiet anatomy: shoulder, haunch and belly shading. */}
+          <path className="goat-shade" d="M -6 -40 C -2 -36 -2 -30 -6 -26 C -9 -30 -9 -36 -6 -40 Z" />
+          <path className="goat-shade" d="M 9 -40 C 14 -38 15 -31 11 -26 C 8 -30 7 -36 9 -40 Z" />
+          <path className="goat-shade" d="M -11 -25 C -6 -23 2 -23 8 -25 C 3 -22 -6 -22 -11 -25 Z" />
+          {/* Side-profile head, facing the direction of travel (left):
+              swept-back horn, ear, tapered muzzle and beard from the logo. */}
+          <g ref={headRef} transform="translate(-24 -47)">
+            <path className="goat-horn" d="M -1 -3 C 0 -10 6 -14 12 -12 C 7 -10 4 -6 3 -1 Z" />
+            <path className="goat-body" d="M 3 -1 C -2 -4 -8 -3 -11 1 C -14 3 -17 6 -16 9 C -15 11 -12 11 -10 10 C -7 9 -4 8 -1 7 C 2 6 5 3 3 -1 Z" />
+            <path className="goat-body" d="M 1 0 C 5 -2 10 0 12 3 C 8 4 3 4 0 2 Z" />
+            <path className="goat-shade" d="M 1 1 C 5 0 8 1 10 3 C 7 3 3 3 1 2 Z" />
+            <path className="goat-body" d="M -11 9 C -11 12 -10.5 14.5 -9 16.5 C -8 14 -7.5 11.5 -7.5 9 Z" />
+            <ellipse className="goat-detail" cx="-15.4" cy="6.4" rx="0.8" ry="0.6" />
+            <path className="goat-detail-line" d="M -16 10 C -14 10.4 -12 10.4 -10 9.6" />
             <g ref={eyeRef}>
-              <ellipse className="focus-arc-runner-dark" cx="-21" cy="-17.2" rx="1.1" ry="1.4" />
-              <ellipse className="focus-arc-runner-dark" cx="-8.6" cy="-17.2" rx="1.1" ry="1.4" />
+              <ellipse className="goat-detail" cx="-7" cy="0.2" rx="1.3" ry="1.5" />
             </g>
           </g>
         </g>

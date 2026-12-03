@@ -374,32 +374,41 @@ a.bg-primary::after {
   pointer-events: none;
   transition: opacity 120ms ease-out;
 }
-/* Single restrained tone: a pale tint of the theme's primary colour, with the
-   face drawn as negative space in the canvas colour. No gradients or glows. */
+/* The goat follows the active theme: body in the theme accent, with darker
+   mixes of the same colour for horns, shading and facial details. */
 .focus-arc-runner {
-  --runner-tone: color-mix(in srgb, var(--app-accent, var(--color-accent)) 14%, #f4efe9);
+  --goat-tone: color-mix(in srgb, var(--app-accent, var(--color-accent)) 94%, white);
+  --goat-dark: color-mix(in srgb, var(--app-accent, var(--color-accent)) 38%, black);
+  --goat-horn: color-mix(in srgb, var(--app-accent, var(--color-accent)) 62%, black);
 }
-.focus-arc-runner-head,
-.focus-arc-runner-coat {
-  fill: var(--runner-tone);
-  stroke: none;
-}
+.goat-body,
 .focus-arc-runner-limb {
-  fill: none;
-  stroke: var(--runner-tone);
-  stroke-linecap: round;
+  fill: var(--goat-tone);
+  stroke: var(--goat-tone);
+  stroke-width: 0.6;
   stroke-linejoin: round;
 }
-.focus-arc-runner-face {
-  fill: color-mix(in srgb, var(--app-canvas, #000) 70%, var(--runner-tone));
+.goat-shade {
+  fill: var(--goat-dark);
+  opacity: 0.16;
   stroke: none;
 }
-.focus-arc-runner-dark {
-  fill: color-mix(in srgb, var(--app-canvas, #000) 88%, var(--runner-tone));
-  stroke: none;
+.goat-horn {
+  fill: var(--goat-horn);
+  stroke: var(--goat-horn);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
 }
+.goat-detail,
 .focus-arc-runner-foot {
+  fill: var(--goat-dark);
   stroke: none;
+}
+.goat-detail-line {
+  fill: none;
+  stroke: var(--goat-dark);
+  stroke-width: 0.6;
+  stroke-linecap: round;
 }
 @media (prefers-reduced-motion: reduce) {
   .focus-arc-runner {
