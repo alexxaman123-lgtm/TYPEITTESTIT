@@ -1,0 +1,93 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+
+const title = "Typing Test Online: How It Works and How to Score Higher";
+const description = "How an online typing test measures WPM and accuracy, what counts as an error, and practical ways to raise your score. Try a free typing test with no signup.";
+const canonicalPath = "/blog/typing-test-online/";
+const siteUrl = "https://typeittestit.com";
+const readingTime = 7;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    author: { "@type": "Organization", name: "GOATTYPE" },
+    publisher: { "@type": "Organization", name: "GOATTYPE" },
+    mainEntityOfPage: siteUrl + canonicalPath,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [{"@type": "Question", "name": "Is the GOATTYPE typing test free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The typing test is free to use and needs no signup. You can choose 1, 2, 3 or 5 minute tests."}}, {"@type": "Question", "name": "How is WPM calculated in a typing test?", "acceptedAnswer": {"@type": "Answer", "text": "WPM is the number of characters typed divided by five, divided by the time in minutes. Net WPM also subtracts uncorrected errors."}}, {"@type": "Question", "name": "What is a good typing test score?", "acceptedAnswer": {"@type": "Answer", "text": "Many people type around 40 WPM. Office roles often ask for 40 to 60 WPM. See our benchmarks guide for ranges by age and skill level."}}, {"@type": "Question", "name": "Can I take a typing test in another language?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GOATTYPE offers practice text in 13 languages, so you can test in the language you actually write in."}}],
+  },
+];
+---
+<SiteLayout title={title} description={description} canonicalPath={canonicalPath} structuredData={structuredData}>
+  <div class="relative min-h-screen">
+    <Header client:load />
+    <main>
+      <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-label text-accent">Guide</p>
+          <span class="font-caption text-text-faint" aria-hidden="true">·</span>
+          <p class="font-caption text-text-faint">{readingTime} min read</p>
+        </div>
+        <h1 class="mt-3 font-heading-3 text-ink">Typing Test Online: How It Works and How to Score Higher</h1>
+        <p class="mt-6 font-body text-text-muted">A typing test online gives you a short passage, starts a timer when you press the first key, and reports your speed in words per minute (WPM), your accuracy and your errors. This guide explains exactly how those numbers are calculated and what to change to score higher on your next free typing test.</p>
+
+        <div class="mt-8 rounded-[24px] border border-hairline bg-canvas p-6 text-center shadow-sm">
+          <a href="/" class="inline-block rounded-full bg-accent px-6 py-3 font-link text-canvas">Start the typing test</a>
+        </div>
+
+        <h2 class="mt-10 font-heading-4 text-ink">How a typing test measures your speed</h2>
+        <p class="mt-3 font-body text-text-muted">Most online typing tests count a "word" as five characters, including spaces. Your gross WPM is the characters you typed divided by five, divided by the minutes elapsed. Net WPM subtracts uncorrected errors. GOATTYPE shows WPM, accuracy and errors together so you can see the trade-off between speed and care.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">What counts as an error</h2>
+        <p class="mt-3 font-body text-text-muted">An error is any character that does not match the passage when the test ends or when you move on. Fixing a mistake with backspace costs time but not accuracy, while leaving it in lowers accuracy. This is why a slightly slower, cleaner run often gives a higher net WPM than a fast, messy one.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Choosing the right test length</h2>
+        <p class="mt-3 font-body text-text-muted">A 1 minute typing test is quick and good for tracking day-to-day progress. 2, 3 and 5 minute tests show how well you hold your speed as your hands tire, which is closer to real work such as data entry or writing. Pick one length and stick to it when comparing results.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Ways to raise your score</h2>
+        <p class="mt-3 font-body text-text-muted">Keep your eyes on the text, not the keyboard. Return to the home row after each word. Slow down until your accuracy is above 95 percent, then build speed back up. Warm up with an easy test before a serious attempt. Review your errors after each run and practise the letters that keep appearing.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Is a typing test the same as typing practice</h2>
+        <p class="mt-3 font-body text-text-muted">A test measures where you are. Practice changes it. Use the timed test to set a baseline, then spend most of your time on short focused sessions, and retest weekly. Our guides on touch typing for beginners and on increasing typing speed give a step-by-step plan.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Frequently asked questions</h2>
+        <div class="mt-6 flex flex-col gap-5">
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">Is the GOATTYPE typing test free?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Yes. The typing test is free to use and needs no signup. You can choose 1, 2, 3 or 5 minute tests.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">How is WPM calculated in a typing test?</p>
+            <p class="mt-2 font-body-sm text-text-muted">WPM is the number of characters typed divided by five, divided by the time in minutes. Net WPM also subtracts uncorrected errors.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">What is a good typing test score?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Many people type around 40 WPM. Office roles often ask for 40 to 60 WPM. See our benchmarks guide for ranges by age and skill level.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">Can I take a typing test in another language?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Yes. GOATTYPE offers practice text in 13 languages, so you can test in the language you actually write in.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Keep reading</h2>
+        <ul class="mt-3 list-disc pl-6 font-body text-text-muted">
+          <li><a href="/blog/good-typing-speed-benchmarks/" class="text-accent underline">What's a good typing speed? WPM benchmarks</a></li>
+          <li><a href="/blog/how-to-increase-typing-speed/" class="text-accent underline">How to increase your typing speed</a></li>
+          <li><a href="/keyboard-test/" class="text-accent underline">Check your keyboard with the keyboard tester</a></li>
+        </ul>
+      </article>
+    </main>
+    <Footer />
+  </div>
+</SiteLayout>

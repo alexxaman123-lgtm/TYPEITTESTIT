@@ -1,0 +1,89 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+
+const title = "1 Minute Typing Test: Average Scores and Tips to Improve";
+const description = "Take a 1 minute typing test and learn what a good score is, how the one minute format works, and quick tips to raise your WPM and accuracy.";
+const canonicalPath = "/blog/1-minute-typing-test/";
+const siteUrl = "https://typeittestit.com";
+const readingTime = 5;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    author: { "@type": "Organization", name: "GOATTYPE" },
+    publisher: { "@type": "Organization", name: "GOATTYPE" },
+    mainEntityOfPage: siteUrl + canonicalPath,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [{"@type": "Question", "name": "How do I take a 1 minute typing test?", "acceptedAnswer": {"@type": "Answer", "text": "Open the GOATTYPE typing test, pick the 1 minute option and start typing. The timer begins on your first key press."}}, {"@type": "Question", "name": "Is the average typing speed 40 WPM?", "acceptedAnswer": {"@type": "Answer", "text": "Around 40 WPM is often quoted as an average for adults, but results vary widely with practice."}}, {"@type": "Question", "name": "Does the typing test count mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It reports accuracy and errors alongside your WPM so you can see both speed and quality."}}],
+  },
+];
+---
+<SiteLayout title={title} description={description} canonicalPath={canonicalPath} structuredData={structuredData}>
+  <div class="relative min-h-screen">
+    <Header client:load />
+    <main>
+      <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-label text-accent">Guide</p>
+          <span class="font-caption text-text-faint" aria-hidden="true">·</span>
+          <p class="font-caption text-text-faint">{readingTime} min read</p>
+        </div>
+        <h1 class="mt-3 font-heading-3 text-ink">1 Minute Typing Test: Average Scores and Tips to Improve</h1>
+        <p class="mt-6 font-body text-text-muted">The one minute typing test is the most common way to check your typing speed. It is fast, easy to repeat and gives you a clear WPM number. This page explains what a good 1 minute typing test score looks like and how to improve it.</p>
+
+        <div class="mt-8 rounded-[24px] border border-hairline bg-canvas p-6 text-center shadow-sm">
+          <a href="/" class="inline-block rounded-full bg-accent px-6 py-3 font-link text-canvas">Start the typing test</a>
+        </div>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Why a 1 minute typing test is popular</h2>
+        <p class="mt-3 font-body text-text-muted">Sixty seconds is short enough to repeat several times in a sitting, and long enough to give a stable reading. It rewards a steady rhythm, so it works well for tracking progress from week to week.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">What is a good 1 minute typing test score</h2>
+        <p class="mt-3 font-body text-text-muted">Many people land around 35 to 45 WPM on a first try. Regular typists often reach 50 to 70. Fast typists go beyond 80. Your target depends on your goal: job assessments often ask for 40 to 60 WPM with high accuracy. Treat these as rough ranges, not strict rules.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">How to get a better result in one minute</h2>
+        <p class="mt-3 font-body text-text-muted">Read a few words ahead so your fingers never wait. Do not stop to fix every typo when it costs more time than it saves. Keep a steady pace instead of sprinting and stalling. Sit upright with relaxed wrists. Take one easy test as a warm-up first.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Accuracy matters as much as speed</h2>
+        <p class="mt-3 font-body text-text-muted">A high WPM with many errors is not a strong result. Aim for 95 percent accuracy or better, then raise speed gradually. If your accuracy drops when you speed up, you have found your current limit and should practise at the slower pace first.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Track your progress</h2>
+        <p class="mt-3 font-body text-text-muted">Take the same one minute test once a day for a week and write down your best of three attempts. Small gains of two or three WPM per week are realistic and add up. Sign in to keep your typing history.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Frequently asked questions</h2>
+        <div class="mt-6 flex flex-col gap-5">
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">How do I take a 1 minute typing test?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Open the GOATTYPE typing test, pick the 1 minute option and start typing. The timer begins on your first key press.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">Is the average typing speed 40 WPM?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Around 40 WPM is often quoted as an average for adults, but results vary widely with practice.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">Does the typing test count mistakes?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Yes. It reports accuracy and errors alongside your WPM so you can see both speed and quality.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Keep reading</h2>
+        <ul class="mt-3 list-disc pl-6 font-body text-text-muted">
+          <li><a href="/" class="text-accent underline">Start a free typing test</a></li>
+          <li><a href="/blog/typing-test-online/" class="text-accent underline">How an online typing test works</a></li>
+          <li><a href="/blog/touch-typing-mistakes/" class="text-accent underline">10 touch typing mistakes to fix</a></li>
+        </ul>
+      </article>
+    </main>
+    <Footer />
+  </div>
+</SiteLayout>
