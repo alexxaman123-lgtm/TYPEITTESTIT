@@ -1,0 +1,90 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+
+const title = "WPM Test: What Words Per Minute Means and How to Measure It";
+const description = "Take a WPM test and learn what words per minute means, how WPM and net WPM are calculated, and how to raise your typing speed with accurate practice.";
+const canonicalPath = "/blog/wpm-test/";
+const siteUrl = "https://typeittestit.com";
+const readingTime = 6;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    author: { "@type": "Organization", name: "GOATTYPE" },
+    publisher: { "@type": "Organization", name: "GOATTYPE" },
+    mainEntityOfPage: siteUrl + canonicalPath,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [{"@type": "Question", "name": "What is a good WPM?", "acceptedAnswer": {"@type": "Answer", "text": "Around 40 WPM is a common average, 50 to 70 WPM is solid for most office work, and above 80 WPM is fast."}}, {"@type": "Question", "name": "Is WPM the same as characters per minute?", "acceptedAnswer": {"@type": "Answer", "text": "No. WPM divides characters by five, so 300 characters per minute is 60 WPM."}}, {"@type": "Question", "name": "Does the GOATTYPE WPM test count errors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It shows WPM, accuracy and errors together."}}],
+  },
+];
+---
+<SiteLayout title={title} description={description} canonicalPath={canonicalPath} structuredData={structuredData}>
+  <div class="relative min-h-screen">
+    <Header client:load />
+    <main>
+      <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-label text-accent">Guide</p>
+          <span class="font-caption text-text-faint" aria-hidden="true">·</span>
+          <p class="font-caption text-text-faint">{readingTime} min read</p>
+        </div>
+        <h1 class="mt-3 font-heading-3 text-ink">WPM Test: What Words Per Minute Means and How to Measure It</h1>
+        <p class="mt-6 font-body text-text-muted">A WPM test tells you how many words per minute you type. This guide explains what WPM means, how gross and net WPM differ, and how to measure and improve your speed.</p>
+
+        <div class="mt-8 rounded-[24px] border border-hairline bg-canvas p-6 text-center shadow-sm">
+          <a href="/" class="inline-block rounded-full bg-accent px-6 py-3 font-link text-canvas">Start the typing test</a>
+        </div>
+
+        <h2 class="mt-10 font-heading-4 text-ink">What does WPM mean</h2>
+        <p class="mt-3 font-body text-text-muted">WPM stands for words per minute. In a typing test a word is counted as five characters, spaces included, so the count does not depend on how long your words are. A result of 50 WPM means you typed 250 characters in one minute.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Gross WPM, net WPM and accuracy</h2>
+        <p class="mt-3 font-body text-text-muted">Gross WPM counts everything you typed. Net WPM subtracts uncorrected errors, so it reflects how much correct text you produced. Accuracy is the share of characters that were right. Employers and most scoreboards look at net WPM together with accuracy.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">How to measure your WPM</h2>
+        <p class="mt-3 font-body text-text-muted">Take a timed test and type the passage as written. Use the same length each time, such as 1 minute or 3 minutes, and compare your best of three runs once per day. Longer tests give a steadier number because one lucky burst matters less.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">WPM test or keyboard test</h2>
+        <p class="mt-3 font-body text-text-muted">A WPM test measures how fast you type. A keyboard test checks whether each key works. If a key seems to miss presses and drags your score down, run the keyboard tester first.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">How to improve your WPM</h2>
+        <p class="mt-3 font-body text-text-muted">Practise short sessions often. Focus on accuracy first, then add speed. Keep your fingers on the home row, look at the screen, and review the letters you miss most. A realistic gain is a few WPM per week.</p>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Frequently asked questions</h2>
+        <div class="mt-6 flex flex-col gap-5">
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">What is a good WPM?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Around 40 WPM is a common average, 50 to 70 WPM is solid for most office work, and above 80 WPM is fast.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">Is WPM the same as characters per minute?</p>
+            <p class="mt-2 font-body-sm text-text-muted">No. WPM divides characters by five, so 300 characters per minute is 60 WPM.</p>
+          </div>
+          <div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm">
+            <p class="font-heading-6 text-ink">Does the GOATTYPE WPM test count errors?</p>
+            <p class="mt-2 font-body-sm text-text-muted">Yes. It shows WPM, accuracy and errors together.</p>
+          </div>
+        </div>
+
+        <h2 class="mt-10 font-heading-4 text-ink">Keep reading</h2>
+        <ul class="mt-3 list-disc pl-6 font-body text-text-muted">
+          <li><a href="/" class="text-accent underline">Start a free WPM test</a></li>
+          <li><a href="/blog/good-typing-speed-benchmarks/" class="text-accent underline">WPM benchmarks by age and skill level</a></li>
+          <li><a href="/blog/typing-test-online/" class="text-accent underline">How an online typing test works</a></li>
+          <li><a href="/keyboard-test/" class="text-accent underline">Keyboard tester</a></li>
+        </ul>
+      </article>
+    </main>
+    <Footer />
+  </div>
+</SiteLayout>

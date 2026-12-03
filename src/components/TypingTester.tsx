@@ -120,7 +120,9 @@ export default function TypingTester({ locale = "en" }: { locale?: Locale }) {
       : 0;
 
   useEffect(() => {
-    preloadSoundSamples(RESULT_SOUND_SAMPLES);
+    // Result sounds are only needed when a test ends, so keep them off the initial load path.
+    const timer = window.setTimeout(() => preloadSoundSamples(RESULT_SOUND_SAMPLES), 5000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
