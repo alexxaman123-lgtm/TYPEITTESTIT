@@ -188,10 +188,22 @@ function EnglishSeoContent() {
             ))}
           </div>
         </div>
+        <div className="mt-16 border-t border-hairline pt-8">
+          <h2>Typing guides</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            <li><a href="/blog/typing-test-online/" className="text-accent underline">Typing test online: how it works and how to score higher</a></li>
+            <li><a href="/blog/1-minute-typing-test/" className="text-accent underline">1 minute typing test: average scores and tips</a></li>
+            <li><a href="/blog/wpm-test/" className="text-accent underline">WPM test: what words per minute means</a></li>
+            <li><a href="/blog/good-typing-speed-benchmarks/" className="text-accent underline">What is a good typing speed? WPM benchmarks</a></li>
+            <li><a href="/keyboard-test/" className="text-accent underline">Keyboard tester: check every key online</a></li>
+          </ul>
+        </div>
       </div>
     </section>
   );
 }
+
+const GUIDE_LABEL: Partial<Record<Locale, string>> = { es: "Gu\u00eda del test de mecanograf\u00eda", de: "Ratgeber Schreibtest", pt: "Guia do teste de digita\u00e7\u00e3o", ja: "\u30bf\u30a4\u30d4\u30f3\u30b0\u30c6\u30b9\u30c8\u306e\u89e3\u8aac" };
 
 export default function SeoContent({ locale = "en" as Locale }: { locale?: Locale }) {
   if (locale === "en") {
@@ -232,6 +244,11 @@ export default function SeoContent({ locale = "en" as Locale }: { locale?: Local
             ))}
           </div>
         </div>
+        {GUIDE_LABEL[locale] ? (
+          <div className="mt-16 border-t border-hairline pt-8">
+            <p><a href={`/${locale}/typing-test-guide/`} className="text-accent underline">{GUIDE_LABEL[locale]}</a></p>
+          </div>
+        ) : null}
       </div>
     </section>
   );
