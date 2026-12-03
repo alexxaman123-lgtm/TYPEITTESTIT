@@ -1,101 +1,1465 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://typeittestit.com/</loc></url>
-  <url><loc>https://typeittestit.com/404/</loc></url>
-  <url><loc>https://typeittestit.com/about/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://typeittestit.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
   <url><loc>https://typeittestit.com/blog/</loc></url>
   <url><loc>https://typeittestit.com/blog/good-typing-speed-benchmarks/</loc></url>
   <url><loc>https://typeittestit.com/blog/how-to-increase-typing-speed/</loc></url>
   <url><loc>https://typeittestit.com/blog/touch-typing-for-beginners/</loc></url>
   <url><loc>https://typeittestit.com/blog/touch-typing-mistakes/</loc></url>
   <url><loc>https://typeittestit.com/blog/typing-test-for-job-interview/</loc></url>
-  <url><loc>https://typeittestit.com/contact/</loc></url>
-  <url><loc>https://typeittestit.com/de/</loc></url>
-  <url><loc>https://typeittestit.com/de/about/</loc></url>
-  <url><loc>https://typeittestit.com/de/contact/</loc></url>
-  <url><loc>https://typeittestit.com/de/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/de/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/de/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/de/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/es/</loc></url>
-  <url><loc>https://typeittestit.com/es/about/</loc></url>
-  <url><loc>https://typeittestit.com/es/contact/</loc></url>
-  <url><loc>https://typeittestit.com/es/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/es/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/es/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/es/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/fr/</loc></url>
-  <url><loc>https://typeittestit.com/fr/about/</loc></url>
-  <url><loc>https://typeittestit.com/fr/contact/</loc></url>
-  <url><loc>https://typeittestit.com/fr/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/fr/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/fr/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/fr/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/id/</loc></url>
-  <url><loc>https://typeittestit.com/id/about/</loc></url>
-  <url><loc>https://typeittestit.com/id/contact/</loc></url>
-  <url><loc>https://typeittestit.com/id/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/id/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/id/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/id/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/it/</loc></url>
-  <url><loc>https://typeittestit.com/it/about/</loc></url>
-  <url><loc>https://typeittestit.com/it/contact/</loc></url>
-  <url><loc>https://typeittestit.com/it/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/it/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/it/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/it/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/ja/</loc></url>
-  <url><loc>https://typeittestit.com/ja/about/</loc></url>
-  <url><loc>https://typeittestit.com/ja/contact/</loc></url>
-  <url><loc>https://typeittestit.com/ja/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/ja/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/ja/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/ja/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/ko/</loc></url>
-  <url><loc>https://typeittestit.com/ko/about/</loc></url>
-  <url><loc>https://typeittestit.com/ko/contact/</loc></url>
-  <url><loc>https://typeittestit.com/ko/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/ko/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/ko/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/ko/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/pl/</loc></url>
-  <url><loc>https://typeittestit.com/pl/about/</loc></url>
-  <url><loc>https://typeittestit.com/pl/contact/</loc></url>
-  <url><loc>https://typeittestit.com/pl/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/pl/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/pl/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/pl/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/pt/</loc></url>
-  <url><loc>https://typeittestit.com/pt/about/</loc></url>
-  <url><loc>https://typeittestit.com/pt/contact/</loc></url>
-  <url><loc>https://typeittestit.com/pt/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/pt/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/pt/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/pt/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/tr/</loc></url>
-  <url><loc>https://typeittestit.com/tr/about/</loc></url>
-  <url><loc>https://typeittestit.com/tr/contact/</loc></url>
-  <url><loc>https://typeittestit.com/tr/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/tr/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/tr/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/tr/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/uk/</loc></url>
-  <url><loc>https://typeittestit.com/uk/about/</loc></url>
-  <url><loc>https://typeittestit.com/uk/contact/</loc></url>
-  <url><loc>https://typeittestit.com/uk/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/uk/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/uk/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/uk/terms-of-use/</loc></url>
-  <url><loc>https://typeittestit.com/zh/</loc></url>
-  <url><loc>https://typeittestit.com/zh/about/</loc></url>
-  <url><loc>https://typeittestit.com/zh/contact/</loc></url>
-  <url><loc>https://typeittestit.com/zh/keyboard-test/</loc></url>
-  <url><loc>https://typeittestit.com/zh/leaderboard/</loc></url>
-  <url><loc>https://typeittestit.com/zh/privacy-policy/</loc></url>
-  <url><loc>https://typeittestit.com/zh/terms-of-use/</loc></url>
+  <url><loc>https://typeittestit.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/de/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/fr/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/id/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/it/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ja/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/ko/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pl/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/tr/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/uk/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/about/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/about/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/about/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/about/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/about/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/about/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/about/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/contact/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/contact/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/contact/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/contact/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/keyboard-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/keyboard-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/keyboard-test/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/leaderboard/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/leaderboard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/leaderboard/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/privacy-policy/"/>
+  </url>
+  <url><loc>https://typeittestit.com/zh/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://typeittestit.com/fr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://typeittestit.com/it/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://typeittestit.com/pl/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://typeittestit.com/tr/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://typeittestit.com/uk/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://typeittestit.com/id/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://typeittestit.com/zh/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
 </urlset>
