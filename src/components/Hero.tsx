@@ -390,11 +390,17 @@ export default function Hero({ locale = "en" as Locale }: { locale?: Locale }) {
               loop
               playsInline
               poster="/goat-typing-poster.webp"
-              preload="metadata"
+              preload="none"
+              data-lazy-src="/goat-typing-720.mp4"
               style={{ backgroundColor: "var(--color-canvas-soft)" }}
             >
-              <source src="/goat-typing-720.mp4" type="video/mp4" />
             </video>
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "(function(){var v=document.querySelector('video[data-lazy-src]');if(!v)return;var c=navigator.connection;if(c&&c.saveData)return;function go(){var s=document.createElement('source');s.src=v.getAttribute('data-lazy-src');s.type='video/mp4';v.appendChild(s);v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});}function w(){setTimeout(go,1200);}if(document.readyState==='complete')w();else addEventListener('load',w,{once:true});})();",
+              }}
+            />
             <div
               className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-4 pt-16 sm:px-5 sm:pb-5 sm:pt-20"
               style={{
