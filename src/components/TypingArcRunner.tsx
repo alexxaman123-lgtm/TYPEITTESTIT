@@ -160,8 +160,6 @@ export default function TypingArcRunner({
   // Pixel scale of the (non-uniformly stretched) SVG, so the goat is drawn
   // undistorted at any viewport width.
   const viewScaleRef = useRef({ sx: 1, sy: 1 });
-  const trailRef = useRef<SVGPathElement | null>(null);
-  const trailGlowRef = useRef<SVGPathElement | null>(null);
   const pathLengthRef = useRef(0);
   const velocityRef = useRef(0);
   const kickRef = useRef({ value: 0, velocity: 0 });
@@ -204,15 +202,6 @@ export default function TypingArcRunner({
     const plus = deviationAt(26);
     const minus = deviationAt(-26);
     groundCurveRef.current = { plus: plus.dev, minus: minus.dev, plusSpan: plus.span, minusSpan: minus.span, scale: k };
-
-    // Lit trail behind the goat: the part of the arc already covered.
-    const trail = trailRef.current;
-    const glow = trailGlowRef.current;
-    if (trail && glow) {
-      const dash = `0 ${distance.toFixed(1)} ${(totalLength - distance).toFixed(1)} ${totalLength.toFixed(1)}`;
-      trail.setAttribute("stroke-dasharray", dash);
-      glow.setAttribute("stroke-dasharray", dash);
-    }
   }, []);
 
   /** Ground height of the curve itself under a hoof at local x. */
@@ -546,30 +535,6 @@ export default function TypingArcRunner({
         d={FOCUS_ARC_PATH}
         fill="none"
         stroke="none"
-        aria-hidden="true"
-      />
-      <path
-        ref={trailGlowRef}
-        d={FOCUS_ARC_PATH}
-        fill="none"
-        stroke="var(--app-accent)"
-        strokeWidth="10"
-        strokeLinecap="round"
-        strokeDasharray="0 0 0 0"
-        vectorEffect="non-scaling-stroke"
-        opacity="0.16"
-        aria-hidden="true"
-      />
-      <path
-        ref={trailRef}
-        d={FOCUS_ARC_PATH}
-        fill="none"
-        stroke="var(--app-accent)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeDasharray="0 0 0 0"
-        vectorEffect="non-scaling-stroke"
-        opacity="0.9"
         aria-hidden="true"
       />
       <g
