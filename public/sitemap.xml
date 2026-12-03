@@ -169,6 +169,12 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
   </url>
+  <url><loc>https://typeittestit.com/de/typing-test-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/typing-test-guide/"/>
+  </url>
   <url><loc>https://typeittestit.com/es/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/"/>
@@ -280,6 +286,12 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/es/typing-test-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/typing-test-guide/"/>
   </url>
   <url><loc>https://typeittestit.com/fr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/"/>
@@ -729,6 +741,12 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
   </url>
+  <url><loc>https://typeittestit.com/ja/typing-test-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/typing-test-guide/"/>
+  </url>
   <url><loc>https://typeittestit.com/keyboard-test/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/keyboard-test/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/keyboard-test/"/>
@@ -1112,6 +1130,12 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/terms-of-use/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://typeittestit.com/ko/terms-of-use/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://typeittestit.com/terms-of-use/"/>
+  </url>
+  <url><loc>https://typeittestit.com/pt/typing-test-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://typeittestit.com/es/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://typeittestit.com/de/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://typeittestit.com/pt/typing-test-guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://typeittestit.com/ja/typing-test-guide/"/>
   </url>
   <url><loc>https://typeittestit.com/terms-of-use/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://typeittestit.com/terms-of-use/"/>

@@ -1,0 +1,45 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import { GUIDE_COPY, GUIDE_LOCALES, GUIDE_SLUG, type GuideLocale } from "../../lib/guideLocales";
+import { LOCALE_META, withLocalePrefix } from "../../lib/i18n";
+
+export function getStaticPaths() {
+  return GUIDE_LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+interface Props { locale: GuideLocale }
+const { locale } = Astro.props;
+const copy = GUIDE_COPY[locale];
+const siteUrl = "https://typeittestit.com";
+const canonicalPath = withLocalePrefix(locale, GUIDE_SLUG);
+const alternates = GUIDE_LOCALES.map((code) => ({ hreflang: LOCALE_META[code].htmlLang, href: siteUrl + withLocalePrefix(code, GUIDE_SLUG) }));
+const structuredData = [
+  { "@context": "https://schema.org", "@type": "Article", headline: copy.h1, description: copy.description, inLanguage: LOCALE_META[locale].htmlLang, datePublished: "2026-12-03", dateModified: "2026-12-03", author: { "@type": "Organization", name: "GOATTYPE" }, publisher: { "@type": "Organization", name: "GOATTYPE" }, mainEntityOfPage: siteUrl + canonicalPath },
+  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: LOCALE_META[locale].htmlLang, mainEntity: copy.faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+];
+---
+<SiteLayout title={copy.title} description={copy.description} canonicalPath={canonicalPath} locale={locale} alternates={alternates} structuredData={structuredData}>
+  <div class="relative min-h-screen">
+    <Header client:idle locale={locale} />
+    <main>
+      <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <h1 class="font-heading-3 text-ink">{copy.h1}</h1>
+        <p class="mt-6 font-body text-text-muted">{copy.intro}</p>
+        <div class="mt-8 rounded-[24px] border border-hairline bg-canvas p-6 text-center shadow-sm">
+          <a href={withLocalePrefix(locale, "/#tester")} class="inline-block rounded-full bg-accent px-6 py-3 font-link text-canvas">{copy.cta}</a>
+        </div>
+        {copy.sections.map((s) => (<><h2 class="mt-10 font-heading-4 text-ink">{s.title}</h2><p class="mt-3 font-body text-text-muted">{s.body}</p></>))}
+        <h2 class="mt-10 font-heading-4 text-ink">{copy.faqTitle}</h2>
+        <div class="mt-6 flex flex-col gap-5">
+          {copy.faqs.map((f) => (<div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm"><p class="font-heading-6 text-ink">{f.q}</p><p class="mt-2 font-body-sm text-text-muted">{f.a}</p></div>))}
+        </div>
+        <h2 class="mt-10 font-heading-4 text-ink">{copy.moreTitle}</h2>
+        <ul class="mt-3 list-disc pl-6 font-body text-text-muted">
+          <li><a href={withLocalePrefix(locale, "/keyboard-test/")} class="text-accent underline">{copy.moreKeyboard}</a></li>
+        </ul>
+      </article>
+    </main>
+    <Footer locale={locale} />
+  </div>
+</SiteLayout>
