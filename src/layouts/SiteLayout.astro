@@ -163,7 +163,7 @@ const ogLocaleAlternates = rootPath
     <script is:inline define:vars={{ themeMap, defaultTheme: DEFAULT_THEME }}>
       (() => {
         try {
-          const saved = localStorage.getItem('goattype-theme-v6');
+          const saved = localStorage.getItem('goattype-theme-v7');
           const themes = themeMap;
           const themeId = (saved && themes[saved]) ? saved : defaultTheme;
           const theme = themes[themeId];
