@@ -190,6 +190,17 @@ export default function TypingTester({ locale = "en" }: { locale?: Locale }) {
     };
   }, [focusMode]);
 
+  // The hero video is hidden behind the focus overlay, so stop decoding it
+  // while typing and resume on exit.
+  useEffect(() => {
+    if (!focusMode) return;
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("video")).filter((video) => !video.paused);
+    videos.forEach((video) => video.pause());
+    return () => {
+      videos.forEach((video) => void video.play().catch(() => {}));
+    };
+  }, [focusMode]);
+
   // FLIP-style transition: the full-screen shell begins at the exact screen
   // bounds of the clicked card, then expands to the viewport. useLayoutEffect
   // starts it before paint, eliminating the one-frame full-screen jump.
@@ -384,6 +395,18 @@ export default function TypingTester({ locale = "en" }: { locale?: Locale }) {
             strokeWidth="1.4"
             opacity="0.95"
           />
+        </svg>
+      )}
+      {focusMode && (
+        // The animated goat lives in its own SVG so the static arc and its
+        // blur filter are not repainted on every animation frame.
+        <svg
+          className="focus-controls-arc"
+          viewBox="0 0 1600 360"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
           <TypingArcRunner
             progress={runnerProgress}
             wpm={runnerWpm}
