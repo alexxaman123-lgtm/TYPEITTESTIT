@@ -1,4 +1,4 @@
-# Allow Anthropic's Claude crawlers
+# Allow Anthropic crawlers
 User-agent: ClaudeBot
 Allow: /
 
@@ -8,8 +8,8 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-# Block all other crawlers
+# All other crawlers, including search engines, may crawl the site
 User-agent: *
-Disallow: /
+Allow: /
 
 Sitemap: https://typeittestit.com/sitemap.xml
