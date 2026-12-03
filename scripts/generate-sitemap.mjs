@@ -34,7 +34,8 @@ const hreflangFor = (locale) => locale;
 const excludedRoutes = new Set(["/404/"]);
 const pageFiles = await collectAstroPages(pagesRoot);
 const generatedKeyboardRoutes = localizedKeyboardLocales.map((locale) => `/${locale}/keyboard-test/`);
-const routes = [...new Set([...pageFiles.map(routeFromFile).filter(Boolean), ...generatedKeyboardRoutes])]
+const generatedGuideRoutes = ["es", "de", "pt", "ja"].map((locale) => `/${locale}/typing-test-guide/`);
+const routes = [...new Set([...pageFiles.map(routeFromFile).filter(Boolean), ...generatedKeyboardRoutes, ...generatedGuideRoutes])]
   .filter((route) => !excludedRoutes.has(route))
   .sort((a, b) => a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b));
 const routeSet = new Set(routes);

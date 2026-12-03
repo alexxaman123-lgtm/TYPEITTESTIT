@@ -7,10 +7,12 @@ const WORDMARK: Record<Locale, string> = {
 const KEYBOARD_TEST_LABEL: Record<Locale, string> = { en: "Keyboard Tester", es: "Prueba de teclado", de: "Tastatur testen", fr: "Test clavier", it: "Test tastiera", pt: "Teste de teclado", pl: "Test klawiatury", tr: "Klavye testi", uk: "Тест клавіатури", id: "Tes keyboard", zh: "在线键盘测试", ja: "キーボードテスト", ko: "키보드 테스트" };
 const WORDMARK_STYLE: Partial<Record<Locale, { fontSize: string }>> = { es: { fontSize: "clamp(3.2rem, 7.8vw, 10rem)" }, de: { fontSize: "clamp(2.9rem, 7vw, 9rem)" }, fr: { fontSize: "clamp(3rem, 7.2vw, 9.2rem)" }, pt: { fontSize: "clamp(2.9rem, 7vw, 9rem)" }, pl: { fontSize: "clamp(2.8rem, 6.8vw, 8.8rem)" }, uk: { fontSize: "clamp(2.9rem, 7vw, 9rem)" }, id: { fontSize: "clamp(2.9rem, 7vw, 9rem)" } };
 
+const GUIDE_LINK_LABEL: Partial<Record<Locale, string>> = { es: "Guía del test de mecanografía", de: "Ratgeber Schreibtest", pt: "Guia do teste de digitação", ja: "タイピングテストの解説" };
+
 function useFooterColumns(locale: Locale) {
   return [
     { heading: tr(locale, "footer", "practiceHeading"), links: [[tr(locale, "footer", "typingTester"), withLocalePrefix(locale, "/#tester")], [tr(locale, "footer", "typingPractice"), withLocalePrefix(locale, "/#typing-practice")], [KEYBOARD_TEST_LABEL[locale], withLocalePrefix(locale, "/keyboard-test/")], [tr(locale, "footer", "howItWorks"), withLocalePrefix(locale, "/#how-it-works")]] },
-    { heading: tr(locale, "footer", "exploreHeading"), links: [[tr(locale, "footer", "faq"), withLocalePrefix(locale, "/#faq")], [tr(locale, "nav", "leaderboard"), withLocalePrefix(locale, "/leaderboard/")], [tr(locale, "footer", "blog"), "/blog/"], [tr(locale, "footer", "typingHistory"), withLocalePrefix(locale, "/account/")]] },
+    { heading: tr(locale, "footer", "exploreHeading"), links: [[tr(locale, "footer", "faq"), withLocalePrefix(locale, "/#faq")], [tr(locale, "nav", "leaderboard"), withLocalePrefix(locale, "/leaderboard/")], [tr(locale, "footer", "blog"), "/blog/"], ...(GUIDE_LINK_LABEL[locale] ? [[GUIDE_LINK_LABEL[locale] as string, withLocalePrefix(locale, "/typing-test-guide/")] as [string, string]] : []), [tr(locale, "footer", "typingHistory"), withLocalePrefix(locale, "/account/")]] },
     { heading: tr(locale, "footer", "companyHeading"), links: [[tr(locale, "footer", "about"), withLocalePrefix(locale, "/about/")], [tr(locale, "footer", "contact"), withLocalePrefix(locale, "/contact/")]] },
     { heading: tr(locale, "footer", "legalHeading"), links: [[tr(locale, "footer", "privacy"), withLocalePrefix(locale, "/privacy-policy/")], [tr(locale, "footer", "terms"), withLocalePrefix(locale, "/terms-of-use/")]] },
   ] as const;
