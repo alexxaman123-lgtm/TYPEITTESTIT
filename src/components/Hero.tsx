@@ -389,11 +389,11 @@ export default function Hero({ locale = "en" as Locale }: { locale?: Locale }) {
               muted
               loop
               playsInline
+              poster="/goat-typing-poster.webp"
               preload="metadata"
               style={{ backgroundColor: "var(--color-canvas-soft)" }}
             >
-              <source src="/goat-typing-on-laptop-1080p-202609030103-1_QfYbMZo0.mp4" type="video/mp4" />
-              <source src="/Goat_typing_on_laptop_1080p_202609030103.mp4" type="video/mp4" />
+              <source src="/goat-typing-720.mp4" type="video/mp4" />
             </video>
             <div
               className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-4 pt-16 sm:px-5 sm:pb-5 sm:pt-20"

@@ -367,97 +367,42 @@ a.bg-primary::after {
 }
 
 
-/* Lightweight typing-test mascot: SVG geometry follows the same inset arc
-   as FOCUS_ARC_PATH. Its joints are animated at the shoulder, elbow, hip and knee. */
+/* Typing-test mascot: SVG geometry follows the same inset arc as
+   FOCUS_ARC_PATH. Legs are solved with two-bone IK in TypingArcRunner.tsx. */
 .focus-arc-runner {
   color: var(--app-accent, var(--color-accent));
   pointer-events: none;
   transition: opacity 120ms ease-out;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--app-accent, var(--color-accent)) 25%, transparent));
 }
-.focus-arc-runner-outline {
-  fill: none;
-  stroke: var(--app-accent, var(--color-accent));
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* Single restrained tone: a pale tint of the theme's primary colour, with the
+   face drawn as negative space in the canvas colour. No gradients or glows. */
+.focus-arc-runner {
+  --runner-tone: color-mix(in srgb, var(--app-accent, var(--color-accent)) 14%, #f4efe9);
 }
-.focus-arc-runner-foot {
-  stroke-width: 3.2;
-}
-.focus-arc-runner-joint {
-  fill: var(--app-accent, var(--color-accent));
-  stroke: var(--app-canvas, #000);
-  stroke-width: 0.65;
-}
-.focus-arc-runner-head-glow {
-  fill: var(--app-accent, var(--color-accent));
-  opacity: 0.17;
-}
-.focus-arc-runner-head {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 88%, white);
-  stroke: color-mix(in srgb, var(--app-accent, var(--color-accent)) 72%, white);
-  stroke-width: 0.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.focus-arc-runner-head,
+.focus-arc-runner-coat {
+  fill: var(--runner-tone);
+  stroke: none;
 }
 .focus-arc-runner-limb {
   fill: none;
+  stroke: var(--runner-tone);
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke: color-mix(in srgb, var(--app-accent, var(--color-accent)) 88%, white);
-}
-.focus-arc-runner-coat {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 88%, white);
-  stroke: none;
 }
 .focus-arc-runner-face {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 72%, white);
-  stroke: none;
-}
-.focus-arc-runner-eye {
-  fill: var(--app-on-primary, #fff);
-  stroke: none;
-}
-/* Face details ported from the reference chibi design, theme-tinted:
-   pale patch (muzzle/blush) and dark features mixed from the accent so
-   the goat matches every theme instead of a fixed pastel palette. */
-.focus-arc-runner-patch {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 42%, white);
+  fill: color-mix(in srgb, var(--app-canvas, #000) 70%, var(--runner-tone));
   stroke: none;
 }
 .focus-arc-runner-dark {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 25%, black);
+  fill: color-mix(in srgb, var(--app-canvas, #000) 88%, var(--runner-tone));
   stroke: none;
 }
-.focus-arc-runner-smile {
-  fill: none;
-  stroke: color-mix(in srgb, var(--app-accent, var(--color-accent)) 30%, black);
-  stroke-width: 1.05;
-  stroke-linecap: round;
-}
-/* Theme-tinted coat shading; facial negative space remains crisp. */
-.focus-arc-runner-shade {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 55%, black);
+.focus-arc-runner-foot {
   stroke: none;
-}
-.focus-arc-runner-horn {
-  fill: color-mix(in srgb, var(--app-accent, var(--color-accent)) 18%, #98917f);
-  stroke: none;
-}
-.focus-arc-runner-trail {
-  opacity: 0;
-  transition: opacity 160ms ease-out;
-}
-.focus-arc-runner[data-running="true"][data-gait="jog"] .focus-arc-runner-trail {
-  opacity: 0.24;
-}
-.focus-arc-runner[data-running="true"][data-gait="run"] .focus-arc-runner-trail {
-  opacity: 0.52;
 }
 @media (prefers-reduced-motion: reduce) {
-  .focus-arc-runner,
-  .focus-arc-runner-trail {
+  .focus-arc-runner {
     transition: none !important;
   }
 }
