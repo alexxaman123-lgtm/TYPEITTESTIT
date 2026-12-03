@@ -145,49 +145,73 @@ export default function TypingArcRunner({
   // How far the arc's curve sits from its tangent line 26 path-units to
   // either side of the goat (in the goat's rotated frame). Hooves follow
   // this so a planted hoof touches the curve itself, not the tangent line.
-  const groundCurveRef = useRef({ plus: 0, minus: 0 });
+  const groundCurveRef = useRef({ plus: 0, minus: 0, plusSpan: 26, minusSpan: 26, scale: GOAT_SCALE });
+  // Pixel scale of the (non-uniformly stretched) SVG, so the goat is drawn
+  // undistorted at any viewport width.
+  const viewScaleRef = useRef({ sx: 1, sy: 1 });
+  const trailRef = useRef<SVGPathElement | null>(null);
+  const trailGlowRef = useRef<SVGPathElement | null>(null);
+  const pathLengthRef = useRef(0);
+  const velocityRef = useRef(0);
+  const kickRef = useRef({ value: 0, velocity: 0 });
+  const lastPlacedRef = useRef(-1);
 
   // Keep the RAF loop stable while typing. React only updates its targets.
   targetProgressRef.current = clampProgress(progress);
   targetWpmRef.current = clamp(Math.max(0, Number.isFinite(wpm) ? wpm : 0), 0, 160);
   activeRef.current = active;
 
-  /** Places the goat on the arc, rotated to the arc's tangent there. */
+  /** Places the goat on the arc, rotated to the arc's tangent there (in
+   *  screen space, so a stretched SVG never squashes the goat). */
   const placeRunner = useCallback((runnerProgress: number) => {
     const path = pathRef.current;
     const runner = runnerRef.current;
     if (!path || !runner) return;
-    const totalLength = path.getTotalLength();
+    const totalLength = pathLengthRef.current || (pathLengthRef.current = path.getTotalLength());
     // Travel is right-to-left: progress 0 sits at the right-hand end.
     const distance = totalLength * (0.985 - 0.97 * clampProgress(runnerProgress));
     const point = path.getPointAtLength(distance);
     const before = path.getPointAtLength(Math.max(0, distance - 10));
     const after = path.getPointAtLength(Math.min(totalLength, distance + 10));
-    const slopeDeg = (Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI;
+    const { sx, sy } = viewScaleRef.current;
+    const theta = Math.atan2((after.y - before.y) * sy, (after.x - before.x) * sx);
+    const cos = Math.cos(theta);
+    const sin = Math.sin(theta);
+    const k = GOAT_SCALE * Math.sqrt(sx * sy);
     runner.setAttribute(
       "transform",
-      `translate(${point.x.toFixed(2)} ${point.y.toFixed(2)}) rotate(${slopeDeg.toFixed(2)}) scale(${GOAT_SCALE})`,
+      `matrix(${((k * cos) / sx).toFixed(4)} ${((k * sin) / sy).toFixed(4)} ${((-k * sin) / sx).toFixed(4)} ${((k * cos) / sy).toFixed(4)} ${point.x.toFixed(2)} ${point.y.toFixed(2)})`,
     );
-    // Measure the curve's deviation from the tangent at +/-26 path units,
-    // expressed in the goat's rotated frame, for hoof grounding.
-    const slopeRad = (slopeDeg * Math.PI) / 180;
-    const cos = Math.cos(slopeRad);
-    const sin = Math.sin(slopeRad);
+    // Curve deviation from the tangent, measured in screen pixels at +/-26
+    // path units, for hoof grounding.
     const deviationAt = (offset: number) => {
       const q = path.getPointAtLength(Math.min(totalLength, Math.max(0, distance + offset)));
-      const vx = q.x - point.x;
-      const vy = q.y - point.y;
-      return -sin * vx + cos * vy;
+      const vx = (q.x - point.x) * sx;
+      const vy = (q.y - point.y) * sy;
+      return { dev: -sin * vx + cos * vy, span: Math.max(1, Math.abs(cos * vx + sin * vy)) };
     };
-    groundCurveRef.current = { plus: deviationAt(26), minus: deviationAt(-26) };
+    const plus = deviationAt(26);
+    const minus = deviationAt(-26);
+    groundCurveRef.current = { plus: plus.dev, minus: minus.dev, plusSpan: plus.span, minusSpan: minus.span, scale: k };
+
+    // Lit trail behind the goat: the part of the arc already covered.
+    const trail = trailRef.current;
+    const glow = trailGlowRef.current;
+    if (trail && glow) {
+      const dash = `0 ${distance.toFixed(1)} ${(totalLength - distance).toFixed(1)} ${totalLength.toFixed(1)}`;
+      trail.setAttribute("stroke-dasharray", dash);
+      glow.setAttribute("stroke-dasharray", dash);
+    }
   }, []);
 
   /** Ground height of the curve itself under a hoof at local x. */
   const groundYAt = useCallback((localX: number) => {
-    const u = localX * GOAT_SCALE;
-    const dev = u >= 0 ? groundCurveRef.current.plus : groundCurveRef.current.minus;
-    const t = Math.min(1, Math.abs(u) / 26);
-    return (dev * t * t) / GOAT_SCALE;
+    const g = groundCurveRef.current;
+    const u = localX * g.scale;
+    const dev = u >= 0 ? g.plus : g.minus;
+    const span = u >= 0 ? g.plusSpan : g.minusSpan;
+    const t = Math.min(1, Math.abs(u) / span);
+    return (dev * t * t) / g.scale;
   }, []);
 
   /**
@@ -225,8 +249,9 @@ export default function TypingArcRunner({
         }
       }
 
+      const kick = kickRef.current.value;
       const bounce =
-        -move * (0.5 + 1.5 * intensity) * Math.abs(Math.sin(phase)) + hopLift;
+        -move * (0.5 + 1.5 * intensity) * Math.abs(Math.sin(phase)) + hopLift + kick * 0.6;
       const rockDeg = move * Math.sin(phase) * (0.8 + 3.2 * intensity * intensity);
 
       if (bodyRef.current) {
@@ -239,8 +264,8 @@ export default function TypingArcRunner({
       }
       // Head: up and eager while running; dips down curiously when idle.
       if (headRef.current) {
-        const headBob = move * Math.sin(phase * 2 + 0.6) * 0.7;
-        const tilt = lerp(6, -4 - 3 * intensity, move);
+        const headBob = move * Math.sin(phase * 2 + 0.6) * 0.7 + kick * 0.9;
+        const tilt = lerp(6, -4 - 3 * intensity, move) + kick * 1.4;
         headRef.current.setAttribute(
           "transform",
           `translate(-11 ${(-36 + headBob).toFixed(2)}) rotate(${tilt.toFixed(2)} 0 0)`,
@@ -286,9 +311,9 @@ export default function TypingArcRunner({
             hopLift,
         };
         const joint = solveJoint(attach, hoof, UPPER_LEG, LOWER_LEG, cfg.pole);
-        setLimb(upperRefs.current[i], attach, joint, 4.7);
+        setLimb(upperRefs.current[i], attach, joint, 3.4);
         // End the rounded shank inside the hoof, not below the ground.
-        setLimb(lowerRefs.current[i], joint, { x: hoof.x, y: hoof.y - 2 }, 3.8);
+        setLimb(lowerRefs.current[i], joint, { x: hoof.x, y: hoof.y - 1.2 }, 2.5);
         setHoofBox(hoofRefs.current[i], hoof);
       });
 
@@ -299,7 +324,7 @@ export default function TypingArcRunner({
         const x1 = 17;
         const len = (8 + 15 * intensity) * (1 - i * 0.22);
         trail.setAttribute("d", `M ${x1} ${y.toFixed(2)} H ${(x1 + len).toFixed(2)}`);
-        trail.style.opacity = (0.5 * intensity * move).toFixed(2);
+        trail.style.opacity = (0.32 * intensity * move).toFixed(2);
       });
     },
     [groundYAt],
@@ -307,6 +332,25 @@ export default function TypingArcRunner({
 
   // Set the first frame before paint so the goat never flashes on the left
   // before being moved to the right-hand starting point.
+  useLayoutEffect(() => {
+    const svg = pathRef.current?.ownerSVGElement;
+    const measure = () => {
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      const vb = svg.viewBox.baseVal;
+      if (rect.width > 0 && rect.height > 0 && vb && vb.width > 0 && vb.height > 0) {
+        viewScaleRef.current = { sx: rect.width / vb.width, sy: rect.height / vb.height };
+        lastPlacedRef.current = -1;
+        placeRunner(displayedProgressRef.current);
+      }
+    };
+    measure();
+    if (!svg || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [placeRunner]);
+
   useLayoutEffect(() => {
     const initialProgress = clampProgress(targetProgressRef.current);
     displayedProgressRef.current = initialProgress;
@@ -330,6 +374,11 @@ export default function TypingArcRunner({
 
     let frame = 0;
     let lastFrameTime = 0;
+    let lastDrawTime = 0;
+    // Position spring: slightly under-damped so the goat glides and settles
+    // instead of snapping to each keystroke. Velocity stays continuous.
+    const OMEGA = 20;
+    const ZETA = 0.86;
 
     const tick = (now: number) => {
       const target = targetProgressRef.current;
@@ -338,22 +387,61 @@ export default function TypingArcRunner({
       // intentionally instead of racing backwards across the whole arc.
       if (target < displayedProgressRef.current - 0.55) {
         displayedProgressRef.current = target;
+        velocityRef.current = 0;
         placeRunner(target);
+        lastPlacedRef.current = target;
         frame = requestAnimationFrame(tick);
         return;
       }
+
+      const atRest =
+        Math.abs(target - displayedProgressRef.current) < 0.00035 &&
+        Math.abs(velocityRef.current) < 0.0004 &&
+        smoothedWpmRef.current === 0 &&
+        moveBlendRef.current < 0.005 &&
+        Math.abs(kickRef.current.value) < 0.01 &&
+        hopRef.current.t0 < 0;
+      // Idle: only blink, breathing and tail sway are alive, so draw at
+      // about 30 fps and skip all arc math instead of redrawing at 60+.
+      if (atRest && now - lastDrawTime < 32) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      lastDrawTime = now;
 
       const deltaSeconds = lastFrameTime
         ? Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000))
         : 1 / 60;
       lastFrameTime = now;
 
-      // Exponential smoothing keeps progress fluid between keystrokes.
-      const follow = 1 - Math.exp(-deltaSeconds * 18);
-      let nextProgress = displayedProgressRef.current + (target - displayedProgressRef.current) * follow;
-      if (Math.abs(target - nextProgress) < 0.00035) nextProgress = target;
-      displayedProgressRef.current = nextProgress;
-      placeRunner(nextProgress);
+      // Spring integration in fixed sub-steps so any refresh rate behaves
+      // the same (60, 120 or 144 Hz).
+      let remaining = deltaSeconds;
+      while (remaining > 0) {
+        const h = Math.min(remaining, 1 / 240);
+        const accel =
+          OMEGA * OMEGA * (target - displayedProgressRef.current) -
+          2 * ZETA * OMEGA * velocityRef.current;
+        velocityRef.current += accel * h;
+        displayedProgressRef.current += velocityRef.current * h;
+        // Keystroke kick spring (head dip and body nudge).
+        const kickState = kickRef.current;
+        kickState.velocity += (-260 * kickState.value - 22 * kickState.velocity) * h;
+        kickState.value += kickState.velocity * h;
+        remaining -= h;
+      }
+      if (
+        Math.abs(target - displayedProgressRef.current) < 0.00035 &&
+        Math.abs(velocityRef.current) < 0.0004
+      ) {
+        displayedProgressRef.current = target;
+        velocityRef.current = 0;
+      }
+      displayedProgressRef.current = clampProgress(displayedProgressRef.current);
+      if (Math.abs(displayedProgressRef.current - lastPlacedRef.current) > 1e-5) {
+        placeRunner(displayedProgressRef.current);
+        lastPlacedRef.current = displayedProgressRef.current;
+      }
 
       /*
        * Speed comes from recent typing, never from a test-long average:
@@ -364,6 +452,9 @@ export default function TypingArcRunner({
        *   decay is a touch slower (he coasts to a stop instead of freezing).
        */
       if (target !== lastTargetRef.current) {
+        if (target > lastTargetRef.current && activeRef.current) {
+          kickRef.current.velocity += 14;
+        }
         lastTargetRef.current = target;
         lastProgressChangeAtRef.current = now;
       }
@@ -381,6 +472,7 @@ export default function TypingArcRunner({
       const targetMove = clamp(speed / 10, 0, 1);
       moveBlendRef.current +=
         (targetMove - moveBlendRef.current) * (1 - Math.exp(-deltaSeconds / 0.22));
+      if (moveBlendRef.current < 0.001 && targetMove === 0) moveBlendRef.current = 0;
       const move = moveBlendRef.current;
       const intensity = clamp(speed / 95, 0, 1);
 
@@ -443,6 +535,30 @@ export default function TypingArcRunner({
         stroke="none"
         aria-hidden="true"
       />
+      <path
+        ref={trailGlowRef}
+        d={FOCUS_ARC_PATH}
+        fill="none"
+        stroke="var(--app-accent)"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeDasharray="0 0 0 0"
+        vectorEffect="non-scaling-stroke"
+        opacity="0.16"
+        aria-hidden="true"
+      />
+      <path
+        ref={trailRef}
+        d={FOCUS_ARC_PATH}
+        fill="none"
+        stroke="var(--app-accent)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeDasharray="0 0 0 0"
+        vectorEffect="non-scaling-stroke"
+        opacity="0.9"
+        aria-hidden="true"
+      />
       <g
         ref={runnerRef}
         className="focus-arc-runner"
@@ -454,8 +570,11 @@ export default function TypingArcRunner({
         aria-hidden="true"
         focusable="false"
       >
+        {/* Faint contact shadow replaces the old per-frame drop-shadow filter. */}
+        <ellipse cx="0" cy="1.5" rx="17" ry="1.6" fill="var(--app-accent)" opacity="0.14" />
+
         {/* Speed trails, streamed behind him. */}
-        <g fill="none" stroke="var(--app-accent)" strokeWidth="2.4" strokeLinecap="round">
+        <g fill="none" stroke="var(--app-accent)" strokeWidth="1.2" strokeLinecap="round">
           {[0, 1, 2].map((i) => (
             <path
               key={i}
@@ -479,16 +598,12 @@ export default function TypingArcRunner({
           {/* A short, upturned goat tail, not a stack of voxel cubes. */}
           <g ref={tailRef} transform="translate(14 -43)">
             <path className="focus-arc-runner-head" d="M -2 4 C 2 2 4 -2 3 -8 C 8 -6 8 1 3 6 Z" />
-            <path className="focus-arc-runner-patch" d="M 3 -8 Q 8 -6 6 -1 Q 4 -2 3 -8 Z" />
           </g>
           {/* Rounded ribcage, tucked belly, soft haunch and raised chest.
               The footprint and leg attachment points are unchanged. */}
           <path className="focus-arc-runner-head" d="M -14 -39 C -12 -46 -5 -47 4 -45 C 12 -45 17 -40 17 -34 C 18 -27 12 -22 6 -22 L -5 -22 C -12 -23 -16 -28 -16 -34 Z" />
-          <path className="focus-arc-runner-patch" opacity="0.6" d="M -12 -39 C -7 -44 3 -44 10 -41 C 4 -42 -3 -40 -8 -37 Q -11 -35 -12 -39 Z" />
-          <path className="focus-arc-runner-shade" opacity="0.34" d="M -12 -28 Q 1 -22 14 -30 Q 11 -21 2 -22 L -5 -22 Q -10 -23 -12 -28 Z" />
           {/* The neck grows into the head instead of a box sitting on a box. */}
           <path className="focus-arc-runner-coat" d="M -15 -25 C -22 -28 -24 -38 -21 -45 Q -18 -50 -13 -47 C -9 -42 -9 -35 -4 -29 Q -8 -24 -15 -25 Z" />
-          <path className="focus-arc-runner-patch" opacity="0.4" d="M -21 -42 Q -22 -33 -15 -28 Q -19 -34 -18 -42 Z" />
           {/* Exact header face, with its splayed ears, swept horns, tapered
               muzzle and beard. A small three-quarter presentation lets the
               familiar face stay readable while the body travels left. */}
@@ -503,10 +618,8 @@ export default function TypingArcRunner({
             {/* Bright, rounded eyes add warmth without changing the logo's
                 silhouette. The existing blink clock animates both together. */}
             <g ref={eyeRef}>
-              <ellipse className="focus-arc-runner-dark" cx="-21" cy="-17.2" rx="1.45" ry="1.8" />
-              <ellipse className="focus-arc-runner-dark" cx="-8.6" cy="-17.2" rx="1.45" ry="1.8" />
-              <circle className="focus-arc-runner-eye" cx="-21.4" cy="-17.8" r="0.48" />
-              <circle className="focus-arc-runner-eye" cx="-9" cy="-17.8" r="0.48" />
+              <ellipse className="focus-arc-runner-dark" cx="-21" cy="-17.2" rx="1.1" ry="1.4" />
+              <ellipse className="focus-arc-runner-dark" cx="-8.6" cy="-17.2" rx="1.1" ry="1.4" />
             </g>
           </g>
         </g>
