@@ -162,7 +162,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
   // --- start up -------------------------------------------------------------
   useEffect(() => {
     conf.current = restore(locale, languages, durations, preset); setSettings(conf.current); setTouch(onlyTouch());
-    const stage = shell.current!.closest<HTMLElement>("[data-stage]")!, ridge = (scene.current = new RidgeScene(canvas.current!, { veil: () => {
+    const stage = shell.current!.closest<HTMLElement>("[data-stage]")!, ridge = (scene.current = new RidgeScene(canvas.current!, { cruise: HERO_PACE, veil: () => {
       const el = area.current, box = canvas.current; if (!el || !box || state.current === "done" || !el.offsetParent) return null;
       const r = el.getBoundingClientRect(), flow = conf.current.flow; return { y: r.top - box.getBoundingClientRect().top + r.height * (flow ? 0.42 : 0.5), h: r.height * (flow ? 0.7 : 0.9), bottom: ((flow && el.querySelector(".caret")?.getBoundingClientRect().bottom) || r.bottom + 24) - box.getBoundingClientRect().top };
     } }));

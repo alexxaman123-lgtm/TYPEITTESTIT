@@ -50,6 +50,8 @@ export interface RidgeOptions {
   /** Height of the ridge line, 0 (top) to 1 (bottom). */
   level?: number;
   zoom?: number;
+  /** Pace to start with, so the goat is already running when the page opens. */
+  cruise?: number;
   /** Size of the moon, 1 is the usual one. */
   moon?: number;
   /** Run on the spot instead of moving to the middle of the screen. */
@@ -109,7 +111,7 @@ export class RidgeScene {
 
   constructor(private canvas: HTMLCanvasElement, private opt: RidgeOptions = {}) {
     this.ctx = canvas.getContext("2d")!;
-    this.pal = readPalette();
+    this.pal = readPalette(); this.cruise = this.pace = opt.cruise ?? 0; if (this.cruise && !this.still) for (let i = 0; i < 40; i++) { this.goat.speed = this.cruise * PER_WPM; this.goat.update(1 / 60); }
     const rnd = random(7);
     this.stars = Array.from({ length: 110 }, () => ({ x: rnd(), y: Math.pow(rnd(), 1.5) * 0.72, r: 0.4 + rnd() * rnd() * 1.5, p: rnd() * 6.28 }));
     this.motes = Array.from({ length: 46 }, () => ({ x: rnd(), y: rnd(), z: 0.25 + rnd() * 0.75, r: 0.6 + rnd() * 1.7, s: rnd() * 6.28 }));

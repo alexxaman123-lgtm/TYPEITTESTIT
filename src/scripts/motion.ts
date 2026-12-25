@@ -43,8 +43,7 @@ if (!still) {
 }
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-ridge]")) {
-  const small = canvas.clientWidth < 760, scene = new RidgeScene(canvas, small ? { stay: true, anchor: 0.76, zoom: 0.86 } : { stay: true, anchor: 0.82, level: 0.84, zoom: 1.12, moon: 1.1 });
-  scene.cruise = 36;
+  const small = canvas.clientWidth < 760, scene = new RidgeScene(canvas, small ? { stay: true, cruise: 36, anchor: 0.76, zoom: 0.86 } : { stay: true, cruise: 36, anchor: 0.82, level: 0.84, zoom: 1.12, moon: 1.1 });
   let y = window.scrollY, at = performance.now(), rest = 0;
   window.addEventListener("scroll", () => {
     const now = performance.now(), speed = Math.abs(window.scrollY - y) / Math.max(16, now - at); y = window.scrollY; at = now;
