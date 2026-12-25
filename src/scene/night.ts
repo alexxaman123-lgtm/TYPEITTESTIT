@@ -95,6 +95,7 @@ export class Night {
   private still = reducedMotion();
   private stop: () => void = () => undefined;
   private gone = false;
+  private odd = false;
   private resize: ResizeObserver;
   private onTheme = () => { this.pal = readPalette(); this.moonR = 0; if (this.still) this.frame(0); };
   private onPointer = (e: PointerEvent) => { if (e.pointerType !== "touch") { this.pointer.tx = e.clientX / window.innerWidth - 0.5; this.pointer.ty = e.clientY / window.innerHeight - 0.5; } };
@@ -242,7 +243,8 @@ export class Night {
 
     // The goat's outline, eye and coat: a small drawing, renewed every frame.
     const scale = clamp(zoom * ratio, 0.6, 2.4), size = Math.ceil(TILE[2] * scale), { skin, pen } = this, picture = (goat: Goat, palette: ScenePalette["goat"], unit: number) => { if (skin.width !== size) skin.width = skin.height = size; else pen.clearRect(0, 0, size, size); goat.draw(pen, -TILE[0] * scale, -TILE[1] * scale, scale, palette); gl.activeTexture(gl.TEXTURE0 + unit); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, skin); };
-    const sky = !!this.opt.sky; if (!sky) picture(this.goat, pal.goat, 5); const haunted = this.ghostGap !== null && this.ghost && run > 0.3; if (haunted) picture(this.ghost!, { ...pal.goat, body: pal.moon[1], bodyLow: pal.moon[2], far: pal.moon[2], rim: pal.moon[0] }, 9);
+    // On the small scenes above other pages he is drawn every second time; the hills still move with every picture.
+    const sky = !!this.opt.sky, rest = !!this.opt.stay && !this.wantRun && !this.still && (this.odd = !this.odd); if (!sky && !rest) picture(this.goat, pal.goat, 5); const haunted = this.ghostGap !== null && this.ghost && run > 0.3; if (haunted) picture(this.ghost!, { ...pal.goat, body: pal.moon[1], bodyLow: pal.moon[2], far: pal.moon[2], rim: pal.moon[0] }, 9);
 
     gl.disable(gl.BLEND); gl.bindVertexArray(kit.quad); const draw = (to: Plate | null) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to?.frame ?? null); gl.viewport(0, 0, to?.w ?? W, to?.h ?? H); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
     if (relief) {

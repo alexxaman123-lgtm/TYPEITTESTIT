@@ -1,6 +1,6 @@
 // Cuts the fonts down to what the site uses. All of them are under the SIL Open Font License.
 //
-//   npm i --no-save subset-font
+//   npm i --no-save subset-font @fontsource-variable/anybody @fontsource-variable/onest
 //   node scripts/fonts.mjs latin                                              Anybody and Onest
 //   node scripts/fonts.mjs headings path/to/DelaGothicOne-Regular.ttf dist    Japanese and Ukrainian headings
 //

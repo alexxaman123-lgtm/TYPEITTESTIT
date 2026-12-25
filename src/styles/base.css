@@ -65,10 +65,12 @@ html:is([lang="ja"], [lang="uk"], [lang="zh"], [lang="ko"]) .display { line-heig
 .key kbd { font: 600 12px/1 var(--text-face); opacity: 0.72; padding: 5px 7px; border-radius: 6px; background: rgb(0 0 0 / 0.18); }
 .key-main { background: var(--app-primary); color: var(--app-on-primary); --cap-edge: color-mix(in srgb, var(--app-primary) 58%, black); }
 .key-main:hover { background: color-mix(in srgb, var(--app-primary) 88%, white); }
-/* A spark that keeps running round the edge of the main key. */
-@property --spark { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.key-main::after { content: ""; position: absolute; inset: -1px; padding: 2px; border-radius: 13px; pointer-events: none; background: conic-gradient(from var(--spark), transparent 0 74%, color-mix(in srgb, var(--app-on-primary) 40%, transparent) 82%, var(--app-on-primary) 86%, transparent 92%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spark 3.2s linear infinite; }
-@keyframes spark { to { --spark: -360deg; } }
+/* A spark that keeps running round the edge of the main key: a turning light behind the face, of which only the rim shows.
+   Turning is something the graphics chip does alone, so the page is not painted again for it. */
+.key-main { isolation: isolate; overflow: clip; }
+.key-main::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: calc(100% + 50px); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; background: conic-gradient(transparent 0 74%, color-mix(in srgb, var(--app-on-primary) 40%, transparent) 82%, var(--app-on-primary) 86%, transparent 92%); animation: spark 3.2s linear infinite; }
+.key-main::after { content: ""; position: absolute; z-index: -1; inset: 2px; border-radius: 10px; pointer-events: none; background: inherit; }
+@keyframes spark { to { transform: rotate(-360deg); } }
 
 .cap { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 10px; border-radius: 9px; background: var(--cap); color: var(--app-ink); font: 600 16px/1 var(--text-face); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-ink) 15%, transparent), 0 4px 0 var(--cap-edge); }
 .cap sup { font-size: 11px; color: var(--app-text-muted); margin-left: 4px; }

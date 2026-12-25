@@ -74,7 +74,7 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
   },
   de: {
     nav: "Üben", title: "10-Finger-Schreiben lernen: kostenloser Tippkurs | GOATTYPE",
-    description: "Lerne das 10-Finger-System in {n} kostenlosen Lektionen. Jede bringt ein paar Tasten dazu, zeigt den richtigen Finger auf einer 3D-Tastatur und nutzt echte Wörter.",
+    description: "Lerne das 10-Finger-System in {n} kostenlosen Lektionen. Jede bringt neue Tasten und zeigt dir auf einer 3D-Tastatur den richtigen Finger. Mit echten Wörtern.",
     h1: "10-Finger-Schreiben lernen", intro: "Lerne blind zu tippen. Jede Lektion bringt ein paar Tasten dazu, und die Hände auf der Tastatur zeigen dir den richtigen Finger.",
     ui: {
       lesson: "Lektion {n}", newKeys: "Neue Tasten", names: { accents: "Das ß", sentences: "Ganze Sätze", numbers: "Zahlen" },
@@ -242,7 +242,7 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
   },
   id: {
     nav: "Latihan", title: "Belajar mengetik 10 jari gratis untuk pemula | GOATTYPE",
-    description: "Belajar mengetik 10 jari dengan {n} pelajaran gratis. Setiap pelajaran menambah beberapa tombol, menunjukkan jari yang tepat di keyboard 3D, dan memakai kata nyata.",
+    description: "Belajar mengetik 10 jari dalam {n} pelajaran gratis. Tiap pelajaran menambah beberapa tombol dan menunjukkan jari yang tepat di keyboard 3D.",
     h1: "Belajar mengetik 10 jari", intro: "Belajar mengetik tanpa melihat keyboard. Setiap pelajaran menambah beberapa tombol, dan tangan di keyboard menunjukkan jari mana yang dipakai.",
     ui: {
       lesson: "Pelajaran {n}", newKeys: "Tombol baru", names: { accents: "Huruf khusus", sentences: "Kalimat utuh", numbers: "Angka" },

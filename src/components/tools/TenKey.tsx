@@ -27,24 +27,25 @@ export function judge(goal: string, typed: string, tally: Tally): boolean {
   tally.entries++; const clean = goal === typed; if (clean) { tally.right++; tally.clean++; } return clean;
 }
 
+interface Play { seconds: number; kind: Kind; next: string[]; typed: string; tape: Entry[]; status: "idle" | "running" | "done"; left: number; tally: Tally; kph: number }
+const start: Play = { seconds: 60, kind: "whole", next: ["4821", "97", "3506", "718"], typed: "", tape: [], status: "idle", left: 60, tally: fresh(), kph: 0 };
+const perHour = (right: number, ms: number) => (ms > 0 ? Math.round(right / (ms / 3600000) / 10) * 10 : 0);
+
 /** The number pad test: amounts to enter, a paper tape that keeps them, and key presses per hour at the end. */
 export default function TenKey({ t }: { t: TenKeyUi }) {
-  const [seconds, setSeconds] = useState(60), [kind, setKind] = useState<Kind>("whole"), [next, setNext] = useState<string[]>(["4821", "97", "3506", "718"]), [typed, setTyped] = useState(""), [tape, setTape] = useState<Entry[]>([]), [status, setStatus] = useState<"idle" | "running" | "done">("idle"), [left, setLeft] = useState(60), [down, setDown] = useState(""), [locked, setLocked] = useState(true), [best, setBest] = useState(0), [, paint] = useState(0);
-  const box = useRef<HTMLDivElement>(null), roll = useRef<HTMLDivElement>(null), tally = useRef(fresh()), start = useRef(0), live = useRef({ seconds, kind, next, typed, status });
-  live.current = { seconds, kind, next, typed, status };
-
-  const reset = useCallback((to: { seconds?: number; kind?: Kind } = {}) => { const s = to.seconds ?? live.current.seconds, k = to.kind ?? live.current.kind; tally.current = fresh(); setSeconds(s); setKind(k); setNext(queue(k, 4)); setTyped(""); setTape([]); setLeft(s); setStatus("idle"); document.documentElement.removeAttribute("data-run"); }, []);
-  const rate = (at = performance.now()) => { const hours = Math.min(live.current.seconds * 1000, at - start.current) / 3600000; return start.current && hours > 0 ? Math.round(tally.current.right / hours / 10) * 10 : 0; };
+  const [play, setPlay] = useState(start), [down, setDown] = useState(""), [locked, setLocked] = useState(true), [best, setBest] = useState(0), live = useRef(play), began = useRef(0), box = useRef<HTMLDivElement>(null), roll = useRef<HTMLDivElement>(null);
+  const put = useCallback((patch: Partial<Play>) => { live.current = { ...live.current, ...patch }; setPlay(live.current); }, []);
+  const reset = useCallback((to: { seconds?: number; kind?: Kind } = {}) => { const seconds = to.seconds ?? live.current.seconds, kind = to.kind ?? live.current.kind; document.documentElement.removeAttribute("data-run"); put({ seconds, kind, next: queue(kind, 4), typed: "", tape: [], status: "idle", left: seconds, tally: fresh(), kph: 0 }); }, [put]);
   const finish = useCallback(() => {
     // The entry in progress counts as far as it is right.
-    const { next: q, typed: now } = live.current; for (let i = 0; i < now.length; i++) if (now[i] === q[0][i]) tally.current.right++; else tally.current.wrong++;
-    const kph = Math.round(tally.current.right / (live.current.seconds / 3600) / 10) * 10; setStatus("done"); document.documentElement.removeAttribute("data-run"); sounds.finish(kph >= 8000 ? 2 : 1);
-    setBest((b) => { const top = Math.max(b, kph); try { localStorage.setItem(BEST, String(top)); } catch { /* storage blocked */ } return top; });
-  }, []);
+    const { next, typed, tally, seconds } = live.current; for (let i = 0; i < typed.length; i++) if (typed[i] === next[0][i]) tally.right++; else tally.wrong++;
+    const kph = perHour(tally.right, seconds * 1000); document.documentElement.removeAttribute("data-run"); put({ status: "done", kph }); sounds.finish(kph >= 8000 ? 2 : 1);
+    setBest((old) => { const top = Math.max(old, kph); try { localStorage.setItem(BEST, String(top)); } catch { /* storage blocked */ } return top; });
+  }, [put]);
 
   useEffect(() => { reset(); try { setBest(Number(localStorage.getItem(BEST)) || 0); } catch { /* storage blocked */ } return () => document.documentElement.removeAttribute("data-run"); }, [reset]);
-  useEffect(() => { if (status !== "running") return; const id = window.setInterval(() => { const rest = live.current.seconds - (performance.now() - start.current) / 1000; if (rest <= 0) finish(); else { setLeft(Math.ceil(rest)); paint((n) => n + 1); } }, 200); return () => window.clearInterval(id); }, [status, finish]);
-  useEffect(() => { roll.current?.scrollTo({ top: roll.current.scrollHeight, behavior: "smooth" }); }, [tape.length]);
+  useEffect(() => { if (play.status !== "running") return; const id = window.setInterval(() => { const ms = performance.now() - began.current, { seconds, tally } = live.current; if (ms >= seconds * 1000) finish(); else put({ left: Math.ceil(seconds - ms / 1000), kph: perHour(tally.right, ms) }); }, 200); return () => window.clearInterval(id); }, [play.status, finish, put]);
+  useEffect(() => { roll.current?.scrollTo({ top: roll.current.scrollHeight, behavior: "smooth" }); }, [play.tape.length]);
 
   useEffect(() => {
     const onDown = (e: KeyboardEvent) => {
@@ -57,15 +58,15 @@ export default function TenKey({ t }: { t: TenKeyUi }) {
       const digit = /^\d$/.test(e.key) ? e.key : (e.key === "." || e.key === "," || e.code === "NumpadDecimal") && e.key.length === 1 ? "." : "", enter = e.key === "Enter" || (pad && e.key === "+");
       if (!digit && !enter && e.key !== "Backspace") return; if (enter && el?.matches("button,a,summary")) return; e.preventDefault(); if (e.repeat && digit) return; sounds.unlock();
       if (digit) {
-        if (s.status === "idle") { start.current = performance.now(); setStatus("running"); document.documentElement.setAttribute("data-run", ""); if (r.top < 0 || r.bottom > window.innerHeight) window.scrollTo({ top: window.scrollY + r.top - 30, behavior: "instant" }); }
-        tally.current[pad ? "pad" : "top"]++; if (s.typed.length > 11) return; if (s.next[0][s.typed.length] === digit) sounds.key(digit); else sounds.error(); setTyped(s.typed + digit); live.current.typed = s.typed + digit;
-      } else if (e.key === "Backspace") { setTyped(s.typed.slice(0, -1)); live.current.typed = s.typed.slice(0, -1); }
-      else if (s.typed) { const clean = judge(s.next[0], s.typed, tally.current); if (clean) sounds.key(" "); else sounds.error(); const goal = s.next[0], rest = [...s.next.slice(1), amount(s.kind)]; setTape((list) => [...list, { goal, typed: s.typed }].slice(-60)); setNext(rest); setTyped(""); live.current.next = rest; live.current.typed = ""; }
+        if (s.status === "idle") { began.current = performance.now(); document.documentElement.setAttribute("data-run", ""); if (r.top < 0 || r.bottom > window.innerHeight) window.scrollTo({ top: window.scrollY + r.top - 30, behavior: "instant" }); }
+        s.tally[pad ? "pad" : "top"]++; if (s.typed.length > 11) return; if (s.next[0][s.typed.length] === digit) sounds.key(digit); else sounds.error(); put({ typed: s.typed + digit, status: "running" });
+      } else if (e.key === "Backspace") put({ typed: s.typed.slice(0, -1) });
+      else if (s.typed) { const goal = s.next[0]; if (judge(goal, s.typed, s.tally)) sounds.key(" "); else sounds.error(); put({ tape: [...s.tape, { goal, typed: s.typed }].slice(-60), next: [...s.next.slice(1), amount(s.kind)], typed: "" }); }
     };
     const onUp = () => setDown(""); window.addEventListener("keydown", onDown); window.addEventListener("keyup", onUp); return () => { window.removeEventListener("keydown", onDown); window.removeEventListener("keyup", onUp); };
-  }, [reset]);
+  }, [put, reset]);
 
-  const n = tally.current, all = n.right + n.wrong, accuracy = all ? (100 * n.right) / all : 100, done = status === "done", kph = done ? Math.round(n.right / (seconds / 3600) / 10) * 10 : rate(), goal = next[0], want = typed.length < goal.length ? (goal.startsWith(typed) ? goal[typed.length] : "") : "⏎", number = (v: number) => v.toLocaleString(t.format);
+  const { seconds, kind, next, typed, tape, status, left, tally: n, kph } = play, all = n.right + n.wrong, accuracy = all ? (100 * n.right) / all : 100, done = status === "done", goal = next[0], want = typed.length < goal.length ? (goal.startsWith(typed) ? goal[typed.length] : "") : "⏎", number = (v: number) => v.toLocaleString(t.format);
   return (
     <div className="tenkey wide" ref={box}>
       <div className="tenkey-bar">
@@ -87,7 +88,7 @@ export default function TenKey({ t }: { t: TenKeyUi }) {
             <>
               <p className="tenkey-goal" aria-live="off">{[...goal].map((c, i) => <i key={i} className={i < typed.length ? (typed[i] === c ? "ok" : "bad") : i === typed.length ? "next" : ""}>{c}</i>)}{typed.length > goal.length && <i className="bad">{typed.slice(goal.length)}</i>}<i className={`enter${typed.length >= goal.length ? " next" : ""}`}>⏎</i></p>
               <p className="tenkey-queue" aria-hidden="true">{next.slice(1).map((v, i) => <span key={i}>{v}</span>)}</p>
-              <dl className="stats"><div><dt>KPH</dt><dd>{status === "running" && n.right > 12 ? number(rate()) : "–"}</dd></div><div><dt>{t.accuracy}</dt><dd>{Math.round(accuracy)}%</dd></div><div><dt>{t.left}</dt><dd>{left}</dd></div></dl>
+              <dl className="stats"><div><dt>KPH</dt><dd>{status === "running" && n.right > 12 ? number(kph) : "–"}</dd></div><div><dt>{t.accuracy}</dt><dd>{Math.round(accuracy)}%</dd></div><div><dt>{t.left}</dt><dd>{left}</dd></div></dl>
               <p className="soft">{locked ? (status === "idle" ? t.start : t.stop) : t.numLock}</p>
             </>
           )}

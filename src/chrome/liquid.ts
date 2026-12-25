@@ -1,5 +1,5 @@
-import { Fluid, QUAD } from "./fluid";
-import { LIGHT, program, type Program, type Vec3 } from "./gl";
+import { Fluid, QUAD, SOLVER } from "./fluid";
+import { LIGHT, type Program, type Source, type Vec3 } from "./gl";
 
 /** The folded surface of molten metal, without a fluid in it yet. Shared by the pool and the wake. */
 export const SURFACE = `float surface(vec2 p) { for (float i = 1.0; i < 4.0; i++) { p.x += 0.62 / i * sin(i * 1.55 * p.y + uTime * 0.23 + 0.3 * i); p.y += 0.58 / i * sin(i * 1.7 * p.x - uTime * 0.19 + 1.7 * i); } return sin(p.x * 1.3 + p.y) + 0.35 * sin(p.y * 2.1 - p.x); }`;
@@ -19,10 +19,13 @@ void main() {
   vec2 q = (uv - 0.5) * vec2(min(uAspect, 1.7) / 1.7, 1.0); float quiet = mix(1.0, smoothstep(0.12, 0.66, length(q * vec2(1.0, 1.2))), uCalm); o = vec4(film(metal * mix(0.07, 1.0, quiet)), 1.0) * uAlpha;
 }`;
 
+/** Everything the pool needs from the graphics driver. */
+export const LIQUID = { ...SOLVER, metal: [QUAD, METAL, ["aEdge"]] } satisfies Record<string, Source>;
+
 export class Liquid extends Fluid {
   private metal: Program;
   private time = 20;
-  constructor(private context: WebGL2RenderingContext) { super(context, { flow: [160, 96], load: [320, 192], rounds: 14, calm: 0.9, fade: 0.42 }); this.metal = program(context, QUAD, METAL, ["aEdge"]); }
+  constructor(private context: WebGL2RenderingContext, ready: Record<keyof typeof LIQUID, Program>) { super(context, { flow: [160, 96], load: [320, 192], rounds: 14, calm: 0.9, fade: 0.42 }, ready); this.metal = ready.metal; }
   override step(dt: number, aspect: number) { this.time += dt; super.step(dt, aspect); }
 
   /** Paints the surface over the whole canvas. `calm` darkens the middle, where text sits. */

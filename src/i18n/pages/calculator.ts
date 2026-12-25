@@ -8,6 +8,9 @@ export interface CalcCopy {
 }
 export const CALC_LOCALES = ["en", "ja"] as const;
 
+/** Last column of the table: how long a page takes, or in Japanese the characters after conversion. */
+export function perPage(wpm: number, ja: boolean): string { const keys = wpm * 5, seconds = Math.round(108000 / keys); return ja ? `約${Math.round(keys / 2.3)}字` : `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, "0")} s`; }
+
 export const CALCULATOR: Record<(typeof CALC_LOCALES)[number], CalcCopy> = {
   en: {
     title: "WPM Calculator: Words per Minute, CPM and KPH | GOATTYPE",
@@ -30,7 +33,7 @@ export const CALCULATOR: Record<(typeof CALC_LOCALES)[number], CalcCopy> = {
     ],
   },
   ja: {
-    title: "タイピング速度の計算・換算｜WPM・打/分・KPH・文字/分【GOATTYPE】",
+    title: "タイピング速度の計算｜WPM・打/分・KPHを換算【GOATTYPE】",
     description: "入力した文字数と時間から、タイピングの速さを計算します。WPM・打/分・KPH・1分あたりの文字数をまとめて換算。計算方法と早見表つき、登録不要です。",
     h1: "タイピング速度の計算", intro: "ほかのサイトや検定の結果を、別の単位に直したいときに使ってください。WPM、打/分、KPH、変換後の文字数を換算できます。",
     ui: {

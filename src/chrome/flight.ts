@@ -1,6 +1,6 @@
 import { animate, reducedMotion } from "../scene/ticker";
-import { context, light, LIGHT, mix, multiply, perspective, program, studio, type Program, type Vec3 } from "./gl";
-import { Liquid } from "./liquid";
+import { context, light, LIGHT, mix, multiply, perspective, programs, studio, type Program, type Source, type Vec3 } from "./gl";
+import { LIQUID, Liquid } from "./liquid";
 import { elastic, expo, Moves, quart } from "./tween";
 
 /**
@@ -18,6 +18,8 @@ void main() {
   float up = step(0.29, vLocal.z); vec2 uv = vLocal.xy * 1.5 + 0.5; float ink = 0.0; if (up > 0.5 && all(greaterThan(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) ink = texture(uFaces, (uCell + vec2(uv.x, 1.0 - uv.y)) / 4.0).r;
   c *= mix(0.42, 1.0, smoothstep(-0.36, -0.1, vLocal.z)); c = mix(c, vec3(0.012) + uAccent * uLit * 1.5, ink); c += uAccent * uLit * 0.18 * (1.0 - ink); o = vec4(film(c), 1.0) * uAlpha;
 }`;
+
+const SOURCES = { ...LIQUID, cap: [VERTEX, FRAGMENT, ["aPosition", "aNormal"]] } satisfies Record<string, Source>;
 
 interface Flyer { letter: string; x: number; y: number; high: number; low: number; size: number; tilt: number; wide?: boolean; pos: Vec3; spin: Vec3; grow: number; off: { x: number; y: number; vx: number; vy: number }; lit: number; seed: number }
 /** Letter, place around the middle (-1 to 1), size, tilt in degrees; whether it is for wide screens only, and its height on narrow ones, where the words need the middle. */
@@ -45,12 +47,13 @@ export class Flight {
   private onDown = (e: PointerEvent) => { const k = this.nearest(e.clientX, e.clientY); if (k) this.pop(k); };
   private onTheme = () => { if (reducedMotion()) this.frame(0.016); };
 
-  static create(canvas: HTMLCanvasElement): Flight | null { const gl = context(canvas); if (!gl) return null; try { return new Flight(canvas, gl); } catch { return null; } }
-  private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext) {
-    studio(gl); this.liquid = new Liquid(gl); this.program = program(gl, VERTEX, FRAGMENT, ["aPosition", "aNormal"]); [this.vao, this.count] = this.cap(); this.faces = gl.createTexture()!; this.sheet.width = this.sheet.height = 512; this.keys.forEach((k, i) => this.write(i, k.letter)); this.upload();
+  static async create(canvas: HTMLCanvasElement): Promise<Flight | null> { const gl = context(canvas); if (!gl) return null; try { return new Flight(canvas, gl, await programs(gl, SOURCES)); } catch { return null; } }
+  private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext, ready: Record<keyof typeof SOURCES, Program>) {
+    studio(gl); this.liquid = new Liquid(gl, ready); this.program = ready.cap; [this.vao, this.count] = this.cap(); this.faces = gl.createTexture()!; this.sheet.width = this.sheet.height = 512; this.keys.forEach((k, i) => this.write(i, k.letter)); this.upload();
     window.addEventListener("pointermove", this.onMove, { passive: true }); canvas.addEventListener("pointerdown", this.onDown); window.addEventListener("themechange", this.onTheme);
     if (reducedMotion()) { this.alpha = 1; this.keys.forEach((k) => { k.grow = 1; k.pos[2] = 0; }); this.frame(0.016); return; }
-    this.stop = animate(canvas, (dt) => this.frame(dt)); this.watch = new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.42) this.rise(); }, { threshold: [0, 0.2, 0.42, 0.6] }); this.watch.observe(canvas);
+    // One picture nobody sees yet, so the graphics driver has everything ready when the first real one is due.
+    this.frame(0.016); this.stop = animate(canvas, (dt) => this.frame(dt)); this.watch = new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.42) this.rise(); }, { threshold: [0, 0.2, 0.42, 0.6] }); this.watch.observe(canvas);
   }
   destroy() { this.stop(); this.watch?.disconnect(); window.removeEventListener("pointermove", this.onMove); window.removeEventListener("themechange", this.onTheme); this.canvas.removeEventListener("pointerdown", this.onDown); this.gl.getExtension("WEBGL_lose_context")?.loseContext(); }
 

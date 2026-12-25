@@ -18,13 +18,13 @@ interface Props { names: string[]; current: number; stars: number[]; label: stri
 export default function Climb({ names, current, stars, label, onPick }: Props) {
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), goal = useRef(current), [width, setWidth] = useState(1100);
   const line = ridge(width, names.length), camp = (i: number) => line[1 + i * 5], d = line.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(""), last = stars.reduce((a, s, i) => (s ? Math.max(a, i) : a), -1);
-  goal.current = current;
 
+  useEffect(() => { goal.current = current; }, [current]);
   useEffect(() => { const el = box.current!; const ro = new ResizeObserver(() => setWidth(Math.max(620, el.clientWidth))); ro.observe(el); return () => ro.disconnect(); }, []);
 
   useEffect(() => {
     const c = canvas.current!, g = c.getContext("2d")!, goat = new Goat(), still = reducedMotion(), at = (px: number) => { let i = 1; while (i < line.length - 1 && line[i][0] < px) i++; const [ax, ay] = line[i - 1], [bx, by] = line[i]; return ay + ((by - ay) * Math.max(0, Math.min(1, (px - ax) / (bx - ax || 1)))); };
-    let pal = readPalette().goat, moon = readPalette().moon, x = camp(goal.current)[0] + 11, size = 0.3, way = 1; const spot = () => camp(goal.current)[0] + 11;
+    let pal = readPalette().goat, moon = readPalette().moon, x = camp(goal.current)[0] + 11, way = 1; const size = 0.3, spot = () => camp(goal.current)[0] + 11;
     const draw = (dt: number) => {
       const left = spot() - x; if (Math.abs(left) > 1) way = Math.sign(left); const pace = still ? 0 : Math.abs(left) < 1.5 ? 0 : Math.min(210, 46 + Math.abs(left) * 1.7); x = still ? spot() : x + way * Math.min(Math.abs(left), pace * dt); goat.speed = pace / size;
       const base = at(x); goat.update(dt, (dx) => (at(x + way * dx * size) - base) / size);

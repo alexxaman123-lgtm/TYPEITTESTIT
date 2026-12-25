@@ -1,6 +1,6 @@
 import { detail } from "../scene/ticker";
-import { Fluid, QUAD } from "./fluid";
-import { light, LIGHT, program, studio, type Program } from "./gl";
+import { Fluid, QUAD, SOLVER } from "./fluid";
+import { light, LIGHT, programs, studio, type Program, type Source } from "./gl";
 import { SURFACE } from "./liquid";
 
 /**
@@ -20,6 +20,8 @@ void main() {
   vec3 metal = film(studio(r, 1.5) * 0.78 + uMoon * 0.05); float a = smoothstep(0.0, 0.05, rim); o = vec4(metal, 1.0) * a * uCover;
 }`;
 
+const SOURCES = { ...SOLVER, metal: [QUAD, WAKE, ["aEdge"]] } satisfies Record<string, Source>;
+
 export class Wake {
   private fluid: Fluid;
   private paint: Program;
@@ -31,11 +33,15 @@ export class Wake {
   private rolled = 0;
   private life = 0;
 
-  static create(): Wake | null {
+  static async create(): Promise<Wake | null> {
     const canvas = document.createElement("canvas"); canvas.className = "wake"; canvas.setAttribute("aria-hidden", "true"); const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); if (!gl) return null;
-    try { const wake = new Wake(canvas, gl); document.body.append(canvas); return wake; } catch { return null; }
+    try { const wake = new Wake(canvas, gl, await programs(gl, SOURCES)); document.body.append(canvas); return wake; } catch { return null; }
   }
-  private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext) { studio(gl); this.fluid = new Fluid(gl, { flow: [96, 54], load: [192, 108], rounds: 8, calm: 3.2, fade: 2.6, drain: 3.6 }); this.paint = program(gl, QUAD, WAKE, ["aEdge"]); canvas.hidden = true; }
+  private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext, ready: Record<keyof typeof SOURCES, Program>) {
+    studio(gl); this.fluid = new Fluid(gl, { flow: [96, 54], load: [192, 108], rounds: 8, calm: 3.2, fade: 2.6, drain: 3.6 }, ready); this.paint = ready.metal; canvas.hidden = true;
+    // A dry run on a tiny picture, so the first scroll doesn't have to wait for the graphics driver.
+    canvas.width = 64; canvas.height = 36; this.fluid.push(0.5, 0.5, 0, 0, 0.003, 0.001); this.fluid.step(1 / 60, 1.7); this.draw(64, 36, 64, 36);
+  }
 
   /** The page moved by this many pixels. */
   scroll(px: number) {
@@ -46,7 +52,7 @@ export class Wake {
   private run = (now: number) => {
     // Every second picture is enough for something this soft.
     if (this.last && now - this.last < 10.5) { this.frame = requestAnimationFrame(this.run); return; }
-    const dt = this.last ? Math.min(0.034, (now - this.last) / 1000) : 1 / 60, { gl, canvas, fluid, paint: p } = this; this.last = now; this.time += dt; this.life *= Math.exp(-dt * 2.4);
+    const dt = this.last ? Math.min(0.034, (now - this.last) / 1000) : 1 / 60, { canvas, fluid } = this; this.last = now; this.time += dt; this.life *= Math.exp(-dt * 2.4);
     if (this.life < 0.03 && !this.moved) { this.frame = 0; canvas.hidden = true; return; }
     const step = Math.max(-0.14, Math.min(0.14, this.moved)), pull = Math.min(1, (Math.abs(step) / dt) * 0.42), w = window.innerWidth, h = window.innerHeight, narrow = w < 760; this.moved = 0; this.rolled += step * 1.4;
     if (pull > 0.02) for (const side of [-1, 1]) for (let i = 0; i < 2; i++) {
@@ -55,8 +61,12 @@ export class Wake {
     }
     // The metal is dragged along with the page, but not quite as fast: that lag is what makes it look heavy.
     fluid.step(dt, w / h, step * 0.6); const scale = Math.min(1, window.devicePixelRatio || 1) * 0.62 * detail(), W = Math.round(w * scale), H = Math.round(h * scale); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    const dark = document.documentElement.classList.contains("dark"); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(fluid.quad); p.use(); gl.uniform1i(p.at("uStudio"), 0); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, fluid.carried); gl.uniform1i(p.at("uLoad"), 2); gl.activeTexture(gl.TEXTURE0);
-    gl.uniform1f(p.at("uAspect"), w / h); gl.uniform1f(p.at("uTime"), this.time); gl.uniform1f(p.at("uRolled"), -this.rolled % 62.83); gl.uniform1f(p.at("uCover"), 0.95); gl.uniform1f(p.at("uReach"), narrow ? 0.085 : 0.1); gl.uniform1f(p.at("uWhite"), dark ? 1 : 1.15); gl.uniform3fv(p.at("uMoon"), light("--app-moon", "#e3203f"));
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindVertexArray(null); this.frame = requestAnimationFrame(this.run);
+    this.draw(W, H, w, h); this.frame = requestAnimationFrame(this.run);
   };
+
+  private draw(W: number, H: number, w: number, h: number) {
+    const { gl, fluid, paint: p } = this, dark = document.documentElement.classList.contains("dark"), narrow = w < 760; gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(fluid.quad); p.use(); gl.uniform1i(p.at("uStudio"), 0); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, fluid.carried); gl.uniform1i(p.at("uLoad"), 2); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1f(p.at("uAspect"), w / h); gl.uniform1f(p.at("uTime"), this.time); gl.uniform1f(p.at("uRolled"), -this.rolled % 62.83); gl.uniform1f(p.at("uCover"), 0.95); gl.uniform1f(p.at("uReach"), narrow ? 0.056 : 0.1); gl.uniform1f(p.at("uWhite"), dark ? 1 : 1.15); gl.uniform3fv(p.at("uMoon"), light("--app-moon", "#e3203f"));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindVertexArray(null);
+  }
 }

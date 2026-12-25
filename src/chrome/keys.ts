@@ -35,7 +35,7 @@ const PRINT: Partial<Record<Locale, string[]>> = {
   pt: ["'1234567890-=", "qwertyuiop´[]", "asdfghjklç~", "zxcvbnm,.;"], tr: ["\"1234567890*-", "qwertyuıopğü,", "asdfghjklşi", "zxcvbnmöç."], uk: ["'1234567890-=", "йцукенгшщзхї\\", "фівапролджє", "ячсмитьбю."], ko: ["`1234567890-=", "ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ[]\\", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ;'", "ㅋㅌㅊㅍㅠㅜㅡ,./"],
 };
 /** Characters that need Shift, and the key they sit on. */
-const SHIFTED: Partial<Record<Locale, Record<string, string>>> = { de: { "?": "ß" }, fr: { ".": ";", "?": ",", 1: "&", 2: "é", 3: "\"", 4: "'", 5: "(", 6: "-", 7: "è", 8: "_", 9: "ç", 0: "à" }, es: { "?": "'", "¿": "¡" }, it: { "?": "'", é: "è" }, pt: { "?": ";" }, tr: { "?": "*" }, uk: { "?": "7" }, ko: { "?": "/", ㅃ: "ㅂ", ㅉ: "ㅈ", ㄸ: "ㄷ", ㄲ: "ㄱ", ㅆ: "ㅅ", ㅒ: "ㅐ", ㅖ: "ㅔ" } };
+const SHIFTED: Partial<Record<Locale, Record<string, string>>> = { de: { "?": "ß" }, fr: { ".": ";", "?": ",", 1: "&", 2: "é", 3: "\"", 4: "'", 5: "(", 6: "-", 7: "è", 8: "_", 9: "ç", 0: "à" }, es: { "?": "'", "¿": "¡" }, it: { "?": "'", é: "è" }, pt: { "?": ";" }, tr: { "?": "*", "'": "2" }, uk: { "?": "7" }, ko: { "?": "/", ㅃ: "ㅂ", ㅉ: "ㅈ", ㄸ: "ㄷ", ㄲ: "ㄱ", ㅆ: "ㅅ", ㅒ: "ㅐ", ㅖ: "ㅔ" } };
 /** Letters behind AltGr. */
 const ALT: Partial<Record<Locale, Record<string, string>>> = { pl: { ą: "a", ć: "c", ę: "e", ł: "l", ń: "n", ó: "o", ś: "s", ź: "x", ż: "z" }, uk: { ґ: "г" } };
 /** Accent keys that are pressed before the letter: accent, then the key and whether it needs Shift. */

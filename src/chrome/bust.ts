@@ -1,5 +1,5 @@
 import { animate, reducedMotion } from "../scene/ticker";
-import { context, light, LIGHT, loadMesh, lookAt, mix, multiply, perspective, program, studio, UNPACK, type Program, type Vec3 } from "./gl";
+import { context, light, LIGHT, loadMesh, lookAt, mix, multiply, perspective, programs, studio, UNPACK, type Program, type Source, type Vec3 } from "./gl";
 
 /** The GOAT in liquid chrome. He follows you with his head, and a tap sends a ripple through him. */
 const VERTEX = `${UNPACK}
@@ -20,6 +20,7 @@ void main() {
   vec3 c = studio(r, 0.9) * mix(0.16, 1.0, shade) * mix(vec3(0.86, 0.88, 0.92), vec3(1.0), pow(f, 3.0)); c += uMoon * pow(f, 2.6) * 0.55 * shade * smoothstep(-0.4, 0.8, n.x * 0.5 - n.y * 0.6 + 0.2);
   float a = smoothstep(uFoot, uFoot + 9.0, vP.y) * uAlpha; color = vec4(film(c * 1.1) * a, a);
 }`;
+const SOURCES = { metal: [VERTEX, FRAGMENT, ["aPosition", "aNormal", "aShade"]] } satisfies Record<string, Source>;
 
 export class Bust {
   private look = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -33,10 +34,9 @@ export class Bust {
   private onMove = (e: PointerEvent) => { const r = this.canvas.getBoundingClientRect(); if (e.pointerType === "touch") return; this.look.tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (window.innerWidth * 0.5))); this.look.ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (window.innerHeight * 0.6))); };
   private onTap = (e: PointerEvent) => { const r = this.canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = 0.5 - (e.clientY - r.top) / r.height; this.tap = { at: [x * 46 * (r.width / r.height), y * 46 - 2, 8], age: 0 }; };
 
-  static create(canvas: HTMLCanvasElement): Bust | null { const gl = context(canvas); if (!gl) return null; try { return new Bust(canvas, gl); } catch { return null; } }
-  private program: Program;
-  private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext) {
-    this.program = program(gl, VERTEX, FRAGMENT, ["aPosition", "aNormal", "aShade"]); studio(gl);
+  static async create(canvas: HTMLCanvasElement): Promise<Bust | null> { const gl = context(canvas); if (!gl) return null; try { return new Bust(canvas, gl, (await programs(gl, SOURCES)).metal); } catch { return null; } }
+  private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext, private program: Program) {
+    studio(gl);
     window.addEventListener("pointermove", this.onMove, { passive: true }); canvas.addEventListener("pointerdown", this.onTap);
     void loadMesh("/3d/goat.mesh").then((m) => { if (gl.isContextLost()) return; const vao = gl.createVertexArray()!; gl.bindVertexArray(vao); const put = (i: number, data: BufferSource, n: number, type: number) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, true, 0, 0); };
       put(0, m.position as BufferSource, 3, gl.SHORT); put(1, m.normal as BufferSource, 2, gl.BYTE); put(2, m.shade as BufferSource, 1, gl.UNSIGNED_BYTE); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.index as BufferSource, gl.STATIC_DRAW); gl.bindVertexArray(null); this.part = { vao, count: m.count, reach: m.reach };

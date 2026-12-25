@@ -12,6 +12,12 @@ let observer: IntersectionObserver | null = null;
 
 /** Screens with 120 or 144 pictures a second get every second one: twice the work would show no difference here. */
 const GAP = 10.5;
+/** On such a screen the next picture is not even asked for before it is wanted: every one asked for costs, drawn or not. */
+let swift = false, nap = 0;
+function next(drawn: number) {
+  const rest = swift ? 8.6 - (performance.now() - drawn) : 0; if (rest < 1) { frame = requestAnimationFrame(loop); return; }
+  nap = window.setTimeout(() => { nap = 0; frame = requestAnimationFrame(loop); }, rest);
+}
 let sharp = 1, strain = 0, ease = 0, limit = 1;
 /** How finely scenes should be drawn: 1 normally, less while the graphics chip is busy with something else. They stay smooth and get a little softer. */
 export const detail = () => sharp;
@@ -26,18 +32,18 @@ export const reducedMotion = (): boolean =>
 
 function loop(now: number) {
   frame = 0;
-  if (last && now - last < GAP) { frame = requestAnimationFrame(loop); return; }
+  if (last && now - last < GAP) { swift = true; frame = requestAnimationFrame(loop); return; }
   const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
   if (last) judge(now - last);
   last = now;
   let active = false;
   for (const entry of entries) if (entry.visible) { active = true; entry.tick(dt, now / 1000); }
-  if (active && !document.hidden) frame = requestAnimationFrame(loop);
+  if (active && !document.hidden) next(now);
   else last = 0;
 }
 
 function wake() {
-  if (!frame && !document.hidden) frame = requestAnimationFrame(loop);
+  if (!frame && !nap && !document.hidden) frame = requestAnimationFrame(loop);
 }
 
 /** Runs `tick` every frame while `el` is on screen. Returns a stop function. */

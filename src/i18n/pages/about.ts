@@ -2,6 +2,23 @@ import type { Locale } from "../../lib/i18n";
 
 export interface AboutText { intro: string; free: string; account: string; contact: string }
 
+/** How we work and what keeps the site going: two headings with a paragraph each. */
+export const HOW: Record<Locale, [string, string, string, string]> = {
+  en: ["How the guides are made","We only quote figures that we can trace back to their source, and we link to it. Where we found no reliable number, we say so. If you find a mistake, write to us and we will correct it.","Who pays for this","The site is free and paid for by advertising. Advertisers have no say in what we write."],
+  es: ["Cómo se hacen las guías","Solo citamos cifras cuyo origen podemos comprobar, y enlazamos la fuente. Si no encontramos un dato fiable, lo decimos. ¿Has visto un error? Escríbenos y lo corregimos.","Quién paga esto","El sitio es gratis y se financia con publicidad. Los anunciantes no influyen en lo que escribimos."],
+  de: ["Wie die Texte entstehen","Wir nennen nur Zahlen, deren Herkunft wir nachprüfen können, und verlinken die Quelle. Wo wir keine verlässliche Zahl gefunden haben, sagen wir das. Fehler entdeckt? Schreib uns, wir korrigieren ihn.","Wer das bezahlt","Die Seite ist kostenlos und finanziert sich durch Werbung. Werbekunden haben keinen Einfluss auf das, was wir schreiben."],
+  fr: ["Comment nous écrivons","Nous ne citons que des chiffres dont nous avons pu vérifier l'origine, avec un lien vers la source. Quand nous n'avons pas trouvé de chiffre fiable, nous le disons. Une erreur ? Écrivez-nous, nous la corrigerons.","Qui paie","Le site est gratuit et financé par la publicité. Les annonceurs n'ont aucune influence sur nos textes."],
+  it: ["Come nascono i testi","Citiamo solo numeri di cui possiamo verificare l'origine, con il link alla fonte. Se non abbiamo trovato un dato affidabile, lo diciamo. Hai trovato un errore? Scrivici e lo correggiamo.","Chi paga tutto questo","Il sito è gratuito e si finanzia con la pubblicità. Gli inserzionisti non hanno voce in quello che scriviamo."],
+  pt: ["Como os textos são feitos","Só citamos números cuja origem conseguimos verificar, com link para a fonte. Quando não achamos um dado confiável, dizemos isso. Encontrou um erro? Escreva para nós e corrigimos.","Quem paga por isso","O site é gratuito e financiado por publicidade. Os anunciantes não influenciam o que escrevemos."],
+  pl: ["Jak powstają teksty","Podajemy tylko liczby, których pochodzenie da się sprawdzić, i linkujemy do źródła. Jeśli nie znaleźliśmy wiarygodnych danych, mówimy o tym. Widzisz błąd? Napisz do nas, poprawimy go.","Kto za to płaci","Strona jest bezpłatna i utrzymuje się z reklam. Reklamodawcy nie mają wpływu na to, co piszemy."],
+  tr: ["Yazılar nasıl hazırlanıyor","Yalnızca kaynağını doğrulayabildiğimiz rakamları veriyor ve kaynağa bağlantı koyuyoruz. Güvenilir bir rakam bulamadıysak bunu söylüyoruz. Bir hata mı gördün? Yaz, düzeltelim.","Bunu kim ödüyor","Site ücretsiz ve reklamlarla ayakta duruyor. Reklam verenlerin yazdıklarımızda söz hakkı yok."],
+  uk: ["Як створюються тексти","Ми наводимо лише ті цифри, походження яких можемо перевірити, і даємо посилання на джерело. Якщо надійних даних не знайшли, так і пишемо. Помітили помилку? Напишіть, і ми виправимо.","Хто за це платить","Сайт безкоштовний і фінансується рекламою. Рекламодавці не впливають на те, що ми пишемо."],
+  id: ["Cara kami menulis","Kami hanya mengutip angka yang asalnya bisa kami periksa, dan kami menautkan sumbernya. Kalau tidak menemukan angka yang bisa dipercaya, kami mengatakannya. Menemukan kesalahan? Tulis kepada kami dan akan kami perbaiki.","Siapa yang membayar","Situs ini gratis dan dibiayai oleh iklan. Pengiklan tidak ikut menentukan apa yang kami tulis."],
+  zh: ["内容如何写成","我们只引用能查到出处的数字，并附上来源链接。找不到可靠数据时，我们会直接说明。如果发现错误，请写信告诉我们，我们会更正。","谁来承担费用","网站免费，靠广告维持。广告主不能影响我们写什么。"],
+  ja: ["記事の作り方","出典を確かめられた数字だけを載せ、元のページへのリンクを付けています。信頼できる数字が見つからなかったときは、そのとおりに書きます。まちがいに気づいたら、お知らせください。直します。","運営費について","サイトは無料で、広告の収入で運営しています。広告主が記事の内容に関わることはありません。"],
+  ko: ["글은 이렇게 씁니다","출처를 확인할 수 있는 숫자만 싣고 원문 링크를 붙입니다. 믿을 만한 숫자를 찾지 못했을 때는 그렇다고 씁니다. 잘못된 내용을 발견하면 알려 주세요. 고치겠습니다.","운영비는 어디서 나오나요","사이트는 무료이며 광고 수익으로 운영됩니다. 광고주는 글의 내용에 관여하지 않습니다."],
+};
+
 export const TEXT: Record<Locale, AboutText> = {
   en: {
     intro: "GOATTYPE is a free typing test with a goat in it. You type, the goat climbs, and at the end you see how fast you were and what slowed you down.",

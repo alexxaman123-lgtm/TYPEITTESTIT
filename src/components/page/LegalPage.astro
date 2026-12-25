@@ -7,8 +7,10 @@ import { pageMeta } from "../../seo/pages";
 import PageHead from "./PageHead.astro";
 interface Props { locale: Locale; page: "privacy" | "terms" }
 const { locale, page } = Astro.props, meta = pageMeta(page, locale), t = (page === "privacy" ? PRIVACY : TERMS)[locale], path = withLocalePrefix(locale, page === "privacy" ? "/privacy-policy/" : "/terms-of-use/");
+// The first point says what the page is about: as many whole sentences of it as fit into a search result.
+const most = ["ja", "zh", "ko"].includes(locale) ? 90 : 158, sentences = t.sections[0].body.replace(/<[^>]+>/g, "").match(/[^.。!?]+[.。!?]\s*/g) ?? [], description = sentences.reduce((text, s) => (text.length + s.trimEnd().length <= most ? text + s : text), "").trim();
 ---
-<SiteLayout title={meta.title} description={`${meta.name}. ${t.sections[0].h}.`} path={path} locale={locale} translations={LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [meta.name, path]]}>
+<SiteLayout title={meta.title} description={description} path={path} locale={locale} translations={LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [meta.name, path]]}>
   <PageHead title={meta.name} meta={t.lastUpdated} />
   <div class="body"><div class="prose">{t.sections.map((s) => <><h2>{s.h}</h2><p set:html={s.body} /></>)}</div></div>
 </SiteLayout>

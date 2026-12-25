@@ -25,7 +25,7 @@ export const CODE_COPY: Record<(typeof CODE_LOCALES)[number], CodeCopy> = {
     ],
   },
   ja: {
-    title: "プログラミングのタイピング練習｜JavaScript・Python・SQL【GOATTYPE】",
+    title: "プログラミングのタイピング練習｜JavaScript・Pythonなど",
     description: "プログラマー向けのタイピング練習。JavaScript・Python・HTML・CSS・SQL・Cの本物のコードを、かっこや記号もふくめて入力。苦手な記号がわかります。",
     h1: "コードのタイピング練習", intro: "文章は速く打てるのに、コードになると手が止まる。そんな人のための練習です。かっこや引用符もそのまま打って、苦手な記号を見つけましょう。",
     ui: { choose: "プログラミング言語", accuracy: "正確率", best: "{l}の自己ベスト", aria: "{l}のコードを入力", note: "コードをクリックするか、そのまま打ち始めてください。行の終わりでEnterを押します。字下げは自動で入ります。Escでやり直し。", verdict: "{s}秒で{wpm}WPM、正確率は{acc}%でした。", repeat: "もう一度練習したい記号", next: "次のコード", again: "もう一度" },

@@ -1,4 +1,4 @@
-import { program, type Program } from "./gl";
+import type { Program, Source } from "./gl";
 
 /**
  * A real fluid on the graphics card: flow, pressure, no gaps. It carries two things along in a
@@ -11,6 +11,10 @@ const CARRY = `in vec2 uv; out vec4 o; uniform sampler2D uFlow; uniform sampler2
 const GAPS = `in vec2 uv; out vec4 o; uniform sampler2D uA; uniform vec2 uPx; void main() { float l = texture(uA, uv - vec2(uPx.x, 0.0)).x, r = texture(uA, uv + vec2(uPx.x, 0.0)).x, b = texture(uA, uv - vec2(0.0, uPx.y)).y, t = texture(uA, uv + vec2(0.0, uPx.y)).y; o = vec4(0.5 * ((r - l) / uPx.x + (t - b) / uPx.y) * uPx.y, 0.0, 0.0, 1.0); }`;
 const PRESS = `in vec2 uv; out vec4 o; uniform sampler2D uA; uniform sampler2D uB; uniform vec2 uPx; void main() { float l = texture(uA, uv - vec2(uPx.x, 0.0)).x, r = texture(uA, uv + vec2(uPx.x, 0.0)).x, b = texture(uA, uv - vec2(0.0, uPx.y)).x, t = texture(uA, uv + vec2(0.0, uPx.y)).x; o = vec4((l + r + b + t - texture(uB, uv).x) * 0.25, 0.0, 0.0, 1.0); }`;
 const CLEAN = `in vec2 uv; out vec4 o; uniform sampler2D uA; uniform sampler2D uB; uniform vec2 uPx; void main() { float l = texture(uB, uv - vec2(uPx.x, 0.0)).x, r = texture(uB, uv + vec2(uPx.x, 0.0)).x, b = texture(uB, uv - vec2(0.0, uPx.y)).x, t = texture(uB, uv + vec2(0.0, uPx.y)).x; o = vec4(texture(uA, uv).xy - 0.5 * vec2(r - l, t - b) * vec2(uPx.y / uPx.x, 1.0), 0.0, 1.0); }`;
+
+/** The five programs of the solver. Hand them to `programs()` together with your own. */
+export const SOLVER = { splat: [QUAD, SPLAT, ["aEdge"]], carry: [QUAD, CARRY, ["aEdge"]], gaps: [QUAD, GAPS, ["aEdge"]], press: [QUAD, PRESS, ["aEdge"]], clean: [QUAD, CLEAN, ["aEdge"]] } satisfies Record<string, Source>;
+export type Solver = Record<keyof typeof SOLVER, Program>;
 
 interface Pool { texture: WebGLTexture; frame: WebGLFramebuffer; w: number; h: number }
 type Pair = [Pool, Pool];
@@ -26,7 +30,6 @@ export interface FluidOptions {
 }
 
 export class Fluid {
-  private p: Record<"splat" | "carry" | "gaps" | "press" | "clean", Program>;
   private flow: Pair;
   private load: Pair;
   private pressure: Pair;
@@ -34,9 +37,8 @@ export class Fluid {
   readonly quad: WebGLVertexArrayObject;
   private wait: Push[] = [];
 
-  constructor(private gl: WebGL2RenderingContext, private opt: FluidOptions) {
+  constructor(private gl: WebGL2RenderingContext, private opt: FluidOptions, private p: Solver) {
     if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) throw new Error("no float targets");
-    const make = (f: string) => program(gl, QUAD, f, ["aEdge"]); this.p = { splat: make(SPLAT), carry: make(CARRY), gaps: make(GAPS), press: make(PRESS), clean: make(CLEAN) };
     this.quad = gl.createVertexArray()!; gl.bindVertexArray(this.quad); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
     const pool = ([w, h]: [number, number]): Pool => { const texture = gl.createTexture()!, frame = gl.createFramebuffer()!; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); return { texture, frame, w, h }; }, two = (size: [number, number]): Pair => [pool(size), pool(size)];
     this.flow = two(opt.flow); this.load = two(opt.load); this.pressure = two(opt.flow); this.gaps = pool(opt.flow); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0);

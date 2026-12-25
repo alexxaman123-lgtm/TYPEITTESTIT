@@ -36,7 +36,7 @@ export const TEN_KEY: Record<(typeof TEN_KEY_LOCALES)[number], TenKeyCopy> = {
     ],
   },
   ja: {
-    title: "テンキー練習・速度測定｜KPHと正確率がわかる無料テスト【GOATTYPE】",
+    title: "テンキー練習｜速さ（KPH）と正確率を無料で測定【GOATTYPE】",
     description: "無料のテンキー練習。1分・3分・5分で金額を入力し、1時間あたりの打鍵数（KPH）と正確率を測れます。指の置き方や、まちがえやすい数字もわかります。",
     h1: "テンキー練習", intro: "表示された金額をテンキーで入力し、1件ごとにEnterを押してください。速さ（KPH）と正確率がわかり、打った数字はレシートのように残ります。",
     ui: {

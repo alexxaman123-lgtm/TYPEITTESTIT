@@ -1,6 +1,6 @@
 ---
 import "../../styles/tools.css";
-import { CALCULATOR, CALC_LOCALES } from "../../i18n/pages/calculator";
+import { CALCULATOR, CALC_LOCALES, perPage } from "../../i18n/pages/calculator";
 import { uiText } from "../../i18n/ui";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { withLocalePrefix } from "../../lib/i18n";
@@ -9,7 +9,6 @@ import SpeedCalc from "../tools/SpeedCalc";
 import PageHead from "./PageHead.astro";
 interface Props { locale: (typeof CALC_LOCALES)[number] }
 const { locale } = Astro.props, c = CALCULATOR[locale], path = withLocalePrefix(locale, "/wpm-calculator/"), home = withLocalePrefix(locale, "/"), ja = locale === "ja", n = (v: number) => v.toLocaleString(c.ui.format);
-const last = (wpm: number) => { if (ja) return `約${Math.round((wpm * 5) / 2.3)}字`; const s = Math.round((1800 / (wpm * 5)) * 60); return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`; };
 ---
 <SiteLayout title={c.title} description={c.description} path={path} locale={locale} translations={CALC_LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", home], [c.h1, path]]} nodes={[appNode({ path, name: c.h1, description: c.description, locale, features: Object.values(c.ui.units).filter(Boolean) }), faqNode(path, c.faq)]}>
   <PageHead title={c.h1} intro={c.intro} compact />
@@ -19,7 +18,7 @@ const last = (wpm: number) => { if (ja) return `約${Math.round((wpm * 5) / 2.3)
     <h2>{c.example[0]}</h2><p>{c.example[1]}</p>
     <h2>{c.differ[0]}</h2><p>{c.differ[1]}</p>
     <h2>{c.table[0]}</h2>
-    <div class="scroll-x"><table class="table"><thead><tr>{c.table.slice(1).map((h) => <th>{h}</th>)}</tr></thead><tbody>{[20, 30, 40, 50, 60, 70, 80, 90, 100, 120].map((w) => <tr><td>{w}</td><td>{n(w * 5)}</td><td>{n(w * 300)}</td><td>{last(w)}</td></tr>)}</tbody></table></div>
+    <div class="scroll-x"><table class="table"><thead><tr>{c.table.slice(1).map((h) => <th>{h}</th>)}</tr></thead><tbody>{[20, 30, 40, 50, 60, 70, 80, 90, 100, 120].map((w) => <tr><td>{w}</td><td>{n(w * 5)}</td><td>{n(w * 300)}</td><td>{perPage(w, ja)}</td></tr>)}</tbody></table></div>
     <h2 id="faq">{c.faqTitle}</h2>{c.faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
     <p class="cta"><a class="key key-main" href={home}>{uiText(locale, "test")}</a><a class="key" href={withLocalePrefix(locale, "/ten-key-test/")}>{ja ? "テンキー練習" : "10 key test"}</a></p>
   </div></div>

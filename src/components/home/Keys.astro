@@ -17,16 +17,18 @@ const { locale } = Astro.props, title = uiText(locale, "keysTitle").split("\n");
 </section>
 <script>
   import { sounds } from "../../audio/engine";
+  import { canPrepare, whenQuiet } from "../../lib/quiet";
   const pool = document.querySelector<HTMLElement>("[data-keys-pool]");
   if (pool) {
-    // Loaded only when it is about to be seen.
-    const near = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; near.disconnect();
+    // Prepared in a calm moment on computers, otherwise when it is about to be seen.
+    let asked = false; const start = () => {
+      if (asked) return; asked = true; near.disconnect();
       void import("../../chrome/flight").then(async ({ Flight }) => {
-        await document.fonts.load("900 86px Anybody").catch(() => undefined); const flight = Flight.create(pool.querySelector("canvas")!); if (!flight) return; pool.classList.add("is-live");
+        await document.fonts.load("900 86px Anybody").catch(() => undefined); const flight = await Flight.create(pool.querySelector("canvas")!); if (!flight) return; pool.classList.add("is-live");
         flight.onPop = (letter) => { sounds.unlock(); if (sounds.settings.on) sounds.key(letter.toLowerCase()); };
         window.addEventListener("keydown", (k) => { const r = pool.getBoundingClientRect(), a = document.activeElement as HTMLElement | null; if (k.repeat || k.ctrlKey || k.metaKey || k.altKey || k.key.length !== 1 || r.top > window.innerHeight * 0.55 || r.bottom < window.innerHeight * 0.45 || (a?.matches("input,textarea,select") && !a.classList.contains("catcher"))) return; if (k.key === " ") return; flight.type(k.key); });
       }).catch(() => undefined);
-    }, { rootMargin: "500px" }); near.observe(pool);
+    };
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); }, { rootMargin: "700px" }); near.observe(pool); if (canPrepare()) whenQuiet(1500, start);
   }
 </script>
