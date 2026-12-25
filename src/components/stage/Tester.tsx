@@ -9,6 +9,8 @@ import type { UiStrings } from "../../i18n/ui";
 import type { Locale } from "../../lib/i18n";
 import { bestFor, rememberRun, saveRun, type Best, type RunSetup } from "../../lib/runs";
 import { Night } from "../../scene/night";
+import { savedWorld } from "../../worlds";
+import Lenses from "./Lenses";
 import { animate } from "../../scene/ticker";
 import type { default as ResultsView } from "./Results";
 import { Hud } from "./hud";
@@ -135,7 +137,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     const s = session.current, keys = s ? s.correctKeys + s.wrongKeys : 0;
     for (let n = Math.min(4, keys - pushed.current); n > 0; n--) scene.current?.push(verdict !== "wrong");
     pushed.current = keys;
-    if (s) hud.current?.update(s, s.value);
+    if (s) hud.current?.update(s, s.value); if (verdict === "word") scene.current?.word();
     if (verdict === "wrong") { sounds.error(); hud.current?.flaw(); scene.current?.trip(); if (sounds.settings.error === "off") sounds.key(char); } else if (verdict !== "same") sounds.key(char);
   }, [began]);
 
@@ -193,6 +195,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
       const el = area.current, box = canvas.current; if (!el || !box || state.current === "done" || !el.offsetParent) return null;
       const r = el.getBoundingClientRect(), flow = conf.current.flow; return { y: r.top - box.getBoundingClientRect().top + r.height * (flow ? 0.42 : 0.5), h: r.height * (flow ? 0.7 : 0.9), bottom: ((flow && el.querySelector(".caret")?.getBoundingClientRect().bottom) || r.bottom + 24) - box.getBoundingClientRect().top };
     } }));
+    void night.setWorld(savedWorld());
     hud.current = new Hud(board.current!, conf.current.language, () => { if (state.current === "running") arrange(); const s = session.current; if (s) hud.current?.update(s, s.value); });
     void reset().then(() => { if (!onlyTouch() && conf.current.language !== "ja" && window.scrollY < 40 && !window.location.hash) input.current?.focus({ preventScroll: true }); });
     let shown = 0;
@@ -286,6 +289,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
           onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; onInput(); }} />
       </div>
 
+      {status !== "done" && !custom && <Lenses t={t} scene={scene} />}
       {status === "idle" && !custom && <p className="hint">{touch ? <button type="button" className="key key-main" onClick={focusText}>{t.tapToStart}</button> : <><kbd className="cap">⌨</kbd>{t.typeToStart}<small>{t.exit}<span aria-hidden="true"> · </span>{t.restartHint}</small></>}</p>}
       {status === "running" && <div className="run-actions" onPointerDown={(e) => e.preventDefault()}><button type="button" className="key" onClick={() => void reset()}>{t.restart}</button><button type="button" className="key" onClick={() => { session.current?.stop(); finish(); }}>{t.stop}</button></div>}
       {status === "done" && outcome && Results && <Results {...outcome} t={t} leaderboardHref={leaderboardHref} leaderboardLabel={leaderboardLabel} onNext={() => void reset().then(focusText)} onRetry={() => void reset(true).then(focusText)} onLogin={() => window.dispatchEvent(new Event("goat:login"))} />}

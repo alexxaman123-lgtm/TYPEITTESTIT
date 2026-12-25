@@ -4,6 +4,8 @@ import { SOURCES } from "./night.glsl";
 import { readPalette, type ScenePalette } from "./palette";
 import { random, skyline, TABLE } from "./skyline";
 import { animate, detail, reducedMotion } from "./ticker";
+import type { Backdrop, Front } from "../worlds/backdrop";
+import type { WorldName } from "../worlds";
 
 /**
  * The world behind the typing test: a moon, three ranges of mountains, and the ridge the
@@ -72,6 +74,8 @@ export class Night {
   private w = 1; private h = 1; private ratio = 1;
   private camera = 0;
   private distance = 0;
+  /** The same way in heights of the stage, for the worlds: it stays right when the window changes. */
+  private way = 0;
   private lift = 0;
   private wpm = 0;
   /** How fast it runs when nobody is typing. 0 lets it stand. */
@@ -89,6 +93,10 @@ export class Night {
   private pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   private scroll = 0;
   private flash = 0;
+  /** Another place than the night, if one was picked: src/worlds. */
+  private world: Backdrop | null = null;
+  private place: WorldName = "night";
+  private lure = { x: 0, y: 0, until: 0 };
   private time = 0;
   /** What the goat is made of: how much of it is chrome, how much is gold, how strong the flares are. */
   private metal = { chrome: 0, gilt: 0, power: 0, wantChrome: false, wantGilt: false, wantPower: 0, glow: 0 };
@@ -97,9 +105,9 @@ export class Night {
   private gone = false;
   private odd = false;
   private resize: ResizeObserver;
-  private onTheme = () => { this.pal = readPalette(); this.moonR = 0; if (this.still) this.frame(0); };
-  private onPointer = (e: PointerEvent) => { if (e.pointerType !== "touch") { this.pointer.tx = e.clientX / window.innerWidth - 0.5; this.pointer.ty = e.clientY / window.innerHeight - 0.5; } };
-  private onLost = (e: Event) => { e.preventDefault(); this.kit = null; };
+  private onTheme = () => { this.pal = readPalette(); this.moonR = 0; this.world?.theme(); if (this.still) this.frame(0); };
+  private onPointer = (e: PointerEvent) => { if (e.pointerType !== "touch") { this.pointer.tx = e.clientX / window.innerWidth - 0.5; this.pointer.ty = e.clientY / window.innerHeight - 0.5; if (this.world) { const b = this.canvas.getBoundingClientRect(); this.lure = { x: (e.clientX - b.left - this.w / 2) / this.h, y: 0.45 - (e.clientY - b.top) / this.h, until: this.time + 2.5 }; } } };
+  private onLost = (e: Event) => { e.preventDefault(); this.kit = null; this.world = null; };
   private onBack = () => void this.begin();
 
   constructor(private canvas: HTMLCanvasElement, private opt: NightOptions = {}) {
@@ -120,7 +128,7 @@ export class Night {
 
   /** Start or end the run. */
   run(on: boolean) {
-    this.wantRun = on; if (!on) { this.wpm = this.drive = this.lastKey = 0; this.ghostGap = null; }
+    this.wantRun = on; if (on) this.world?.restart(); if (!on) { this.wpm = this.drive = this.lastKey = 0; this.ghostGap = null; }
     // With "less motion" nothing glides: the goat simply stands where the text leaves room for it.
     if (this.still) { this.running = on ? 1 : 0; this.frame(0); }
   }
@@ -141,8 +149,21 @@ export class Night {
   }
   /** How far behind (+) or ahead (-) your personal best is, in words. Null hides the ghost. */
   setGhost(gap: number | null) { this.ghostGap = gap; }
-  trip() { this.goat.trip(); }
+  trip() { this.goat.trip(); this.world?.slip(); }
   celebrate() { this.goat.celebrate(); this.flash = 1; }
+  /** One more word: one more bird in the flock. */
+  word() { this.world?.word(); }
+  /**
+   * Moves the goat somewhere else. Everything a world needs is fetched the first time one is picked.
+   * `from` is where on the screen it opens. False means it could not be fetched.
+   */
+  async setWorld(name: WorldName, from?: { x: number; y: number }): Promise<boolean> {
+    this.place = name; if (!this.gl || !this.kit) return true; if (!this.world && name === "night") return true;
+    try {
+      if (!this.world) { const { Backdrop } = await import("../worlds/backdrop"); if (this.gone || !this.kit) return true; this.world ??= new Backdrop(this.gl); }
+      const b = this.canvas.getBoundingClientRect(); this.world.from = from ? { x: from.x - b.left, y: from.y - b.top } : null; await this.world.show(this.place); this.canvas.dataset.world = this.world.wanted; if (this.still) this.frame(0); return true;
+    } catch { if (this.place === name) this.place = "night"; return false; }
+  }
   setScroll(progress: number) { this.scroll = progress; }
 
   // --- the world ----------------------------------------------------------------
@@ -174,7 +195,7 @@ export class Night {
       if (at) { v.ty = at.y; v.th = at.h; v.bottom = at.bottom; if (v.on < 0.02 || this.still) { v.y = at.y; v.h = at.h; } }
     }
     this.veil.on = this.still ? this.veil.want : mix(this.veil.on, this.veil.want, k(3)); this.veil.y = mix(this.veil.y, this.veil.ty, k(8)); this.veil.h = mix(this.veil.h, this.veil.th, k(8));
-    const zoom = this.zoom, speed = this.pace * PER_WPM; this.distance += this.goat.velocity * zoom * dt;
+    const zoom = this.zoom, speed = this.pace * PER_WPM; this.distance += this.goat.velocity * zoom * dt; this.way += (this.goat.velocity * zoom * dt) / Math.min(this.h, this.w * 1.3);
     // Terrain still to come rises and falls with how fast you are typing. It changes with the ground covered,
     // not with time, so a pause can never leave a cliff behind.
     this.lift = mix(this.lift, clamp((this.pace - 25) * 1.5, -20, 150), 1 - Math.exp((-this.goat.velocity * zoom * dt) / 520));
@@ -207,7 +228,7 @@ export class Night {
   private async begin() {
     const gl = this.gl; if (!gl) { this.canvas.hidden = true; return; }
     try { const p = await programs(gl, SOURCES); if (this.gone || gl.isContextLost()) return; this.kit = this.build(gl, p); } catch { this.canvas.hidden = true; return; }
-    this.moonR = 0; this.canvas.classList.add("is-live"); this.stop(); this.stop = this.still ? () => undefined : animate(this.canvas, (dt) => this.frame(dt)); this.frame(this.still ? 0 : 1 / 60);
+    this.moonR = 0; this.canvas.classList.add("is-live"); this.stop(); this.stop = this.still ? () => undefined : animate(this.canvas, (dt) => this.frame(dt)); this.frame(this.still ? 0 : 1 / 60); void this.setWorld(this.place);
   }
 
   private build(gl: WebGL2RenderingContext, p: Kit["p"]): Kit {
@@ -258,13 +279,19 @@ export class Night {
       gl.activeTexture(gl.TEXTURE10); gl.bindTexture(gl.TEXTURE_2D, kit.fire![0].texture); draw(kit.fire![1]); kit.fire!.reverse();
     }
 
+    // In another place the sun stands where the moon was, and the night is only drawn while it can still be seen.
+    const { world } = this, front: Front | null = world?.active ? { level, top: y0, goatX, origin, text: { y: this.veil.y, h: this.veil.h, on: this.veil.on, from: 0.5 - run * 0.7 }, ground: rgb(pal.ground), groundLow: rgb(pal.groundLow), line: rgb(pal.line), edge: rgb(pal.moon[0]), flash: this.flash * 0.22, still: this.still, typing: this.wantRun, ratio } : null, scene = { w, h, ratio, unit: Math.min(h, w * 1.3) * (this.narrow ? 1 : mix(0.77, 1, run)), horizon: level - r * 0.74, sun: [mx - (1 - shift) * w * (this.narrow ? 0.2 : 0.135), level - r * 0.82 - py * 16, r * 0.42] as [number, number, number], time, dt, way: this.way, pace: this.pace, px, py };
+    if (front) { world!.lure = this.lure.until > time ? this.lure : null; world!.prepare(scene, front); gl.bindVertexArray(kit.quad); }
+
+    if (!front || !world!.covers) {
     const b = p.back, three = (name: string, color: string) => gl.uniform3fv(b.at(name), rgb(color)); b.use(); gl.uniform2f(b.at("uSize"), w, h); gl.uniform1f(b.at("uLevel"), level); gl.uniform1f(b.at("uTime"), time % 3000); gl.uniform4f(b.at("uMoonAt"), sky ? -9e3 : mx, my, r, goatX);
     gl.uniform4f(b.at("uVeil"), this.veil.y, Math.max(8, this.veil.h), pal.veil * this.veil.on, this.distance * 0.00003 % 1); gl.uniform2f(b.at("uStars"), this.distance * 0.012 % 88000 + px * 14, py * 8); gl.uniform1f(b.at("uSoilTop"), sky ? h + 900 : y0); gl.uniform1f(b.at("uFlash"), this.flash * 0.22);
     const layers = [[0.4, 0.05, 0.62, 0.32], [0.27, 0.11, 0.9, 0.2], [0.13, 0.24, 1.1, 0.1]]; gl.uniform4fv(b.at("uRange[0]"), layers.flatMap(([amp, drift, stretch, parallax], i) => { const loop = (TABLE * 2) / stretch; return [(this.distance * drift + i * 311 + px * (18 + i * 16)) % loop, level + down * parallax - py * (4 + i * 5), (stretch * 0.5) / TABLE, amp]; }));
     gl.uniform4f(b.at("uFog"), level - h * 0.02 + down * 0.32, level + h * 0.03 + down * 0.2, (time * 9 + this.distance * 0.06) / (w * 1.7) % 1, (time * 16 + this.distance * 0.14) / (w * 1.7) % 1);
     three("uSky", pal.sky); three("uHorizon", pal.horizon); gl.uniform3fv(b.at("uRock[0]"), pal.ridges.flatMap(rgb)); three("uEdge", pal.moon[0]); three("uGround", pal.ground); three("uGroundLow", pal.groundLow); three("uLine", pal.line); three("uCloud", pal.cloud); gl.uniform4fv(b.at("uStar"), rgba(pal.star)); draw(null);
+    }
 
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (front) { world!.cover(scene, front, W, H); gl.bindVertexArray(kit.quad); }
     const dots = (list: number[][], color: number[]) => { if (!list.length) return; const q = p.dots; q.use(); gl.uniform2f(q.at("uSize"), w, h); gl.uniform1f(q.at("uRatio"), ratio); gl.uniform3fv(q.at("uTint"), color); gl.bindVertexArray(kit.dots); gl.bindBuffer(gl.ARRAY_BUFFER, kit.dotData); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(list.slice(0, 128).flat())); gl.drawArrays(gl.POINTS, 0, Math.min(128, list.length)); gl.bindVertexArray(kit.quad); };
     const dust = rgb(pal.dust), gilt = metal.gilt, warm = dust.map((v, i) => mix(v, GOLDEN[i], gilt)); dots(this.puffs.map((q) => { const x = q.x - origin; return [x, floor(x) - q.y * (1 - q.life) - 2, q.r, q.life * 0.3]; }), warm);
     const at = (name: "goat" | "flame", [x, y, bw, bh]: number[], gx: number) => { gl.uniform4f(p[name].at("uBox"), gx + x * zoom, floor(gx) + y * zoom, bw * zoom, bh * zoom); gl.uniform2f(p[name].at("uSize"), w, h); };

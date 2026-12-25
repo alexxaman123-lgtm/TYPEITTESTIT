@@ -102,6 +102,8 @@
 html[lang="zh"] .is-flow, html[lang="ko"] .is-flow { letter-spacing: 0; }
 
 .hint { text-shadow: 0 0 12px var(--app-canvas); display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: clamp(6px, 1.4vh, 16px) 0 0; padding-inline: var(--gutter); color: var(--app-ink-soft); font-size: 15.5px; text-align: center; }
+/* In another place than the night there is a picture behind the hint. */
+.stage:has(.scene[data-world]:not([data-world="night"])) .hint { width: fit-content; min-height: 44px; margin-inline: auto; padding: 0 20px 0 12px; border-radius: 14px; background: color-mix(in srgb, var(--app-canvas) 62%, transparent); text-shadow: none; }
 .hint .cap { height: 30px; min-width: 44px; font-size: 17px; }
 .hint small { margin-left: 14px; color: var(--app-text-muted); font-size: 14px; }
 
@@ -127,6 +129,25 @@ html[lang="zh"] .is-flow, html[lang="ko"] .is-flow { letter-spacing: 0; }
 /* Phones have no Esc or Tab, so the two buttons stay, but quietly. */
 @media (pointer: coarse) { .run-actions { opacity: 0.75; } .run-actions .key { background: none; box-shadow: none; color: var(--app-ink-soft); font-weight: 500; text-shadow: 0 0 10px var(--app-canvas); } }
 
+/* --- where to type ------------------------------------------------------- */
+/* Small lenses in chrome, each with a view of one place. The pictures are grey; the theme gives them their colour. */
+.lenses { position: absolute; z-index: 3; left: var(--gutter); top: calc(100svh - 116px); display: flex; gap: 14px; animation: fade 900ms 500ms backwards; transition: opacity 260ms, visibility 260ms; }
+.lens { --low: color-mix(in srgb, var(--app-moon) 15%, var(--app-canvas)); --high: color-mix(in srgb, var(--app-moon) 78%, white); position: relative; width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--app-ink); font: 600 13.5px/1.2 var(--text-face); transition: transform 420ms var(--ease); }
+html:not(.dark) .lens { --low: color-mix(in srgb, var(--app-ink) 66%, var(--app-moon)); --high: #fff; }
+.lens::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 40deg, #f7f5f7, #6f6972 7%, #dcd8dd 15%, #2a252c 23%, #fff 30%, #8f8a93 39%, #1b171d 52%, #cdc9d0 60%, #fdfcfd 68%, #55505a 77%, #a9a4ad 88%, #f7f5f7); box-shadow: 0 12px 22px -8px rgb(0 0 0 / 0.75), 0 0 0 0 var(--app-accent); transition: rotate 900ms var(--ease), box-shadow 260ms; }
+.lens i { position: absolute; inset: 3.5px; border-radius: 50%; overflow: hidden; background: var(--low); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.6); }
+.lens i::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--low) 0 0), url("../assets/worlds/lenses.webp") calc(var(--i) * 25%) 0 / 500% 100%, var(--high); background-blend-mode: screen, multiply; transition: transform 700ms var(--ease); }
+.lens i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse 62% 40% at 38% 13%, rgb(255 255 255 / 0.62), transparent), radial-gradient(circle, transparent 58%, rgb(0 0 0 / 0.5)); }
+.lens span { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; opacity: 0; padding: 3px 9px 4px; border-radius: 8px; background: color-mix(in srgb, var(--app-canvas) 82%, transparent); white-space: nowrap; pointer-events: none; transition: opacity 220ms; }
+.lens[aria-checked="true"] span { opacity: 1; } .lenses:has(.lens:hover) .lens:not(:hover) span { opacity: 0; } .lens:is(:hover, :focus-visible) span { opacity: 1; }
+.lens:hover { transform: translateY(-5px) scale(1.13); } .lens:active { transform: scale(0.94); transition-duration: 90ms; }
+.lens:hover::before { rotate: 150deg; } .lens:hover i::before { transform: scale(1.16); }
+.lens[aria-checked="true"]::before { box-shadow: 0 12px 22px -8px rgb(0 0 0 / 0.75), 0 0 0 2.5px var(--app-canvas), 0 0 0 4.5px var(--app-accent); }
+.lens[aria-busy="true"]::before { animation: lens-turn 900ms linear infinite; }
+@keyframes lens-turn { to { rotate: 1turn; } }
+/* While someone types they are gone; moving the mouse brings them back, like the two buttons. */
+[data-run] .lenses { opacity: 0; visibility: hidden; } [data-run] :is([data-stir] .lenses, .lenses:focus-within) { opacity: 1; visibility: visible; }
+[data-kbd] .lenses { display: none; }
 /* --- results ------------------------------------------------------------ */
 .stage:has([data-status="done"]) :is(.stage-head, .setup) { display: none; }
 .results { scroll-margin-top: 90px; width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; animation: arrive 560ms var(--ease); }
@@ -187,6 +208,7 @@ html[lang="zh"] .is-flow, html[lang="ko"] .is-flow { letter-spacing: 0; }
   .is-lines { height: calc(4 * 1.72em); }
   .hint small, .hud.is-slim .meter-acc span { display: none; } .hud.is-slim .meter-bar { width: 84px; }
   .actions .key { flex: 1 1 100%; }
+  .lenses { left: 0; right: 0; top: auto; bottom: 34px; justify-content: center; gap: 12px; } .lens { width: 52px; height: 52px; font-size: 13px; }
 }
 /* Phone keyboard open: keep the text and the goat inside what is left of the screen. */
 [data-kbd] .stage { min-height: var(--vvh, 60vh); padding-top: 14px; padding-bottom: 26vh; }
