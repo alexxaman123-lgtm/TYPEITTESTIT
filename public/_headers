@@ -10,8 +10,15 @@
   X-Permitted-Cross-Domain-Policies: none
   Origin-Agent-Cluster: ?1
 
-# Built files have a fingerprint in their name, so they never change.
+# Built files have a fingerprint in their name, so they never change. Rules that only mean something for a page
+# would add more than a kilobyte to each of them, so they are taken off again.
 /_astro/*
+  ! Content-Security-Policy
+  ! Permissions-Policy
+  ! X-Frame-Options
+  ! Cross-Origin-Opener-Policy
+  ! X-Permitted-Cross-Domain-Policies
+  ! Origin-Agent-Cluster
   Cache-Control: public, max-age=31536000, immutable
 
 /sounds/*
