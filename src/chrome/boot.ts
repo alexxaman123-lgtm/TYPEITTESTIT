@@ -45,8 +45,8 @@ function distances(size: number): { map: Float32Array; deepest: [number, number]
 }
 
 export function boot(box: HTMLElement) {
-  const root = document.documentElement, open = 1.42, end = 2.15; let ahead = 0, time = 0, last = 0, first = 0;
-  const skip = () => { if (time < open) ahead = open - time; };
+  const root = document.documentElement, open = 1.42, end = 2.15; let ahead = 0, time = 0, last = 0, first = 0, hurry = false;
+  const skip = () => { hurry = true; if (time < open) ahead = open - time; };
   const done = () => { box.remove(); delete root.dataset.boot; window.removeEventListener("keydown", skip, true); window.removeEventListener("pointerdown", skip, true); window.removeEventListener("wheel", skip); };
   const canvas = box.querySelector("canvas")!, gl = context(canvas); if (!gl) { done(); return; }
   try {
@@ -58,7 +58,7 @@ export function boot(box: HTMLElement) {
     const frame = (now: number) => {
       // Slow frames count as short ones, so nobody misses the middle of it. But nobody waits long for it either.
       first ||= now; if (now - first > 2400) skip();
-      const dt = last ? Math.min(0.04, (now - last) / 1000) * pace : 0, jump = Math.min(ahead, dt * 9); last = now; ahead -= jump; time += dt + jump; if (time > end) { done(); gl.getExtension("WEBGL_lose_context")?.loseContext(); return; }
+      const dt = last ? Math.min(0.04, (now - last) / 1000) * pace * (hurry ? 2.6 : 1) : 0, jump = Math.min(ahead, dt * 9); last = now; ahead -= jump; time += dt + jump; if (time > end) { done(); gl.getExtension("WEBGL_lose_context")?.loseContext(); return; }
       gl.uniform1f(p.at("uTime"), time); gl.uniform1f(p.at("uForm"), ease(0.6, 1.12)); gl.uniform1f(p.at("uOpen"), ease(open, end)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); box.classList.add("is-live"); requestAnimationFrame(frame);
     }; requestAnimationFrame(frame);
   } catch { done(); }

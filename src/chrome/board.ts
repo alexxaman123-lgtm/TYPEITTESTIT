@@ -1,6 +1,6 @@
 import { animate, reducedMotion } from "../scene/ticker";
 import type { Locale } from "../lib/i18n";
-import { clamp, context, light, LIGHT, loadMesh, lookAt, mix, multiply, perspective, program, studio, UNPACK, type Program, type Vec3 } from "./gl";
+import { clamp, context, light, LIGHT, loadMesh, lookAt, mix, multiply, perspective, programs, studio, UNPACK, type Program, type Source, type Vec3 } from "./gl";
 import { Hand, JOINTS } from "./hands";
 import { fingerFor, HOME, INDEX, jamo, KEYS, PITCH, Print, WIDTH, type Stroke } from "./keys";
 
@@ -24,7 +24,7 @@ void main() {
 }`;
 const KEY_FRAGMENT = `${LIGHT}
 in vec3 vP; in vec3 vN; in vec2 vFace; in vec4 vState; in vec2 vCell; in float vTop; out vec4 color;
-uniform vec3 uEye; uniform vec3 uBody; uniform vec3 uInk; uniform vec3 uAccent; uniform sampler2D uFaces; uniform vec4 uTips[10]; uniform float uAlpha;
+uniform vec3 uEye; uniform vec3 uBody; uniform vec3 uInk; uniform vec3 uAccent; uniform sampler2D uFaces; uniform vec4 uTips[10]; uniform float uAlpha; uniform float uOver;
 void main() {
   vec3 n = normalize(vN), v = normalize(uEye - vP), r = reflect(-v, n); float edge = pow(1.0 - max(dot(n, v), 0.0), 5.0);
   float shade = 1.0; for (int i = 0; i < 10; i++) { vec2 d = vP.xz - uTips[i].xy - vec2(1.5, 3.0); shade *= 1.0 - 0.62 * uTips[i].w * exp(-dot(d, d) / (46.0 + uTips[i].z * 9.0)); }
@@ -32,6 +32,8 @@ void main() {
   // Light that leaks out between the keys climbs their sides.
   float side = (1.0 - vTop) * smoothstep(1.0, -7.0, vP.y); c += uAccent * (0.05 + vState.y * 2.2) * side;
   vec2 uv = vFace / ${PITCH.toFixed(2)} * 0.9 + 0.5; float ink = 0.0; if (vTop > 0.9 && all(greaterThan(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) ink = texture(uFaces, (vCell + uv) / 8.0).r;
+  // Second time round, only the letters are drawn, on top of the glass hands.
+  if (uOver > 0.0) { color = vec4(film(uInk), 1.0) * ink * uOver * uAlpha; return; }
   c = mix(c, uInk * mix(0.62, 1.0, shade) + uAccent * vState.z * 0.4, ink); float glow = vTop > 0.6 ? 1.0 : 0.0;
   c += uAccent * glow * (vState.y * 0.55 + vState.z * 0.42) * (1.0 - ink); c = mix(c, vec3(1.0, 0.09, 0.1) * 0.8, vState.w * glow * (1.0 - ink) * 0.8);
   color = vec4(film(c * 1.15), 1.0) * uAlpha;
@@ -60,11 +62,16 @@ void main() {
 const HAND_FRAGMENT = `${LIGHT}
 in vec3 vP; in vec3 vN; out vec4 color; uniform vec3 uEye; uniform vec3 uAccent; uniform vec4 uGlow; uniform float uAlpha; uniform float uSolid;
 void main() {
-  vec3 n = normalize(vN), v = normalize(uEye - vP); float f = 1.0 - abs(dot(n, v)), rim = pow(f, 2.2); vec3 shine = studio(reflect(-v, n), 1.4);
+  vec3 n = normalize(vN), v = normalize(uEye - vP); float f = 1.0 - abs(dot(n, v)), rim = pow(f, 2.2); vec3 shine = studio(reflect(-v, n), 2.3);
   vec3 c = shine * mix(0.62, 1.05, rim) + uAccent * uGlow.w * exp(-dot(vP - uGlow.xyz, vP - uGlow.xyz) / 190.0) * 1.5;
   // Liquid: clear where you look straight through it, bright metal where it curves away.
-  float a = clamp(uSolid + rim * 0.95 + dot(shine, vec3(0.33)) * 0.26, 0.0, 0.97) * (1.0 - smoothstep(66.0, 122.0, vP.z)) * uAlpha; color = vec4(film(c) * a, a);
+  float a = clamp(uSolid + rim * 0.95 + dot(shine, vec3(0.33)) * 0.26, 0.0, 0.97) * (1.0 - smoothstep(72.0, 116.0, vP.z)) * uAlpha; color = vec4(film(c) * a, a);
 }`;
+
+const SOURCES = { key: [KEY_VERTEX, KEY_FRAGMENT, ["aEdge", "aRing", "iPlace", "iState", "iCell"]], plate: [PLATE_VERTEX, PLATE_FRAGMENT, ["aEdge"]], hand: [HAND_VERTEX, HAND_FRAGMENT, ["aPosition", "aNormal", "aJoints", "aWeights"]] } satisfies Record<string, Source>;
+
+/** Seen from this high up, a finger looks right when it lands this far in front of the middle of its key, in millimetres. */
+const REACH = 8;
 
 interface Wave { x: number; z: number; age: number; power: number }
 export interface BoardOptions { hands?: boolean; locale: Locale; /** Camera height above the desk, 0 flat to 1 from above. */ from?: number; onKey?: (code: string) => void }
@@ -90,18 +97,19 @@ export class Board {
   private stop: () => void = () => undefined;
   private onTheme = () => { this.paint(); this.faces(); if (reducedMotion()) this.frame(0.016); };
   private onMove = (e: PointerEvent) => { if (e.pointerType !== "touch") { this.pointer.tx = e.clientX / window.innerWidth - 0.5; this.pointer.ty = e.clientY / window.innerHeight - 0.5; } };
-  /** Set to false to fade out and rest. */
-  visible = true;
+  private visible = true;
+  /** Fades in, or fades out and rests. */
+  show(on: boolean) { this.visible = on; if (reducedMotion()) this.frame(0.016); }
 
-  static create(canvas: HTMLCanvasElement, options: BoardOptions): Board | null { const gl = context(canvas); if (!gl) return null; try { return new Board(canvas, gl, options); } catch { return null; } }
+  static async create(canvas: HTMLCanvasElement, options: BoardOptions): Promise<Board | null> { const gl = context(canvas); if (!gl) return null; if (options.hands) void loadMesh("/3d/hand.mesh").catch(() => undefined); try { return new Board(canvas, gl, options, await programs(gl, SOURCES)); } catch { return null; } }
 
-  private constructor(private canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, private options: BoardOptions) {
-    this.gl = gl; this.print = new Print(options.locale); this.paint(); this.build(); this.faces(); this.relearn();
+  private constructor(private canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, private options: BoardOptions, ready: Record<"key" | "plate" | "hand", Program>) {
+    this.gl = gl; this.print = new Print(options.locale); this.paint(); this.build(ready); this.faces(); this.relearn();
     window.addEventListener("themechange", this.onTheme); window.addEventListener("pointermove", this.onMove, { passive: true });
     if (options.hands) void loadMesh("/3d/hand.mesh").then((m) => {
       if (gl.isContextLost()) return; const vao = gl.createVertexArray()!; gl.bindVertexArray(vao); const put = (i: number, data: BufferSource, n: number, type: number, norm: boolean, whole = false) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(i); if (whole) gl.vertexAttribIPointer(i, n, type, 0, 0); else gl.vertexAttribPointer(i, n, type, norm, 0, 0); };
       put(0, m.position as BufferSource, 3, gl.SHORT, true); put(1, m.normal as BufferSource, 2, gl.BYTE, true); put(2, m.joints as BufferSource, 4, gl.UNSIGNED_BYTE, false, true); put(3, m.weights as BufferSource, 4, gl.UNSIGNED_BYTE, true); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.index as BufferSource, gl.STATIC_DRAW); gl.bindVertexArray(null);
-      const rest = (side: 0 | 1) => HOME[side].map((code, f): Vec3 => { const k = KEYS[INDEX.get(code)!], s = side ? 1 : -1; return f ? [k.x * s, 0, k.z + 1.5] : [21, 0, k.z - 1]; });
+      const rest = (side: 0 | 1) => HOME[side].map((code, f): Vec3 => { const k = KEYS[INDEX.get(code)!], s = side ? 1 : -1; return f ? [k.x * s, 0, k.z + REACH] : [21, 0, k.z - 1]; });
       this.left = new Hand(rest(0)); this.right = new Hand(rest(1)); Object.assign(this.parts, { handVao: vao, handCount: m.count, reach: m.reach * 1000 }); if (reducedMotion()) this.frame(0.016);
     }).catch(() => undefined);
     if (reducedMotion()) { this.alpha = 1; this.frame(0.016); } else this.stop = animate(canvas, (dt) => this.frame(dt));
@@ -137,7 +145,7 @@ export class Board {
     if (s.alt) { const j = INDEX.get("AltRight")!; this.next.push(j); this.right?.hover(0, this.spot(j, 1, 0)); }
   }
   private hand(side: 0 | 1) { return side ? this.right : this.left; }
-  private spot(i: number, side: 0 | 1, finger: number): Vec3 { const k = KEYS[i], s = side ? 1 : -1; let x = k.x * s; if (k.code === "Space") x = 21; else if (k.w > 1.6) x = clamp(x, k.x * s - (k.w - 1) * 7, k.x * s - (k.w - 1) * 5); return [x, 0, k.z + (finger ? 1.5 : -1)]; }
+  private spot(i: number, side: 0 | 1, finger: number): Vec3 { const k = KEYS[i], s = side ? 1 : -1; let x = k.x * s; if (k.code === "Space") x = 21; else if (k.w > 1.6) x = clamp(x, k.x * s - (k.w - 1) * 7, k.x * s - (k.w - 1) * 5); return [x, 0, k.z + (finger ? REACH : -1)]; }
 
   /** Which key is under a point of the canvas. */
   pick(cx: number, cy: number): string | null {
@@ -147,10 +155,10 @@ export class Board {
   }
 
   // --- how it is drawn --------------------------------------------------------
-  private paint() { const dark = document.documentElement.classList.contains("dark"), body = light(dark ? "--app-field" : "--app-canvas-soft", "#190b0f"); this.colors = { moon: light("--app-moon", "#e3203f"), ink: light("--app-ink", "#fdf3f0"), accent: light("--app-accent", "#ff2548"), body: dark ? (body.map((v) => v * 0.62 + 0.0016) as Vec3) : body }; }
+  private paint() { const dark = document.documentElement.classList.contains("dark"), body = light(dark ? "--app-field" : "--app-canvas-soft", "#190b0f"); this.colors = { moon: light("--app-moon", "#e3203f"), ink: light("--app-ink", "#fdf3f0"), accent: light("--app-moon", "#e3203f"), body: dark ? (body.map((v) => v * 0.62 + 0.0016) as Vec3) : body }; }
 
-  private build() {
-    const { gl } = this, key = program(gl, KEY_VERTEX, KEY_FRAGMENT, ["aEdge", "aRing", "iPlace", "iState", "iCell"]), plate = program(gl, PLATE_VERTEX, PLATE_FRAGMENT, ["aEdge"]), hand = program(gl, HAND_VERTEX, HAND_FRAGMENT, ["aPosition", "aNormal", "aJoints", "aWeights"]);
+  private build({ key, plate, hand }: Record<"key" | "plate" | "hand", Program>) {
+    const { gl } = this;
     // One key cap: rounded rings from the foot to the rim, closed by a slightly hollow top.
     const rings = [[0.45, -8, 1.3, 0.02], [1.2, -1.7, 2.2, 0.16], [1.75, -0.5, 2.6, 0.62], [2.6, 0, 3, 1]], around = 6, edge: number[] = [], ring: number[] = [], index: number[] = [], n = 4 * (around + 1);
     rings.forEach((g) => { for (let q = 0; q < 4; q++) for (let i = 0; i <= around; i++) { const a = ((q + i / around) * Math.PI) / 2, e = 1e-4, sx = q === 0 || q === 3 ? e : -e, sz = q < 2 ? e : -e; edge.push(Math.cos(a) + sx, 0, Math.sin(a) + sz); ring.push(...g); } });
@@ -173,9 +181,9 @@ export class Board {
   }
 
   private camera(aspect: number) {
-    const from = this.options.from ?? 0.42, tilt = mix(0.35, 1.45, from) - this.pointer.y * 0.06, turnBy = this.pointer.x * 0.12, need = WIDTH * PITCH + 34, fov = 0.44, depth = this.options.hands ? 136 : 118;
+    const hands = !!this.options.hands, from = this.options.from ?? 0.68, tilt = mix(0.35, 1.45, from) - this.pointer.y * 0.06, turnBy = this.pointer.x * 0.12, need = WIDTH * PITCH + 34, fov = hands ? 0.56 : 0.44, depth = hands ? 150 : 118;
     // Far enough away for the whole board to fit, whichever side is the tight one.
-    const far = Math.max(need / (2 * Math.tan(fov / 2) * aspect) + 40, (depth * Math.sin(tilt) + 26) / (2 * Math.tan(fov / 2)) + 20), at: Vec3 = [0, 0, this.options.hands ? 15 : 2];
+    const far = Math.max(need / (2 * Math.tan(fov / 2) * aspect) + 40, (depth * Math.sin(tilt) + 26) / (2 * Math.tan(fov / 2)) + 20), at: Vec3 = [0, 0, hands ? 26 : 2];
     return { fov, at, eye: [at[0] + Math.sin(turnBy) * Math.cos(tilt) * far, Math.sin(tilt) * far, at[2] + Math.cos(turnBy) * Math.cos(tilt) * far] as Vec3 };
   }
 
@@ -191,13 +199,14 @@ export class Board {
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const cam = this.camera(w / h), view = multiply(perspective(cam.fov, w / h, 40, 2400), lookAt(cam.eye, cam.at)), dark = document.documentElement.classList.contains("dark"), common = (p: Program) => { p.use(); gl.uniformMatrix4fv(p.at("uView"), false, view); gl.uniform3fv(p.at("uEye"), cam.eye); gl.uniform1i(p.at("uStudio"), 0); gl.uniform3fv(p.at("uMoon"), colors.moon); gl.uniform1f(p.at("uWhite"), dark ? 1 : 1.25); gl.uniform1f(p.at("uAlpha"), this.alpha); gl.uniform3fv(p.at("uAccent"), colors.accent); gl.uniform3fv(p.at("uBody"), colors.body); };
     const half = [(WIDTH * PITCH) / 2 + 8, (5 * PITCH) / 2 + 9]; common(parts.plate); gl.disable(gl.DEPTH_TEST); gl.uniform2f(parts.plate.at("uHalf"), half[0] + 120, half[1] + 120); gl.uniform2f(parts.plate.at("uBoard"), half[0], half[1]); gl.uniform4fv(parts.plate.at("uWaves"), Array.from({ length: 12 }, (_, i) => { const v = this.waves[i]; return v ? [v.x, v.z, v.age, v.power] : [0, 0, 9, 0]; }).flat()); gl.bindVertexArray(parts.plateVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    common(parts.key); gl.enable(gl.DEPTH_TEST); gl.uniform1i(parts.key.at("uFaces"), 1); gl.uniform3fv(parts.key.at("uInk"), colors.ink); const tips = [this.left, this.right].flatMap((hand, s) => Array.from({ length: 5 }, (_, f) => { const t = hand?.tips[f]; return t ? [t[0] * (s ? 1 : -1), t[2], Math.max(t[1], 0), 1] : [0, 0, 0, 0]; })).flat(); gl.uniform4fv(parts.key.at("uTips"), tips);
+    common(parts.key); gl.enable(gl.DEPTH_TEST); gl.uniform1i(parts.key.at("uFaces"), 1); gl.uniform1f(parts.key.at("uOver"), 0); gl.uniform3fv(parts.key.at("uInk"), colors.ink); const tips = [this.left, this.right].flatMap((hand, s) => Array.from({ length: 5 }, (_, f) => { const t = hand?.tips[f]; return t ? [t[0] * (s ? 1 : -1), t[2], Math.max(t[1], 0), 1] : [0, 0, 0, 0]; })).flat(); gl.uniform4fv(parts.key.at("uTips"), tips);
     gl.bindVertexArray(parts.keyVao); gl.bindBuffer(gl.ARRAY_BUFFER, parts.state); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.state as BufferSource); gl.drawElementsInstanced(gl.TRIANGLES, parts.keyCount, gl.UNSIGNED_SHORT, 0, KEYS.length);
     if (parts.handVao && this.left && this.right) {
-      common(parts.hand); gl.bindVertexArray(parts.handVao); gl.uniform1f(parts.hand.at("uReach"), parts.reach); gl.uniform1f(parts.hand.at("uSolid"), dark ? 0.16 : 0.26); gl.enable(gl.CULL_FACE);
+      common(parts.hand); gl.bindVertexArray(parts.handVao); gl.uniform1f(parts.hand.at("uReach"), parts.reach); gl.uniform1f(parts.hand.at("uSolid"), dark ? 0.22 : 0.3); gl.enable(gl.CULL_FACE);
       // Depth first, then colour: only the nearest surface shows, so crossing fingers stay clean.
       for (const pass of [0, 1]) { gl.colorMask(!!pass, !!pass, !!pass, !!pass); gl.depthMask(!pass); gl.depthFunc(pass ? gl.LEQUAL : gl.LESS); [this.left, this.right].forEach((hand, s) => { gl.cullFace(s ? gl.BACK : gl.FRONT); gl.uniform1f(parts.hand.at("uSide"), s ? 1 : -1); gl.uniform4fv(parts.hand.at("uBones"), hand.bones); gl.uniform4fv(parts.hand.at("uGlow"), this.glow); gl.drawElements(gl.TRIANGLES, parts.handCount, gl.UNSIGNED_SHORT, 0); }); }
-      gl.colorMask(true, true, true, true); gl.depthMask(true); gl.disable(gl.CULL_FACE);
+      gl.colorMask(true, true, true, true); gl.depthMask(true); gl.disable(gl.CULL_FACE); gl.depthFunc(gl.LESS);
+      gl.disable(gl.DEPTH_TEST); parts.key.use(); gl.uniform1f(parts.key.at("uOver"), dark ? 0.62 : 0.5); gl.bindVertexArray(parts.keyVao); gl.drawElementsInstanced(gl.TRIANGLES, parts.keyCount, gl.UNSIGNED_SHORT, 0, KEYS.length);
     }
     gl.bindVertexArray(null);
   }

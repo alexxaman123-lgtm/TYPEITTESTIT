@@ -61,6 +61,13 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
   const clock = useRef<HTMLElement>(null), speed = useRef<HTMLElement>(null), right = useRef<HTMLElement>(null), bar = useRef<HTMLElement>(null), desk = useRef<HTMLDivElement>(null), board = useRef<HTMLCanvasElement>(null), hud = useRef<Hud | null>(null);
   const session = useRef<Session | null>(null), view = useRef<TextView | null>(null), scene = useRef<RidgeScene | null>(null), state = useRef<Status>("idle"), conf = useRef(settings), text = useRef(""), best = useRef<Best | null>(null), used = useRef(0), pushed = useRef(0), job = useRef(0), composing = useRef(false), calm = useRef(0);
 
+  /** While someone types, the line of text sits a little below the middle and everything above it belongs to the keyboard. */
+  const arrange = useCallback(() => {
+    const el = desk.current, box = el?.parentElement, frame = shell.current; if (!el || !box || !frame) return;
+    const typing = state.current === "running", roomy = typing && conf.current.board && !!hud.current?.ready && Hud.fits(), rest = box.offsetTop, goal = roomy ? Math.max(290, Math.min(620, window.innerHeight * 0.53)) : rest;
+    frame.style.setProperty("--shift", `${Math.round(goal - rest)}px`); if (typing) { el.style.setProperty("--room", `${Math.round(goal)}px`); el.classList.toggle("is-slim", !roomy); } hud.current?.show(roomy);
+  }, []);
+
   const go = useCallback((next: Status) => { state.current = next; setStatus(next); document.documentElement.toggleAttribute("data-run", next === "running"); }, []);
 
   /** Prepare a new run. `again` repeats the text just typed. */
@@ -73,7 +80,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     const source: { take: (n: number) => Token[] } = pack ? new TextStream(pack, { difficulty: s.difficulty, kind: s.kind as "text" | "words", script: s.language === "ja" ? "japanese" : s.language === "zh" ? "clauses" : "spaced" }) : asian ? { take: (n) => Array.from({ length: Math.ceil(n / 8) }, () => splitClauses(text.current.trim()).map((c) => ({ text: c }))).flat() } : new LoopStream(text.current);
     session.current = new Session({ mode, seconds: s.seconds, weigh: s.language === "ko" ? koreanStrokes : undefined, more: (n) => (before?.length ? before.splice(0, n) : source.take(n)) });
     used.current = pushed.current = 0; composing.current = false; best.current = bestFor(s);
-    setOutcome(null); go("idle"); hud.current?.show(false); hud.current?.speak(s.language); if (s.board) hud.current?.prepare(); scene.current?.run(false); if (scene.current) scene.current.cruise = HERO_PACE;
+    setOutcome(null); go("idle"); arrange(); hud.current?.speak(s.language); if (s.board) hud.current?.prepare(); scene.current?.run(false); if (scene.current) scene.current.cruise = HERO_PACE;
     if (input.current) input.current.value = SENTINEL;
     if (!view.current || view.current.flow !== s.flow) { view.current?.destroy(); view.current = new TextView(area.current!, s.flow); }
     area.current!.classList.toggle("no-guide", !s.guide);
@@ -82,7 +89,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     if (clock.current) clock.current.textContent = String(s.seconds); if (bar.current) bar.current.style.transform = "scaleX(1)";
     setLive(true);
     hud.current?.update(session.current, "");
-  }, [go]);
+  }, [arrange, go]);
 
   const change = useCallback((patch: Partial<Settings>) => {
     conf.current = { ...conf.current, ...patch }; setSettings(conf.current);
@@ -96,24 +103,22 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     // Two keys and Escape is not a test: just start over.
     if (!score.complete && score.correctKeys + score.wrongKeys < 12) { void reset(true); return; }
     const { previous, isBest } = rememberRun(setup, score);
-    go("done"); hud.current?.show(false); input.current?.blur(); if (scene.current) scene.current.cruise = 0; scene.current?.run(false); if (isBest) scene.current?.celebrate();
+    go("done"); arrange(); input.current?.blur(); if (scene.current) scene.current.cruise = 0; scene.current?.run(false); if (isBest) scene.current?.celebrate();
     sounds.result(TIERS.indexOf(tierFor(score.wpm)));
     setOutcome({ score, setup, previous, isBest, saved: null });
     void saveRun(setup, score).then((saved) => setOutcome((o) => (o && o.score === score ? { ...o, saved } : o)));
     shell.current?.closest("[data-stage]")?.scrollIntoView({ block: "start", behavior: "auto" });
-  }, [go, reset]);
+  }, [arrange, go, reset]);
 
   const began = useCallback(() => {
     if (state.current !== "idle" || session.current?.status !== "running") return;
-    // The keyboard fills whatever the title and the settings leave free.
-    const room = desk.current?.parentElement?.offsetTop ?? 0, roomy = conf.current.board && !!hud.current?.ready && Hud.fits() && room > 290;
-    desk.current?.style.setProperty("--room", `${room}px`); desk.current?.classList.toggle("is-slim", !roomy); hud.current?.show(roomy);
-    go("running"); scene.current?.run(true); scene.current?.setGhost(conf.current.ghost && best.current ? 0 : null);
-    if (window.scrollY > 4) window.scrollTo({ top: (shell.current?.closest("[data-stage]") as HTMLElement | null)?.offsetTop ?? 0, behavior: "auto" });
-  }, [go]);
+    go("running"); arrange(); scene.current?.run(true); scene.current?.setGhost(conf.current.ghost && best.current ? 0 : null);
+  }, [arrange, go]);
 
   const react = useCallback((verdict: "ok" | "wrong" | "word" | "same", char: string) => {
     began(); view.current?.update(verdict);
+    // The test stays where it is, whatever the browser scrolls while you type.
+    const top = (shell.current?.closest("[data-stage]") as HTMLElement | null)?.offsetTop ?? 0; if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: "instant" });
     // Every key press pushes the goat; a wrong one makes it stumble instead.
     const s = session.current, keys = s ? s.correctKeys + s.wrongKeys : 0;
     for (let n = Math.min(4, keys - pushed.current); n > 0; n--) scene.current?.push(verdict !== "wrong");
@@ -171,7 +176,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
       const el = area.current, box = canvas.current; if (!el || !box || state.current === "done" || !el.offsetParent) return null;
       const r = el.getBoundingClientRect(), flow = conf.current.flow; return { y: r.top - box.getBoundingClientRect().top + r.height * (flow ? 0.42 : 0.5), h: r.height * (flow ? 0.7 : 0.9), bottom: ((flow && el.querySelector(".caret")?.getBoundingClientRect().bottom) || r.bottom + 24) - box.getBoundingClientRect().top };
     } }));
-    hud.current = new Hud(board.current!, conf.current.language, () => state.current !== "running");
+    hud.current = new Hud(board.current!, conf.current.language, () => { if (state.current === "running") arrange(); const s = session.current; if (s) hud.current?.update(s, s.value); });
     void reset().then(() => { if (!onlyTouch() && conf.current.language !== "ja" && window.scrollY < 40 && !window.location.hash) input.current?.focus({ preventScroll: true }); });
     let shown = 0;
     const stop = animate(stage, (_dt, now) => {
@@ -194,8 +199,9 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
       // Read on below, and the keys belong to the page again. Back up here, the next letter returns to the test.
       if (state.current === "idle" && r.bottom < window.innerHeight * 0.45 && document.activeElement === input.current) input.current?.blur();
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { stop(); window.clearTimeout(calm.current); stage.removeEventListener("pointermove", stir); window.removeEventListener("scroll", onScroll); ridge.destroy(); scene.current = null; hud.current?.destroy(); hud.current = null; view.current?.destroy(); view.current = null; document.documentElement.removeAttribute("data-run"); };
+    const onResize = () => { if (state.current === "running") arrange(); };
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onResize);
+    return () => { stop(); window.clearTimeout(calm.current); stage.removeEventListener("pointermove", stir); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); ridge.destroy(); scene.current = null; hud.current?.destroy(); hud.current = null; view.current?.destroy(); view.current = null; document.documentElement.removeAttribute("data-run"); };
     // Runs once: everything it touches lives in refs.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -250,8 +256,8 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
         <div ref={desk} className="hud" aria-hidden={status !== "running"}>
           <canvas ref={board} className="board3d" />
           <span className="meter meter-wpm"><b ref={speed}>0</b>WPM</span>
+          <span className="meter meter-acc"><b ref={right}>100%</b><span>{t.accuracy}</span></span>
           <span className="meter meter-time"><b ref={clock}>{settings.seconds}</b><span className="meter-bar"><i ref={bar} /></span></span>
-          <span className="meter meter-acc"><b ref={right}>100%</b>{t.accuracy}</span>
         </div>
         <div ref={area} className="text is-flow" tabIndex={-1} aria-hidden={live}>{!live && <div className="track first">{initial.map((w, i) => <span key={i} className="word"><span className="letters">{w}</span></span>)}</div>}</div>
         <input ref={input} className="catcher" type="text" defaultValue={SENTINEL} aria-label={t.typeToStart} autoComplete="off" autoCorrect="off" autoCapitalize="off" spellcheck={false} data-gramm="false" enterKeyHint="next"

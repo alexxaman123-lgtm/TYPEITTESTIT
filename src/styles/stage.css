@@ -44,7 +44,7 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 18px; }
 
 /* --- the text ----------------------------------------------------------- */
-.typing { position: relative; margin-top: clamp(26px, 6.5vh, 78px); }
+.typing { position: relative; margin-top: clamp(26px, 6.5vh, 78px); transform: translateY(var(--shift, 0px)); transition: transform 640ms var(--ease); }
 .typing[hidden] { display: none; }
 /* Centred with text-align: wide side padding makes Chrome lose the caret when a phone keyboard commits text. */
 .catcher { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; text-align: center; font-size: 16px; cursor: text; caret-color: transparent; }
@@ -105,22 +105,22 @@ html[lang="zh"] .is-flow, html[lang="ko"] .is-flow { letter-spacing: 0; }
 .hint small { margin-left: 14px; color: var(--app-text-muted); font-size: 14px; }
 
 /* --- while typing ------------------------------------------------------- */
-/* The space above the text: time in the middle, speed and accuracy at the sides, and the keyboard with your hands. */
+/* The space above the text belongs to the keyboard and your hands. Speed and accuracy stand on its left, the time on its right. */
 .hud { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--room, 380px); opacity: 0; pointer-events: none; transition: opacity 340ms; font-variant-numeric: tabular-nums; }
 [data-run] .hud { opacity: 1; }
 .meter { position: absolute; z-index: 1; display: flex; flex-direction: column; color: var(--app-text-muted); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.3; text-shadow: 0 0 16px var(--app-canvas); }
 .meter b { color: var(--app-ink); font-size: clamp(38px, 4.6vw, 78px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-.meter-wpm { left: max(var(--gutter), 50% - 620px); top: 46%; } .meter-acc { right: max(var(--gutter), 50% - 620px); top: 46%; align-items: flex-end; }
-.meter-time { left: 50%; top: clamp(16px, 3.2vh, 34px); align-items: center; gap: 9px; transform: translateX(-50%); } .meter-time b { font-size: clamp(28px, 2.7vw, 44px); }
+.meter-wpm, .meter-acc { left: max(var(--gutter), 50% - 640px); } .meter-wpm { bottom: 50%; } .meter-acc { top: calc(50% + 14px); } .meter-acc b { font-size: clamp(24px, 2.2vw, 36px); }
+.meter-time { right: max(var(--gutter), 50% - 640px); bottom: calc(50% + 0.35em); align-items: flex-end; gap: 13px; }
 .meter-bar { width: 120px; height: 3px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--app-ink) 17%, transparent); } .meter-bar i { display: block; height: 100%; border-radius: 3px; background: var(--app-accent); transform-origin: left; }
-.board3d { position: absolute; left: 50%; bottom: -6px; width: min(1180px, 100%); height: calc(100% - clamp(52px, 8.6vh, 80px)); transform: translateX(-50%); mask-image: linear-gradient(transparent, #000 16%, #000 76%, transparent 98%), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
+.board3d { position: absolute; left: 50%; top: 0; width: min(1240px, 100%); height: calc(100% + 8px); transform: translateX(-50%); mask-image: linear-gradient(transparent, #000 16%, #000 76%, transparent 98%), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
 /* No room or no keyboard: just the three numbers, in one row above the text. */
-.hud.is-slim { height: 64px; } .hud.is-slim .board3d { display: none; } .hud.is-slim .meter { top: auto; bottom: 10px; } .hud.is-slim .meter b { font-size: 30px; } .hud.is-slim .meter:not(.meter-time) { flex-direction: row; align-items: baseline; gap: 6px; }
+.hud.is-slim { height: 64px; } .hud.is-slim .board3d { display: none; } .hud.is-slim .meter { top: auto; bottom: 10px; } .hud.is-slim .meter-acc { left: auto; right: max(var(--gutter), 50% - 640px); } .hud.is-slim .meter-time { left: 50%; right: auto; align-items: center; gap: 9px; transform: translateX(-50%); } .hud.is-slim .meter b { font-size: 30px; } .hud.is-slim .meter:not(.meter-time) { flex-direction: row; align-items: baseline; gap: 6px; }
 /* Same width as before, but the scroll bar goes dark too. */
 [data-run] { scrollbar-color: transparent transparent; }
 [data-run] .stage-head, [data-run] .setup { opacity: 0; transform: translateY(-14px); pointer-events: none; }
 [data-run] .stage-head *, [data-run] .setup * { visibility: hidden; }
-.run-actions { display: flex; justify-content: center; gap: 14px; margin-top: 8px; opacity: 0; transition: opacity 260ms; }
+.run-actions { display: flex; justify-content: center; gap: 14px; margin-top: 8px; opacity: 0; transform: translateY(var(--shift, 0px)); transition: opacity 260ms; }
 [data-stir] .run-actions, .run-actions:focus-within { opacity: 1; }
 @media (pointer: fine) { [data-run] .stage:not(:has([data-stir])) { cursor: none; } [data-run] .stage:not(:has([data-stir])) .catcher { cursor: none; } }
 /* Phones have no Esc or Tab, so the two buttons stay, but quietly. */
@@ -184,7 +184,7 @@ html[lang="zh"] .is-flow, html[lang="ko"] .is-flow { letter-spacing: 0; }
   .seg button, .pick select, .menu > summary { padding-inline: 9px; font-size: 14.5px; } .pick select { padding-right: 27px; }
   .menu { position: static; } .setup { position: relative; z-index: 4; } .menu-body { left: var(--gutter); right: var(--gutter); width: auto !important; }
   .is-lines { height: calc(4 * 1.72em); }
-  .hint small { display: none; }
+  .hint small, .hud.is-slim .meter-acc span { display: none; } .hud.is-slim .meter-bar { width: 84px; }
   .actions .key { flex: 1 1 100%; }
 }
 /* Phone keyboard open: keep the text and the goat inside what is left of the screen. */

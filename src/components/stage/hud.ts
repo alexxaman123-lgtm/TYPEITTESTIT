@@ -3,8 +3,9 @@ import type { Session } from "../../engine/session";
 import type { Locale } from "../../lib/i18n";
 
 /**
- * Keeps the 3D keyboard above the text in step with the test. It is loaded while
- * nothing else is going on, and only where there is a real keyboard and room for it.
+ * Keeps the 3D keyboard above the text in step with the test. It is fetched right
+ * after the page has woken up, and only where there is a real keyboard and room for it.
+ * Whoever types before it is there sees it fade in while typing.
  */
 export class Hud {
   private board: Board | null = null;
@@ -13,21 +14,23 @@ export class Hud {
   private dead = false;
   private asked = false;
   private gone = false;
-  constructor(private canvas: HTMLCanvasElement, locale: Locale, private quiet: () => boolean) { this.locale = locale; window.addEventListener("keydown", this.onDown, true); window.addEventListener("keyup", this.onUp, true); window.addEventListener("blur", this.onBlur); }
+  /** @param arrived called once, when the keyboard can be shown */
+  constructor(private canvas: HTMLCanvasElement, locale: Locale, private arrived: () => void) { this.locale = locale; window.addEventListener("keydown", this.onDown, true); window.addEventListener("keyup", this.onUp, true); window.addEventListener("blur", this.onBlur); }
 
   destroy() { this.gone = true; window.removeEventListener("keydown", this.onDown, true); window.removeEventListener("keyup", this.onUp, true); window.removeEventListener("blur", this.onBlur); this.board?.destroy(); this.board = null; }
 
-  static fits() { return window.matchMedia("(any-pointer: fine)").matches && window.innerWidth >= 860 && window.innerHeight >= 600; }
+  static fits() { return window.matchMedia("(any-pointer: fine)").matches && window.innerWidth >= 760 && window.innerHeight >= 460; }
 
-  /** Fetch and build it in a quiet moment; never while someone is typing. */
   prepare() {
     if (this.asked || !Hud.fits()) return; this.asked = true;
-    const later = (run: () => void) => { if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 2500 }); else window.setTimeout(run, 900); };
-    later(() => void import("../../chrome/board").then(({ Board }) => { const build = () => { if (this.gone) return; if (!this.quiet()) { window.setTimeout(build, 1200); return; } this.board = Board.create(this.canvas, { hands: true, locale: this.locale }); if (this.board) this.board.visible = false; }; later(build); }).catch(() => undefined));
+    void import("../../chrome/board").then(async ({ Board }) => {
+      const board = this.gone ? null : await Board.create(this.canvas, { hands: true, locale: this.locale }); if (!board) return; if (this.gone) { board.destroy(); return; }
+      board.show(false); board.speak(this.locale); this.board = board; this.arrived();
+    }).catch(() => undefined);
   }
 
   get ready() { return !!this.board; }
-  show(on: boolean) { if (this.board) this.board.visible = on; if (!on) this.board?.releaseAll(); }
+  show(on: boolean) { this.board?.show(on); if (!on) this.board?.releaseAll(); }
   speak(locale: Locale) { this.locale = locale; this.board?.speak(locale); }
 
   /** Point at the key that comes next. `held` is what is in the text field for this word, half-made letters included. */

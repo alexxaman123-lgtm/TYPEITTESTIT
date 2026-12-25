@@ -48,7 +48,6 @@ export function readPalette(): ScenePalette {
   const get = (name: string, fallback: string) => parse(style.getPropertyValue(name).trim() || fallback);
   const canvas = get("--app-canvas", "#050203");
   const ink = get("--app-ink", "#ffffff");
-  const accent = get("--app-accent", "#ff2548");
   const moon = get("--app-moon", style.getPropertyValue("--app-accent").trim() || "#ff2548");
   const light = !root.classList.contains("dark");
   const white: RGB = [255, 255, 255], black: RGB = [0, 0, 0];
@@ -59,19 +58,19 @@ export function readPalette(): ScenePalette {
       light,
       sky: css(canvas), horizon: css(blend(canvas, moon, 0.2)),
       ridges: [css(blend(canvas, ink, 0.12)), css(blend(canvas, ink, 0.26)), css(blend(canvas, ink, 0.48))],
-      ground: css(near), groundLow: css(blend(near, black, 0.25)), line: css(accent),
+      ground: css(near), groundLow: css(blend(near, black, 0.25)), line: css(moon),
       moon: [css(blend(moon, white, 0.24)), css(moon), css(blend(moon, black, 0.12))], halo: css(moon, 0.2), cloud: css(canvas), veil: veilFor(canvas, ink, moon, light),
       dust: css(moon, 0.55), star: css(ink, 0),
-      goat: { body: css(near), bodyLow: css(blend(near, black, 0.3)), far: css(blend(near, canvas, 0.2)), rim: css(blend(accent, white, 0.1)), rimLow: css(accent, 0.45), eye: css(blend(moon, white, 0.65)) },
+      goat: { body: css(near), bodyLow: css(blend(near, black, 0.3)), far: css(blend(near, canvas, 0.2)), rim: css(blend(moon, white, 0.1)), rimLow: css(moon, 0.45), eye: css(blend(moon, white, 0.65)) },
     };
   }
   return {
     light,
     sky: css(canvas), horizon: css(blend(canvas, moon, 0.27)),
     ridges: [css(blend(canvas, moon, 0.23)), css(blend(canvas, moon, 0.145)), css(blend(canvas, moon, 0.075))],
-    ground: css(blend(canvas, black, 0.35)), groundLow: css(blend(canvas, black, 0.6)), line: css(accent),
+    ground: css(blend(canvas, black, 0.35)), groundLow: css(blend(canvas, black, 0.6)), line: css(moon),
     moon: [css(blend(moon, white, 0.2)), css(blend(moon, black, 0.1)), css(blend(moon, black, 0.42))], halo: css(moon, 0.34), cloud: css(canvas), veil: veilFor(canvas, ink, moon, light),
-    dust: css(blend(accent, white, 0.35), 0.75), star: css(blend(ink, white, 0.4), 0.85),
-    goat: { body: css(blend(blend(canvas, black, 0.3), moon, 0.1)), bodyLow: css(blend(canvas, black, 0.55)), far: css(blend(blend(canvas, black, 0.35), moon, 0.09)), rim: css(blend(accent, white, 0.22)), rimLow: css(accent, 0.55), eye: css(blend(moon, [255, 226, 160], 0.82)) },
+    dust: css(blend(moon, white, 0.35), 0.75), star: css(blend(ink, white, 0.4), 0.85),
+    goat: { body: css(blend(blend(canvas, black, 0.3), moon, 0.1)), bodyLow: css(blend(canvas, black, 0.55)), far: css(blend(blend(canvas, black, 0.35), moon, 0.09)), rim: css(blend(moon, white, 0.22)), rimLow: css(moon, 0.55), eye: css(blend(moon, [255, 226, 160], 0.82)) },
   };
 }

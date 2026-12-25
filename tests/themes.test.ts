@@ -20,4 +20,11 @@ test("text is readable where it passes the moon, in every theme", () => {
     assert.ok(c >= 3, `${name}: ${c.toFixed(2)} with a cloud of ${veil.toFixed(2)}`);
   }
 });
+test("in the dark themes, accent and moon are one light", () => {
+  const hue = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b); return d < 0.04 ? null : (((hi === r ? (g - b) / d : hi === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60) + 360) % 360; };
+  for (const { name, type, variables: v } of THEMES) {
+    const a = hue(v["--app-accent"]), m = hue(v["--app-moon"]); if (type === "light" || a === null || m === null) continue;
+    const apart = Math.min(Math.abs(a - m), 360 - Math.abs(a - m)); assert.ok(apart <= 25, `${name}: accent and moon are ${apart.toFixed(0)} degrees apart`);
+  }
+});
 test("themes are unique", () => { assert.equal(new Set(THEMES.map((t) => t.id)).size, THEMES.length); });

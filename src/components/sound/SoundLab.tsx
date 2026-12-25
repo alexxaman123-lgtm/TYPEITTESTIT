@@ -16,7 +16,7 @@ export default function SoundLab({ t, names, locale }: { t: UiStrings; names: Re
 
   useEffect(() => {
     setReady(true); let gone = false;
-    void import("../../chrome/board").then(({ Board }) => { if (gone) return; board.current = Board.create(canvas.current!, { locale, from: 0.6 }); if (!board.current) canvas.current!.hidden = true; }).catch(() => undefined);
+    void import("../../chrome/board").then(async ({ Board }) => { if (gone) return; const made = await Board.create(canvas.current!, { locale, from: 0.6 }); if (gone) { made?.destroy(); return; } board.current = made; if (!made) canvas.current!.hidden = true; }).catch(() => undefined);
     const busy = () => (document.activeElement as HTMLElement | null)?.matches("input:not([type=range]):not([type=checkbox]),textarea,select") || document.querySelector("[data-modal]");
     const down = (e: KeyboardEvent) => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || busy()) return; const plain = e.key.length === 1; if (!plain && !/^(Shift|Enter|Backspace|CapsLock)/.test(e.key)) return; if (e.key === " " || e.key === "Enter") { if ((document.activeElement as HTMLElement | null)?.matches("button,a,summary,input")) return; e.preventDefault(); } strike(e.code, plain ? e.key.toLowerCase() : e.key === "Enter" ? " " : ";"); };
     const up = (e: KeyboardEvent) => board.current?.release(e.code), blur = () => board.current?.releaseAll();

@@ -11,7 +11,7 @@ You type, and a goat runs. It is night, there is a moon, and there are mountains
 - the themes are other nights and mornings on the same mountain;
 - the leaderboard's top three stand on summits.
 
-The second material is **chrome**: the loader, the keys that jump out of the pool, the goat among the ranks, the rim of the moon and the hands above the keyboard are all one liquid metal, lit by one studio (`studio()` in `src/chrome/gl.ts`). Its red light is the colour of the moon, so the metal follows the theme. Use it for things you can touch or play with, never as a background for reading.
+The second material is **chrome**: the loader, the keys that jump out of the pool, the goat among the ranks, the rim of the moon and the hands above the keyboard are all one liquid metal, lit by one studio (`studio()` in `src/chrome/gl.ts`). Its coloured light is the light of the moon, so the metal follows the theme. The same goes for the goat's outline and the glow of the keyboard: one theme, one light. Use it for things you can touch or play with, never as a background for reading.
 
 If a new section could sit on any other website, it isn't finished.
 
@@ -41,7 +41,7 @@ No cards in grids, no icon-title-text triplets, no glass panels, no gradient tex
 
 - Things move from right to left, the way the scenery passes a running goat.
 - **Before a test** the goat gallops by itself. **While typing** every key press is one push: type faster and it runs faster, stop and it stops about a second later. A wrong key makes it stumble.
-- **While typing, everything on screen is about typing.** The header, the settings and the mouse pointer disappear. What stays is the text, the goat, three numbers (speed, time, accuracy) and the keyboard with your hands on it, already pointing at the next key. The keyboard can be switched off in the settings, and phones never load it.
+- **While typing, everything on screen is about typing.** The header, the settings and the mouse pointer disappear. What stays is the text, the goat, three numbers (speed and accuracy on the left, time on the right) and the keyboard with your hands on it. It leans towards you so both hands and all letters can be seen, every key press moves the finger that belongs to it, and the next key already glows. The keyboard can be switched off in the settings, and phones never load it.
 - Near things move more than far things. That is the whole parallax rule.
 - One loop drives every scene (`src/scene/ticker.ts`) and stops when nothing is on screen.
 - The loader runs once per visit and takes about two seconds. Any key skips it, and slow connections never see it.

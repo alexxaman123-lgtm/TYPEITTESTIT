@@ -30,16 +30,22 @@ export function perspective(fov: number, aspect: number, near: number, far: numb
 export function lookAt(eye: Vec3, at: Vec3, up: Vec3 = [0, 1, 0]): Mat4 { const z = unit(sub(eye, at)), x = unit(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]); }
 
 export interface Program { use: () => void; at: (name: string) => WebGLUniformLocation | null; raw: WebGLProgram }
-export function program(gl: WebGL2RenderingContext, vertex: string, fragment: string, attributes: string[]): Program {
-  const p = gl.createProgram()!, names = new Map<string, WebGLUniformLocation | null>();
-  for (const [type, body] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
-    const s = gl.createShader(type)!; gl.shaderSource(s, `#version 300 es\nprecision highp float;\nprecision highp int;\n${body}`); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s) ?? "shader");
-    gl.attachShader(p, s);
-  }
-  attributes.forEach((name, i) => gl.bindAttribLocation(p, i, name)); gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p) ?? "link");
-  return { raw: p, use: () => gl.useProgram(p), at: (name) => { if (!names.has(name)) names.set(name, gl.getUniformLocation(p, name)); return names.get(name)!; } };
+export type Source = [vertex: string, fragment: string, attributes: string[]];
+/** Hands a program to the graphics driver without waiting for it. */
+function begin(gl: WebGL2RenderingContext, [vertex, fragment, attributes]: Source): { p: WebGLProgram; shaders: WebGLShader[] } {
+  const p = gl.createProgram()!, shaders = ([[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const).map(([type, body]) => { const s = gl.createShader(type)!; gl.shaderSource(s, `#version 300 es\nprecision highp float;\nprecision highp int;\n${body}`); gl.compileShader(s); gl.attachShader(p, s); return s; });
+  attributes.forEach((name, i) => gl.bindAttribLocation(p, i, name)); gl.linkProgram(p); return { p, shaders };
+}
+function finish(gl: WebGL2RenderingContext, { p, shaders }: ReturnType<typeof begin>): Program {
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error([gl.getProgramInfoLog(p), ...shaders.map((s) => gl.getShaderInfoLog(s))].filter(Boolean).join("\n") || "link");
+  const names = new Map<string, WebGLUniformLocation | null>(); return { raw: p, use: () => gl.useProgram(p), at: (name) => { if (!names.has(name)) names.set(name, gl.getUniformLocation(p, name)); return names.get(name)!; } };
+}
+export const program = (gl: WebGL2RenderingContext, ...source: Source): Program => finish(gl, begin(gl, source));
+/** Several programs at once. The driver compiles them on the side, so the page keeps running meanwhile. */
+export async function programs<K extends string>(gl: WebGL2RenderingContext, sources: Record<K, Source>): Promise<Record<K, Program>> {
+  const side = gl.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null, all = (Object.entries(sources) as Array<[K, Source]>).map(([name, source]) => [name, begin(gl, source)] as const);
+  while (side && !gl.isContextLost() && all.some(([, b]) => !gl.getProgramParameter(b.p, side.COMPLETION_STATUS_KHR))) await new Promise((r) => { setTimeout(r, 12); });
+  return Object.fromEntries(all.map(([name, b]) => [name, finish(gl, b)])) as Record<K, Program>;
 }
 
 export interface MeshData { count: number; reach: number; position: Int16Array; normal: Int8Array; joints?: Uint8Array; weights?: Uint8Array; shade?: Uint8Array; index: Uint16Array }

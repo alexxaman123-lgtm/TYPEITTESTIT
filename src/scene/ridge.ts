@@ -123,7 +123,11 @@ export class RidgeScene {
   }
 
   /** Start or end the run. */
-  run(on: boolean) { this.wantRun = on; if (!on) { this.wpm = this.drive = this.lastKey = 0; this.ghostGap = null; } }
+  run(on: boolean) {
+    this.wantRun = on; if (!on) { this.wpm = this.drive = this.lastKey = 0; this.ghostGap = null; }
+    // With "less motion" nothing glides: the goat simply stands where the text leaves room for it.
+    if (this.still) { this.running = on ? 1 : 0; this.frame(0); }
+  }
   /**
    * One key press is one push. Typing at a steady 60 WPM settles at a steady 60 WPM run; stop
    * typing and the goat runs out, brakes and stands still about a second later.
@@ -176,9 +180,9 @@ export class RidgeScene {
     } else this.pace = mix(this.pace, this.wantRun ? this.wpm : this.cruise, k(this.wantRun ? 2.4 : 1.6));
     this.pointer.x = mix(this.pointer.x, this.pointer.tx, k(3)); this.pointer.y = mix(this.pointer.y, this.pointer.ty, k(3));
     this.flash = Math.max(0, this.flash - dt * 0.7);
-    if (this.opt.veil && (this.veil.next -= dt) <= 0) {
+    if (this.opt.veil && ((this.veil.next -= dt) <= 0 || this.still)) {
       const v = this.veil, at = this.opt.veil(); v.next = 0.25; v.want = at ? 1 : 0;
-      if (at) { v.ty = at.y; v.th = at.h; v.bottom = at.bottom; if (v.on < 0.02) { v.y = at.y; v.h = at.h; } }
+      if (at) { v.ty = at.y; v.th = at.h; v.bottom = at.bottom; if (v.on < 0.02 || this.still) { v.y = at.y; v.h = at.h; } }
     }
     this.veil.on = this.still ? this.veil.want : mix(this.veil.on, this.veil.want, k(3)); this.veil.y = mix(this.veil.y, this.veil.ty, k(8)); this.veil.h = mix(this.veil.h, this.veil.th, k(8));
     const zoom = this.zoom, speed = this.pace * PER_WPM;
@@ -207,12 +211,12 @@ export class RidgeScene {
   /** Height of the ridge. While someone types it is always on screen, however tall the page above it is. */
   private get level() {
     const rest = this.h * (this.opt.level ?? 0.86);
-    return this.opt.stay ? rest : mix(rest, Math.min(rest, window.innerHeight * 0.93), ease(clamp(this.running, 0, 1)));
+    return this.opt.stay ? rest : mix(rest, Math.min(rest, window.innerHeight * 0.96), ease(clamp(this.running, 0, 1)));
   }
   private get zoom() {
     const rest = (this.opt.zoom ?? 1) * clamp(Math.min(this.h / 560, this.w / 520), 0.52, 1.62); if (this.opt.stay) return rest;
     // Running, it has to fit between the text and the ground: 205 is hoof to horn tip, mid-leap.
-    const room = this.veil.bottom ? (this.level - this.veil.bottom - 12) / 205 : 2;
+    const room = this.veil.bottom ? (this.level - this.veil.bottom - (this.still ? 78 : 12)) / 205 : 2;
     return mix(rest, clamp(Math.min(rest * 0.78, room), 0.5, 1.62), ease(clamp(this.running, 0, 1)));
   }
 
