@@ -6,11 +6,12 @@ What the site looks like and why, so new work fits in. Colours and sizes live in
 
 You type, and a goat runs. It is night, there is a moon, and there are mountains. Everything on the site belongs to that place:
 
-- the home page is the mountain, and your typing speed is how fast the goat runs;
+- the first screen is the mountain, and your typing speed is how fast the goat runs;
 - the result chart is a mountain range made of your own speed, with the goat walking up to your best second;
-- the ranks are ledges you climb;
 - the themes are other nights and mornings on the same mountain;
 - the leaderboard's top three stand on summits.
+
+The second material is **chrome**: the loader, the keys that jump out of the pool, the goat among the ranks, the rim of the moon and the hands above the keyboard are all one liquid metal, lit by one studio (`studio()` in `src/chrome/gl.ts`). Its red light is the colour of the moon, so the metal follows the theme. Use it for things you can touch or play with, never as a background for reading.
 
 If a new section could sit on any other website, it isn't finished.
 
@@ -28,7 +29,7 @@ Components only use the variables (`--app-canvas`, `--app-ink`, `--app-accent`, 
 - **Onest** for everything you read.
 - **Dela Gothic One** for Japanese and Ukrainian headlines, cut down to the characters in use. After changing a Japanese headline, run `scripts/subset-ja-font.mjs`.
 
-Sentence case. No all-caps labels, no small grey line above every headline.
+Sentence case. No all-caps labels, no small grey line above every headline. Headlines further down the page type themselves into focus, letter by letter (`data-type`).
 
 ## Things you press are keys
 
@@ -40,10 +41,15 @@ No cards in grids, no icon-title-text triplets, no glass panels, no gradient tex
 
 - Things move from right to left, the way the scenery passes a running goat.
 - **Before a test** the goat gallops by itself. **While typing** every key press is one push: type faster and it runs faster, stop and it stops about a second later. A wrong key makes it stumble.
-- **While typing nothing else moves.** The header, the settings and the mouse pointer disappear. Only the text, the time and the goat stay.
+- **While typing, everything on screen is about typing.** The header, the settings and the mouse pointer disappear. What stays is the text, the goat, three numbers (speed, time, accuracy) and the keyboard with your hands on it, already pointing at the next key. The keyboard can be switched off in the settings, and phones never load it.
 - Near things move more than far things. That is the whole parallax rule.
 - One loop drives every scene (`src/scene/ticker.ts`) and stops when nothing is on screen.
+- The loader runs once per visit and takes about two seconds. Any key skips it, and slow connections never see it.
 - People who ask their device for less motion get still pictures, not slower animation.
+
+## Length
+
+The home page is one idea per screen: the test, the goat at his desk, the keys, the ranks, then the words. Before adding a section, take one away. Anything that deserves more room gets its own page, like the key sounds.
 
 ## Words
 

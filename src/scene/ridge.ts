@@ -58,12 +58,7 @@ export interface RidgeOptions {
   stay?: boolean;
   /** Where text crosses the scene, in canvas pixels: a cloud passes the moon there so it can be read. */
   veil?: () => { y: number; h: number; bottom: number } | null;
-  /** A staircase of ledges climbed by scrolling, instead of a ridge run by typing. */
-  climb?: boolean;
 }
-
-/** One ledge per tier: a flat stretch, then a steep pitch up to the next. */
-export const LEDGE = { length: 640, rise: 310, count: 6 };
 
 export class RidgeScene {
   readonly goat = new Goat();
@@ -99,8 +94,6 @@ export class RidgeScene {
   private ghostX = 0;
   private pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   private scroll = 0;
-  private climbTo = LEDGE.length * 0.22;
-  private facing = 1;
   private flash = 0;
   private time = 0;
   private still = reducedMotion();
@@ -146,8 +139,6 @@ export class RidgeScene {
   trip() { this.goat.trip(); }
   celebrate() { this.goat.celebrate(); this.flash = 1; }
   setScroll(progress: number) { this.scroll = progress; }
-  /** 0 is the first ledge, 1 the last. */
-  setClimb(progress: number) { this.climbTo = LEDGE.length * (0.22 + clamp(progress, 0, 1) * (LEDGE.count - 1)); }
 
   private get narrow() { return this.w < 760; }
 
@@ -160,11 +151,6 @@ export class RidgeScene {
     const known = this.ground.get(i);
     if (known !== undefined) return known;
     const x = i * STEP;
-    if (this.opt.climb) {
-      const u = clamp(x / LEDGE.length, -1, LEDGE.count - 0.45), step = Math.floor(u), f = u - step, rough = sample(this.far[2], x * 0.7) * 9 + Math.sin(i * 12.9898) * 1.4;
-      const value = (step + ease(clamp((f - 0.44) / 0.56, 0, 1))) * LEDGE.rise + rough * (f > 0.44 ? 2.1 : 0.5) + (x > LEDGE.length * (LEDGE.count - 0.55) ? -(x - LEDGE.length * (LEDGE.count - 0.55)) * 0.9 : 0);
-      this.ground.set(i, value); return value;
-    }
     // The lookout: a crag at world 0 where the goat waits, blending into rolling ridge.
     const crag = Math.exp(-Math.pow((x + 24) / 128, 2)) * 58 + Math.exp(-Math.pow((x + 190) / 260, 2)) * 34 + clamp(1 - Math.abs(x) / 70, 0, 1) * 6;
     const roll = Math.sin(x * 0.0047) * 17 + Math.sin(x * 0.0131 + 2) * 8 + sample(this.far[2], x * 0.42) * 15 + Math.sin(i * 12.9898) * 1.1;
@@ -195,20 +181,15 @@ export class RidgeScene {
       if (at) { v.ty = at.y; v.th = at.h; v.bottom = at.bottom; if (v.on < 0.02) { v.y = at.y; v.h = at.h; } }
     }
     this.veil.on = this.still ? this.veil.want : mix(this.veil.on, this.veil.want, k(3)); this.veil.y = mix(this.veil.y, this.veil.ty, k(8)); this.veil.h = mix(this.veil.h, this.veil.th, k(8));
-    const zoom = this.zoom;
-    let speed = this.pace * PER_WPM;
-    if (this.opt.climb) {
-      if (!this.time || this.distance === 0) this.distance = this.climbTo;
-      const move = (this.climbTo - this.distance) * k(4.2), top = 1500 * dt, d = clamp(move, -top, top);
-      this.distance += d; speed = Math.min(620, Math.abs(d) / Math.max(dt, 0.001) / zoom); if (Math.abs(d) > 0.25) this.facing = d > 0 ? 1 : -1;
-    } else this.distance += this.goat.velocity * zoom * dt;
+    const zoom = this.zoom, speed = this.pace * PER_WPM;
+    this.distance += this.goat.velocity * zoom * dt;
     // Terrain still to come rises and falls with how fast you are typing. It changes with the ground covered,
     // not with time, so a pause can never leave a cliff behind.
     this.lift = mix(this.lift, clamp((this.pace - 25) * 1.5, -20, 150), 1 - Math.exp((-this.goat.velocity * zoom * dt) / 520));
     this.goat.speed = speed; this.goat.look = -this.pointer.y * 1.4;
     const base = this.heightAt(this.distance);
-    this.goat.update(dt, (dx) => -(this.heightAt(this.distance + dx * zoom * this.facing) - base) / zoom);
-    this.camera = this.opt.climb ? mix(this.camera || base, base, k(7)) : mix(this.camera, base * 0.72, k(2.6));
+    this.goat.update(dt, (dx) => -(this.heightAt(this.distance + dx * zoom) - base) / zoom);
+    this.camera = mix(this.camera, base * 0.72, k(2.6));
 
     if (this.pace > 40 && Math.random() < dt * this.pace * 0.13) this.puffs.push({ x: this.distance - 26 * zoom + Math.random() * 40 * zoom, y: 0, vx: -speed * 0.12 - Math.random() * 30, vy: 14 + Math.random() * 26, r: 2 + Math.random() * 4 * zoom, life: 1 });
     this.puffs = this.puffs.filter((p) => { p.life -= dt * 1.9; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 9; return p.life > 0; });
@@ -226,10 +207,10 @@ export class RidgeScene {
   /** Height of the ridge. While someone types it is always on screen, however tall the page above it is. */
   private get level() {
     const rest = this.h * (this.opt.level ?? 0.86);
-    return this.opt.climb || this.opt.stay ? rest : mix(rest, Math.min(rest, window.innerHeight * 0.93), ease(clamp(this.running, 0, 1)));
+    return this.opt.stay ? rest : mix(rest, Math.min(rest, window.innerHeight * 0.93), ease(clamp(this.running, 0, 1)));
   }
   private get zoom() {
-    const rest = (this.opt.zoom ?? 1) * clamp(Math.min(this.h / 560, this.w / 520), 0.52, 1.62); if (this.opt.stay || this.opt.climb) return rest;
+    const rest = (this.opt.zoom ?? 1) * clamp(Math.min(this.h / 560, this.w / 520), 0.52, 1.62); if (this.opt.stay) return rest;
     // Running, it has to fit between the text and the ground: 205 is hoof to horn tip, mid-leap.
     const room = this.veil.bottom ? (this.level - this.veil.bottom - 12) / 205 : 2;
     return mix(rest, clamp(Math.min(rest * 0.78, room), 0.5, 1.62), ease(clamp(this.running, 0, 1)));
@@ -238,9 +219,7 @@ export class RidgeScene {
   private paint() {
     const { ctx, w, h, pal } = this, run = ease(clamp(this.running, 0, 1));
     ctx.setTransform(this.ratio, 0, 0, this.ratio, 0, 0);
-    const level = this.level, px = this.pointer.x, py = this.pointer.y;
-    // Climbing sinks the horizon: far things fall slowly, near things fast.
-    const height = this.opt.climb ? this.camera / (LEDGE.rise * (LEDGE.count - 1)) : 0, down = this.scroll * h + height * h * 0.62;
+    const level = this.level, px = this.pointer.x, py = this.pointer.y, down = this.scroll * h;
     const rest = this.opt.anchor ?? (this.narrow ? 0.66 : 0.755);
     const shift = this.opt.stay ? 0 : run, goatX = w * mix(rest, 0.5, shift) - px * 10;
 
@@ -257,10 +236,10 @@ export class RidgeScene {
     // Moon.
     const r = Math.min(w * (this.narrow ? 0.33 : 0.155), h * 0.25) * (this.opt.moon ?? 1), size = r * 5;
     this.moonSprite ??= this.makeMoon(r);
-    const grow = 1 + height * 0.85, mx = goatX + (this.narrow ? 0 : 6) + shift * w * 0.13 - px * 26, my = level - r * (this.narrow ? 1.02 : 1.2) * grow + (this.opt.climb ? -height * h * 0.05 : down * 0.5) - py * 16 + shift * h * 0.03;
-    ctx.drawImage(this.moonSprite, mx - (size * grow) / 2, my - (size * grow) / 2, size * grow, size * grow);
+    const mx = goatX + (this.narrow ? 0 : 6) + shift * w * 0.13 - px * 26, my = level - r * (this.narrow ? 1.02 : 1.2) + down * 0.5 - py * 16 + shift * h * 0.03;
+    ctx.drawImage(this.moonSprite, mx - size / 2, my - size / 2, size, size);
 
-    if (this.veil.on > 0.01) this.paintCloud(mx, r * grow);
+    if (this.veil.on > 0.01) this.paintCloud(mx, r);
 
     // Distant ranges.
     const layers: Array<[number, number, number, number, number]> = [[0, 0.4, 0.05, 0.62, 0.32], [1, 0.27, 0.11, 0.9, 0.2], [2, 0.13, 0.24, 1.1, 0.1]];
@@ -294,8 +273,7 @@ export class RidgeScene {
     ctx.globalAlpha = 1;
 
     if (this.ghostGap !== null && run > 0.3) this.paintGhost(goatX + this.ghostX, y(goatX + this.ghostX), zoom, 0.34 * run);
-    if (this.facing < 0) { ctx.save(); ctx.translate(goatX, y(goatX)); ctx.scale(-1, 1); this.goat.draw(ctx, 0, 0, zoom, pal.goat); ctx.restore(); }
-    else this.goat.draw(ctx, goatX, y(goatX), zoom, pal.goat);
+    this.goat.draw(ctx, goatX, y(goatX), zoom, pal.goat);
 
     // Embers, always drifting right to left. They all but vanish while someone types: nothing should move but the goat.
     const calm = this.opt.stay ? 1 : 1 - run * 0.9;

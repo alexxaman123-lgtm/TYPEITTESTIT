@@ -1,0 +1,32 @@
+---
+import { SOUNDS } from "../../i18n/pages/sounds";
+import { uiText } from "../../i18n/ui";
+import { withLocalePrefix, type Locale } from "../../lib/i18n";
+
+/** Type it. Test it. A pool of molten chrome, and the keys that jump out of it. */
+interface Props { locale: Locale }
+const { locale } = Astro.props, title = uiText(locale, "keysTitle").split("\n");
+---
+<section class="keys" data-keys-pool aria-labelledby="keys-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="keys-copy">
+    <h2 id="keys-title" class="display">{title.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
+    <p>{uiText(locale, "keysHint")}</p>
+    <p class="keys-links"><a class="key" href={withLocalePrefix(locale, "/keyboard-test/")}>{uiText(locale, "keyboardTest")}</a><a class="key" href={withLocalePrefix(locale, "/keyboard-sounds/")}>{SOUNDS[locale].h1}</a></p>
+  </div>
+</section>
+<script>
+  import { sounds } from "../../audio/engine";
+  const pool = document.querySelector<HTMLElement>("[data-keys-pool]");
+  if (pool) {
+    // Loaded only when it is about to be seen.
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; near.disconnect();
+      void import("../../chrome/flight").then(async ({ Flight }) => {
+        await document.fonts.load("900 86px Anybody").catch(() => undefined); const flight = Flight.create(pool.querySelector("canvas")!); if (!flight) return; pool.classList.add("is-live");
+        flight.onPop = (letter) => { sounds.unlock(); if (sounds.settings.on) sounds.key(letter.toLowerCase()); };
+        window.addEventListener("keydown", (k) => { const r = pool.getBoundingClientRect(), a = document.activeElement as HTMLElement | null; if (k.repeat || k.ctrlKey || k.metaKey || k.altKey || k.key.length !== 1 || r.top > window.innerHeight * 0.55 || r.bottom < window.innerHeight * 0.45 || (a?.matches("input,textarea,select") && !a.classList.contains("catcher"))) return; if (k.key === " ") return; flight.type(k.key); });
+      }).catch(() => undefined);
+    }, { rootMargin: "500px" }); near.observe(pool);
+  }
+</script>

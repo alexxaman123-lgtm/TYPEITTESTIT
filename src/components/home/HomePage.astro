@@ -1,18 +1,15 @@
 ---
 import { HOME_TEXT } from "../../i18n/home-copy";
-import { soundNames, uiStrings, uiText } from "../../i18n/ui";
+import { uiText } from "../../i18n/ui";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
-import { PACKS } from "../../audio/packs";
-import { THEMES } from "../../lib/themes";
 import { HOME } from "../../seo/home";
 import { guidesPath } from "../../seo/routes";
 import { appNode } from "../../seo/site";
-import { ThemeSwatch } from "../Header";
-import Climb from "./Climb.astro";
 import GoatBand from "./GoatBand.astro";
+import Keys from "./Keys.astro";
 import Languages from "./Languages.astro";
-import SoundLab from "./SoundLab";
+import Ranks from "./Ranks.astro";
 import Stage from "./Stage.astro";
 
 /** One home page for all languages: only the words change. */
@@ -25,45 +22,30 @@ const nodes = [
   { "@type": "FAQPage", "@id": `https://typeittestit.com${path}#faq`, mainEntity: text.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
 ];
 const guides: Array<[string, string]> = locale === "ja"
-  ? [["タイピング速度の平均", "/ja/typing-speed-average/"], ["ローマ字表", "/ja/romaji-table/"], ["ホームポジション練習", "/ja/home-position/"], [uiText(locale, "keyboardTest"), "/ja/keyboard-test/"]]
-  : [[uiText(locale, "guides"), guidesPath(locale)], [uiText(locale, "keyboardTest"), withLocalePrefix(locale, "/keyboard-test/")]];
+  ? [["タイピング速度の平均", "/ja/typing-speed-average/"], ["ローマ字表", "/ja/romaji-table/"], ["ホームポジション練習", "/ja/home-position/"]]
+  : [[uiText(locale, "guides"), guidesPath(locale)]];
 ---
-<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} nodes={nodes} modified="2026-12-25" floating>
+<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} nodes={nodes} modified="2026-12-25" floating boot>
   <Stage locale={locale} h1={copy.h1} lede={copy.lede} />
-  <section class="facts"><ul class="wrap">
-    <li>{uiText(locale, "factFree")}</li>
-    <li><a href={withLocalePrefix(locale, "/privacy-policy/")}>{uiText(locale, "factPrivate")}</a></li>
-    <li><a href="#how-it-works">{uiText(locale, "factFormula")}</a></li>
-    <li><a href="#places-title">{uiText(locale, "factChoice").replace("{s}", String(PACKS.length)).replace("{t}", String(THEMES.length))}</a></li>
-  </ul></section>
-  <Languages locale={locale} />
   <GoatBand locale={locale} />
-  <Climb locale={locale} />
-  <section class="lab-band"><SoundLab client:visible t={uiStrings(locale)} names={soundNames(locale)} kana={locale === "ja"} /></section>
-  <section class="places" aria-labelledby="places-title"><div class="wrap">
-    <h2 id="places-title" class="display" data-rise>{uiText(locale, "themesTitle")}</h2>
-    <div class="themes">{THEMES.map((t, i) => <button type="button" class="theme" data-theme-id={t.id} data-rise style={`--i:${i % 6}`}><ThemeSwatch colors={t.swatch} />{t.name}</button>)}</div>
-  </div></section>
-  <svg class="ridge-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 90V62l84-26 70 20 96-44 88 40 62-18 104 30 92-52 70 26 118 22 76-40 84 30 96-34 112 42 86-22 98 28 84-14v40Z" /></svg>
-  <section class="read alt" id="how-it-works" aria-labelledby="score-title"><div class="wrap read-grid">
-    <h2 id="score-title" class="display" data-rise>{text.scoreTitle}</h2>
-    <div>{text.score.map(([term, meaning]) => <div data-rise><h3>{term}</h3><p>{meaning}</p></div>)}</div>
-  </div></section>
-  <section class="read" id="typing-practice" aria-labelledby="faster-title"><div class="wrap read-grid">
-    <h2 id="faster-title" class="display" data-rise>{text.fasterTitle}</h2>
-    <div>
-      <ol class="steps">{text.faster.map((step) => <li data-rise><p>{step}</p></li>)}</ol>
-      <ul class="more">{guides.map(([label, href]) => <li><a class="key" href={href}>{label}</a></li>)}</ul>
+  <Keys locale={locale} />
+  <Ranks locale={locale} />
+  <Languages locale={locale} />
+  <div class="read">
+    <div class="wrap read-pair">
+      <section id="how-it-works" aria-labelledby="score-title">
+        <h2 id="score-title" class="display" data-type>{text.scoreTitle}</h2>
+        {text.score.map(([term, meaning]) => <div data-rise><h3>{term}</h3><p>{meaning}</p></div>)}
+      </section>
+      <section id="typing-practice" aria-labelledby="faster-title">
+        <h2 id="faster-title" class="display" data-type>{text.fasterTitle}</h2>
+        <ol class="steps">{text.faster.map((step) => <li data-rise><p>{step}</p></li>)}</ol>
+        <ul class="more">{guides.map(([label, href]) => <li><a class="key" href={href}>{label}</a></li>)}</ul>
+      </section>
     </div>
-  </div></section>
-  <section class="read" id="faq" aria-labelledby="faq-title" style="padding-top:0"><div class="wrap read-grid">
-    <h2 id="faq-title" class="display" data-rise>{text.faqTitle}</h2>
-    <div class="faq">{text.faq.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}</div>
-  </div></section>
+    <section class="wrap read-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="display" data-type>{text.faqTitle}</h2>
+      <div class="faq">{text.faq.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}</div>
+    </section>
+  </div>
 </SiteLayout>
-<script>
-  import { applyTheme, currentTheme } from "../../lib/themes";
-  const all = [...document.querySelectorAll<HTMLButtonElement>("[data-theme-id]")], mark = () => { const now = currentTheme(); all.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeId === now))); };
-  all.forEach((b) => b.addEventListener("click", (e) => { const r = b.getBoundingClientRect(); applyTheme(b.dataset.themeId!, { x: e.clientX || r.x + r.width / 2, y: e.clientY || r.y + r.height / 2 }); }));
-  mark(); window.addEventListener("themechange", mark);
-</script>

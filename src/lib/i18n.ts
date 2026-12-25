@@ -207,16 +207,6 @@ export function stripLocalePrefix(pathname: string): string {
   return pathname || "/";
 }
 
-/** Detects the active locale from a pathname, defaulting to English. */
-export function detectLocaleFromPathname(pathname: string): Locale {
-  for (const locale of LOCALES) {
-    const prefix = LOCALE_META[locale].prefix;
-    if (!prefix) continue;
-    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return locale;
-  }
-  return DEFAULT_LOCALE;
-}
-
 /** Generic fallback picker: returns dict[locale] if present, else dict.en. */
 export function pick<T>(dict: Partial<Record<Locale, T>>, locale: Locale): T {
   return (dict[locale] ?? dict.en) as T;

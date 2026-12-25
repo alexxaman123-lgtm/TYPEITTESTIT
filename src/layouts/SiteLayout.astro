@@ -5,6 +5,7 @@ import dela from "../styles/fonts/dela-gothic-ja.woff2?url";
 import onest from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header";
+import { SOUNDS } from "../i18n/pages/sounds";
 import { uiText } from "../i18n/ui";
 import { LOCALE_META, LOCALES, stripLocalePrefix, tr, withLocalePrefix, type Locale } from "../lib/i18n";
 import { DEFAULT_THEME, THEME_KEY, THEMES } from "../lib/themes";
@@ -27,8 +28,10 @@ interface Props {
   nodes?: Array<Record<string, unknown>>;
   /** Pages that begin with a full-screen scene let the header float over it. */
   floating?: boolean;
+  /** Plays the loading animation on the first page of a visit. */
+  boot?: boolean;
 }
-const { title, description, path, locale = "en", translations = [], noindex = false, type, modified, crumbs, nodes = [], floating = false } = Astro.props;
+const { title, description, path, locale = "en", translations = [], noindex = false, type, modified, crumbs, nodes = [], floating = false, boot = false } = Astro.props;
 const meta = LOCALE_META[locale], url = SITE + path, base = stripLocalePrefix(path);
 const alternates = noindex || translations.length < 2 ? [] : [...translations.map((l) => [LOCALE_META[l].htmlLang, SITE + withLocalePrefix(l, base)]), ...(translations.includes("en") ? [["x-default", SITE + base]] : [])];
 const graph = { "@context": "https://schema.org", "@graph": [...siteNodes(), ...pageNodes({ path, title, description, locale, type, modified, crumbs }), ...nodes] };
@@ -39,7 +42,7 @@ const languages = LOCALES.map((l) => ({ code: LOCALE_META[l].htmlLang, name: LOC
 const nav = [
   { label: uiText(locale, "test"), href: withLocalePrefix(locale, "/") },
   { label: tr(locale, "nav", "leaderboard"), href: withLocalePrefix(locale, "/leaderboard/") },
-  { label: uiText(locale, "keyboardTest"), href: withLocalePrefix(locale, "/keyboard-test/") },
+  { label: SOUNDS[locale].nav, href: withLocalePrefix(locale, "/keyboard-sounds/") },
   { label: uiText(locale, "guides"), href: guidesPath(locale) },
   { label: tr(locale, "nav", "about"), href: withLocalePrefix(locale, "/about/") },
 ].map((l) => ({ ...l, current: l.href === path }));
@@ -63,6 +66,7 @@ const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMe
         for (const name in vars) root.style.setProperty(name, vars[name]);
       })();
     </script>
+    {boot && <script is:inline>try { const c = navigator.connection; if (!sessionStorage.getItem("goattype:boot") && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(c && (c.saveData || /2g|3g/.test(c.effectiveType)))) { document.documentElement.dataset.boot = ""; sessionStorage.setItem("goattype:boot", "1"); } } catch { /* storage blocked */ }</script>}
     <link rel="preload" as="font" type="font/woff2" href={locale === "ja" ? dela : anybody} crossorigin />
     {locale !== "ja" && <link rel="preload" as="font" type="font/woff2" href={onest} crossorigin />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -87,9 +91,15 @@ const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMe
     <script async is:inline src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9769426845506731" crossorigin="anonymous"></script>
   </head>
   <body class:list={[{ "has-bar": !floating }]}>
+    {boot && <div id="boot" aria-hidden="true"><canvas></canvas></div>}
     <Header client:load nav={nav} languages={languages} t={words} home={withLocalePrefix(locale, "/")} account={withLocalePrefix(locale, "/account/")} />
     <main><slot /></main>
     <Footer locale={locale} />
+    <script>
+      const box = document.getElementById("boot");
+      if (box && document.documentElement.dataset.boot !== undefined) void import("../chrome/boot").then(({ boot }) => boot(box)).catch(() => box.remove());
+      else box?.remove();
+    </script>
     <script>
       import "../scripts/motion";
     </script>

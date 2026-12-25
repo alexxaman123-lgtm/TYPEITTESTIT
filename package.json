@@ -18,6 +18,7 @@
     "@fontsource-variable/anybody": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
     "@supabase/supabase-js": "^2.112.4",
+    "gsap": "^3.15.0",
     "preact": "^11.3.0"
   },
   "devDependencies": {
@@ -34,5 +35,3 @@
     "domutils": "^4.1.2"
   }
 }
-
-

@@ -8,6 +8,7 @@ import { animate, fitCanvas, reducedMotion } from "../scene/ticker";
  * is readable without this file, and nothing runs for people who ask for less.
  *
  *   data-rise            slides up into place the first time it is seen
+ *   data-type            a heading that types itself into focus, letter by letter
  *   data-parallax="0.2"  drifts against the scroll
  *   data-gallop          letters stretch in a wave, like an animal running
  *   data-walk            a goat walks along the top edge of this element
@@ -20,6 +21,14 @@ if (!still) {
   const risers = [...document.querySelectorAll<HTMLElement>("[data-rise]")];
   // Only hide what is still below the fold, so nothing already visible blinks.
   for (const el of risers) if (el.getBoundingClientRect().top > window.innerHeight * 0.92) { el.classList.add("will-rise"); seen.observe(el); }
+
+  for (const el of document.querySelectorAll<HTMLElement>("[data-type]")) {
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) continue;
+    // Screen readers get the sentence; the letters are only for the eyes. Words stay whole at line ends.
+    const text = el.textContent ?? ""; el.setAttribute("aria-label", text); let i = 0; const cjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(text);
+    el.replaceChildren(...text.split(cjk ? /(?=)/ : /(\s+)/).map((word) => { if (/^\s+$/.test(word)) return document.createTextNode(" "); const w = document.createElement("span"); w.className = "tw"; w.setAttribute("aria-hidden", "true"); for (const c of word) { const s = document.createElement("i"); s.textContent = c; s.style.setProperty("--i", String(i++)); w.append(s); } return w; }));
+    el.classList.add("will-type"); seen.observe(el);
+  }
 
   for (const el of document.querySelectorAll<HTMLElement>("[data-parallax]")) {
     const depth = Number(el.dataset.parallax), axis = el.dataset.axis === "x"; let now = NaN;

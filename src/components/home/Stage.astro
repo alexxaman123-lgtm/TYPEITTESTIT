@@ -1,8 +1,7 @@
 ---
 import { loadPack } from "../../data/packs/types";
 import { parsePhrase, splitClauses } from "../../engine/stream";
-import { soundNames, uiStrings, uiText } from "../../i18n/ui";
-import { THEMES } from "../../lib/themes";
+import { soundNames, uiStrings } from "../../i18n/ui";
 import { LOCALE_META, LOCALES, tr, withLocalePrefix, type Locale } from "../../lib/i18n";
 import Tester from "../stage/Tester";
 
@@ -18,5 +17,4 @@ const languages = LOCALES.map((code) => ({ code, name: LOCALE_META[code].nativeN
 <section class="stage" id="tester" data-stage>
   <div class="stage-head"><h1 class="display" style={`--len:${[...h1].length}`}>{h1}</h1><p>{lede}</p></div>
   <Tester client:load locale={locale} t={uiStrings(locale)} soundNames={soundNames(locale)} languages={languages} durations={durations} initial={initial} preset={preset} leaderboardHref={withLocalePrefix(locale, "/leaderboard/")} leaderboardLabel={tr(locale, "nav", "leaderboard")} />
-  <div class="moons" role="group" aria-label={uiText(locale, "themesTitle")}><span aria-hidden="true">{tr(locale, "nav", "theme")}</span>{THEMES.map((t) => <button type="button" data-theme-id={t.id} title={t.name} aria-label={t.name} style={`--sky:${t.swatch[0]};--moon:${t.swatch[1]}`}></button>)}</div>
 </section>

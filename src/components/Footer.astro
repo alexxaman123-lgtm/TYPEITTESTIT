@@ -1,4 +1,5 @@
 ---
+import { SOUNDS } from "../i18n/pages/sounds";
 import { uiText } from "../i18n/ui";
 import { LOCALE_META, LOCALES, tr, withLocalePrefix, type Locale } from "../lib/i18n";
 import { guidesPath } from "../seo/routes";
@@ -7,7 +8,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const at = (path: string) => withLocalePrefix(locale, path);
 const columns: Array<[string, Array<[string, string]>]> = [
-  [tr(locale, "footer", "practiceHeading"), [[uiText(locale, "test"), at("/")], [uiText(locale, "keyboardTest"), at("/keyboard-test/")], [tr(locale, "nav", "leaderboard"), at("/leaderboard/")], [tr(locale, "nav", "typingHistory"), at("/account/")]]],
+  [tr(locale, "footer", "practiceHeading"), [[uiText(locale, "test"), at("/")], [uiText(locale, "keyboardTest"), at("/keyboard-test/")], [SOUNDS[locale].h1, at("/keyboard-sounds/")], [tr(locale, "nav", "leaderboard"), at("/leaderboard/")], [tr(locale, "nav", "typingHistory"), at("/account/")]]],
   [uiText(locale, "guides"), locale === "ja"
     ? [["タイピング速度の平均", "/ja/typing-speed-average/"], ["ローマ字表", "/ja/romaji-table/"], ["ホームポジション練習", "/ja/home-position/"], ["タイピングテストの見方", "/ja/typing-test-guide/"]]
     : [[uiText(locale, "guides"), guidesPath(locale)], ...(guidesPath(locale) === "/blog/" ? [] : [["Blog (English)", "/blog/"] as [string, string]]), [tr(locale, "footer", "faq"), at("/#faq")]]],

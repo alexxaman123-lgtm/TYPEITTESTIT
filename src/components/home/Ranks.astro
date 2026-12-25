@@ -1,0 +1,34 @@
+---
+import { PACKS } from "../../audio/packs";
+import { TIERS } from "../../engine/scoring";
+import { uiText } from "../../i18n/ui";
+import { withLocalePrefix, type Locale } from "../../lib/i18n";
+import { THEMES } from "../../lib/themes";
+import { TIER_NAME } from "../stage/Results";
+
+/** Which goat are you? The GOAT in chrome, and the six ranks around him. */
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const tiers = TIERS.map((t) => ({ name: uiText(locale, TIER_NAME[t.id]), range: t.next === null ? `${t.from}+` : `${t.from}–${t.next - 1}` }));
+---
+<section class="ranks-goat" data-goat aria-labelledby="goat-title">
+  <h2 id="goat-title" class="display">{uiText(locale, "climbTitle")}</h2>
+  <canvas class="goat3d" aria-hidden="true"></canvas>
+  <ol class="ranks-list wrap">{tiers.map((t) => <li><strong>{t.name}</strong><span class="display">{t.range}<small> WPM</small></span></li>)}</ol>
+  <ul class="facts wrap">
+    <li>{uiText(locale, "factFree")}</li>
+    <li><a href={withLocalePrefix(locale, "/privacy-policy/")}>{uiText(locale, "factPrivate")}</a></li>
+    <li><a href="#how-it-works">{uiText(locale, "factFormula")}</a></li>
+    <li><a href={withLocalePrefix(locale, "/keyboard-sounds/")}>{uiText(locale, "factChoice").replace("{s}", String(PACKS.length)).replace("{t}", String(THEMES.length))}</a></li>
+  </ul>
+</section>
+<script>
+  import { animate, reducedMotion } from "../../scene/ticker";
+  const box = document.querySelector<HTMLElement>("[data-goat]");
+  if (box) {
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; near.disconnect();
+      void import("../../chrome/bust").then(({ Bust }) => { const canvas = box.querySelector("canvas")!, bust = Bust.create(canvas); if (!bust) { canvas.remove(); box.classList.add("is-flat"); return; } box.classList.add("is-live"); if (!reducedMotion()) animate(box, () => { const r = box.getBoundingClientRect(); bust.setSpin(Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight))); }); }).catch(() => undefined);
+    }, { rootMargin: "400px" }); near.observe(box);
+  }
+</script>

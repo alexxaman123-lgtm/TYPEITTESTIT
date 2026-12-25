@@ -10,6 +10,7 @@ export const BLOG_SLUGS = ["wpm-test", "typing-test-online", "1-minute-typing-te
 export const ROUTES: Route[] = [
   { path: "/", locales: LOCALES, modified: LAUNCH },
   { path: "/keyboard-test/", locales: LOCALES, modified: LAUNCH },
+  { path: "/keyboard-sounds/", locales: LOCALES, modified: LAUNCH },
   { path: "/leaderboard/", locales: LOCALES, modified: LAUNCH },
   { path: "/about/", locales: LOCALES, modified: LAUNCH },
   { path: "/contact/", locales: LOCALES, modified: LAUNCH },
@@ -24,8 +25,6 @@ export const ROUTES: Route[] = [
   { path: "/blog/", locales: ["en"], modified: LAUNCH },
   ...BLOG_SLUGS.map((slug) => ({ path: `/blog/${slug}/`, locales: ["en"] as const, modified: LAUNCH })),
 ];
-
-export const localesFor = (path: string): readonly Locale[] => ROUTES.find((r) => r.path === path)?.locales ?? [];
 
 /** Where "Guides" leads in each language. */
 export function guidesPath(locale: Locale): string {

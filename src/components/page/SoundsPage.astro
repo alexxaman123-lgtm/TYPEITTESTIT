@@ -1,0 +1,19 @@
+---
+import { SOUNDS } from "../../i18n/pages/sounds";
+import { soundNames, uiStrings, uiText } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { appNode } from "../../seo/site";
+import SoundLab from "../sound/SoundLab";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, copy = SOUNDS[locale], path = withLocalePrefix(locale, "/keyboard-sounds/"), home = withLocalePrefix(locale, "/"), names = soundNames(locale);
+---
+<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", home], [copy.h1, path]]} nodes={[appNode({ path, name: copy.h1, description: copy.description, locale, features: Object.values(names) })]}>
+  <PageHead title={copy.h1} intro={copy.intro} />
+  <SoundLab client:load t={uiStrings(locale)} names={names} locale={locale} />
+  <div class="body" style="padding-top:0"><div class="prose">
+    {copy.sections.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
+    <p class="cta"><a class="key key-main" href={home}>{uiText(locale, "test")}</a><a class="key" href={withLocalePrefix(locale, "/keyboard-test/")}>{uiText(locale, "keyboardTest")}</a></p>
+  </div></div>
+</SiteLayout>
