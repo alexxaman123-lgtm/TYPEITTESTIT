@@ -2,6 +2,7 @@
 import "../../styles/tools.css";
 import { CODE, type CodeLanguage } from "../../data/code";
 import { loadPack } from "../../data/packs/types";
+import { littleShare } from "../../data/symbols";
 import { CODE_COPY, CODE_LOCALES } from "../../i18n/pages/code";
 import { uiText } from "../../i18n/ui";
 import SiteLayout from "../../layouts/SiteLayout.astro";
@@ -15,7 +16,7 @@ const { locale } = Astro.props, c = CODE_COPY[locale], path = withLocalePrefix(l
 const typed = (code: string) => code.split("\n").map((l) => l.trimStart()).join(""), signs = (text: string) => [...text].filter((ch) => !/[\p{L}\p{N}\s]/u.test(ch)), share = (text: string) => Math.round((1000 * signs(text).length) / text.length) / 10;
 const all = typed(Object.values(CODE).flat().join("\n")), prose = (await loadPack("en")).passages, english = [...prose.easy, ...prose.medium, ...prose.hard].flat().join(" ");
 const rows = (Object.keys(CODE) as CodeLanguage[]).map((l) => { const text = typed(CODE[l].join("\n")), count = new Map<string, number>(); for (const s of signs(text)) count.set(s, (count.get(s) ?? 0) + 1); return { l, share: share(text), top: [...count].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s) }; });
-const slower = c.slower[1].replace("{n}", String(Object.values(CODE).flat().length)).replace("{code}", String(share(all))).replace("{prose}", String(share(english)));
+const slower = c.slower[1].replace("{n}", String(Object.values(CODE).flat().length)).replace("{code}", String(share(all))).replace("{prose}", String(share(english))).replace("{little}", String(littleShare(all)));
 ---
 <SiteLayout title={c.title} description={c.description} path={path} locale={locale} translations={CODE_LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", home], [c.h1, path]]} nodes={[appNode({ path, name: c.h1, description: c.description, locale, features: Object.keys(CODE) }), faqNode(path, c.faq)]}>
   <PageHead title={c.h1} intro={c.intro} compact />
