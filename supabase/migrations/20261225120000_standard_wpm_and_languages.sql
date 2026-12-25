@@ -1,10 +1,12 @@
--- Run this once, on the day the redesigned site goes live
+-- Run this once, now that the redesigned site is live
 -- (Supabase dashboard > SQL Editor > paste > Run). Running it again is harmless.
 --
 -- 1. The site now uses the standard WPM definition: characters, spaces included,
 --    divided by five, per minute. Scores saved before that counted no spaces and
 --    came out too low. They are recalculated here from the character counts that
 --    were stored with them, so old and new scores can share one leaderboard.
+--    What the new site saved since it went live (25 December 2026, 12:58 UTC) is
+--    already right and stays as it is.
 -- 2. Typing history may now record any of the site's thirteen languages. Until
 --    this has run, the site stores languages other than English and Spanish as
 --    English, so nothing is lost by waiting.
@@ -17,11 +19,14 @@ alter table public.typing_history add column if not exists scoring smallint;
 
 update public.leaderboard_scores
 set wpm = least(350, round(((correct_chars + greatest(words_written - 1, 0)) / 5.0) / (duration_sec / 60.0), 2)), scoring = 2
-where scoring is null and duration_sec > 0;
+where scoring is null and duration_sec > 0 and submitted_at < timestamptz '2026-12-25 12:58:00+00';
 
 update public.typing_history
 set wpm = least(350, round(((correct_chars + greatest(words_written - 1, 0)) / 5.0) / (duration_sec / 60.0), 2)), scoring = 2
-where scoring is null and duration_sec > 0;
+where scoring is null and duration_sec > 0 and completed_at < timestamptz '2026-12-25 12:58:00+00';
+
+update public.leaderboard_scores set scoring = 2 where scoring is null;
+update public.typing_history set scoring = 2 where scoring is null;
 
 alter table public.leaderboard_scores alter column scoring set default 2;
 alter table public.typing_history alter column scoring set default 2;
