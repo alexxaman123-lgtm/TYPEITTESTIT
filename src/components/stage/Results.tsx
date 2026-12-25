@@ -9,6 +9,9 @@ import { shareResult } from "../../lib/share";
 import SpeedChart from "./SpeedChart";
 import { TIER_NAME } from "./tiers";
 
+/** Key presses per minute, the way each country calls them. Korea, Japan and China look at this number first. */
+const PER_MINUTE: Partial<Record<RunSetup["language"], string>> = { ko: "타/분", ja: "打/分", zh: "字/分", es: "Pulsaciones/min", de: "Anschläge/min", it: "Battute/min", pt: "Toques/min", fr: "Caractères/min", pl: "Znaki/min", tr: "Vuruş/dk", uk: "Знаків/хв", id: "Ketukan/menit" };
+
 function useCount(to: number, ms = 1100): number {
   const [value, set] = useState(reducedMotion() ? to : 0);
   useEffect(() => {
@@ -30,8 +33,7 @@ export default function Results({ score, setup, previous, isBest, saved, t, lead
   const [shared, setShared] = useState(""), next0 = useRef<HTMLButtonElement>(null);
   // Enter goes straight to the next text, without the page jumping down to the button.
   useEffect(() => { next0.current?.focus({ preventScroll: true }); }, []);
-  // Korea, Japan and China measure typing in strokes or characters per minute.
-  const local = setup.language === "ko" ? "타/분" : setup.language === "ja" ? "打/分" : setup.language === "zh" ? "字/分" : null;
+  const local = PER_MINUTE[setup.language], leads = ["ko", "ja", "zh"].includes(setup.language);
   const share = async () => { const r = await shareResult(score, t[TIER_NAME[tier.id]]); setShared(r === "failed" ? "" : t[r]); if (r !== "failed") window.setTimeout(() => setShared(""), 3000); };
 
   return (
@@ -46,7 +48,7 @@ export default function Results({ score, setup, previous, isBest, saved, t, lead
         </div>
       </div>
       <dl className="stats">
-        {local && <div className="lead"><dt>{local}</dt><dd>{score.kpm}</dd></div>}
+        {local && <div className={leads ? "lead" : ""}><dt>{local}</dt><dd>{score.kpm}</dd></div>}
         <div><dt>{t.accuracy}</dt><dd>{score.accuracy}%</dd></div>
         <div><dt>{t.raw}</dt><dd>{score.raw}</dd></div>
         <div><dt>{t.consistency}</dt><dd>{score.consistency}%</dd></div>

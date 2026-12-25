@@ -1,0 +1,75 @@
+---
+import "../../styles/tools.css";
+import { fingerFor, Print } from "../../chrome/keys";
+import PageHead from "../../components/page/PageHead.astro";
+import KeyMap from "../../components/practice/KeyMap";
+import Practice from "../../components/practice/Practice";
+import { loadPack } from "../../data/packs/types";
+import { practiceCopy } from "../../i18n/pages/practice";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { openCourse } from "../../practice/load";
+import { appNode, faqNode } from "../../seo/site";
+
+/** The typing course on the Turkish F keyboard, and what the other layout costs. */
+const path = "/tr/f-klavye/", f = new Print("tr", "f"), q = new Print("tr"), course = await openCourse("tr", f), show = (c: string) => c.toLocaleUpperCase("tr"), n = course.lessons.length;
+const copy = practiceCopy("tr", n, show(f.face.get("KeyF")!), show(f.face.get("KeyJ")!)), { names, fingers } = copy.ui;
+const title = "F klavye çalışması: ücretsiz 10 parmak dersleri | GOATTYPE", h1 = "F klavye dersleri";
+const description = `F klavyede on parmak yazmayı ${n} ücretsiz derste öğren. F klavye dizilimi, parmak yerleri, Q klavyeden farkı ve Windows'ta F klavye ayarı.`;
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/tr/"], [h1, path]];
+const plan = course.lessons.map((lesson, i) => {
+  const words = [...new Set(course.round(i, 3, 150).filter((w) => (lesson.id === "sentences" || lesson.id === "numbers" || i === 0 ? true : course.words(i).some((x) => x.text === w.text))).map((w) => w.text))];
+  return { keys: lesson.id === "sentences" || lesson.id === "numbers" ? names[lesson.id] : lesson.letters.map(show).join(" "), words: (lesson.id === "sentences" ? words.slice(0, words.findIndex((w) => /[.?!]$/.test(w)) + 1) : words.slice(0, 8)).join(" ") };
+});
+const order = [4, 3, 2, 1, 5, 6, 7, 8], own = (k: number) => [...f.face].filter(([code]) => { const [hand, finger] = fingerFor(code); return finger && hand * 4 + finger === k && !/^(Digit|Backquote|Minus|Equal)/.test(code); }).map(([, c]) => show(c)).join(" ");
+
+// The same Turkish texts, typed on both keyboards: how far do the fingers go, and do the hands take turns?
+const pack = await loadPack("tr"), text = [...Object.values(pack.passages).flat(2), ...pack.words].join(" ").toLocaleLowerCase("tr").replace(/[^a-zçğıöşü ]/g, " "), HOME = /^(Key[ASDFGHJKL]|Semicolon|Quote)$/;
+const walk = (print: Print) => { let letters = 0, home = 0, little = 0, pairs = 0, turns = 0, last = -1; for (const c of text) { if (c === " ") { last = -1; continue; } const code = print.strokes(c)[0].code, [hand, finger] = fingerFor(code); letters++; if (HOME.test(code)) home++; if (finger === 4) little++; if (last >= 0) { pairs++; if (last !== hand) turns++; } last = hand; } const pc = (a: number, b: number) => Math.round((100 * a) / b); return { letters, home: pc(home, letters), little: pc(little, letters), turns: pc(turns, pairs) }; };
+const onF = walk(f), onQ = walk(q);
+
+const NOTICE = "https://rayp.adalet.gov.tr/resimler/437/dosya/ilan01-08-20255-06-pm.pdf", CIRCULAR = "https://www.bloomberght.com/devlet-f-klavyeye-geciyor-1470361";
+const faq: Array<[string, string]> = [
+  ["F klavyem yok, yine de çalışabilir miyim?", "Evet. Dersler tuşun üzerinde ne yazdığına değil, yerine bakar. Bilgisayarın Q klavyeye ayarlı olsa da olur: ekrandaki klavye F dizilimini, eller de doğru parmağı gösterir. Zaten amaç tuşlara bakmamak."],
+  ["Q klavyeden F klavyeye geçmeli miyim?", `Q klavyede bakmadan ve rahat yazıyorsan şart değil. Sıfırdan öğreniyorsan F mantıklı bir seçim, çünkü Türkçe yazarken harflerin %${onF.home} kadarı orta sırada kalır. Geçenler bir süre eskisinden yavaş yazar. O dönemde her gün on dakika çalışmak, haftada bir saatten daha çok işe yarar.`],
+  ["Zabıt kâtipliği sınavında F klavye şart mı?", `Hayır. Adalet Bakanlığı'nın 2025 ilanına göre aday, uygulamalı sınavda F ya da Q klavyeden istediğini seçebiliyor (<a href="${NOTICE}">ilan, PDF</a>). Sınavdaki gibi üç dakikalık bir deneme için <a href="/tr/zabit-katipligi-klavye-testi/">zabıt kâtipliği klavye testine</a> bak.`],
+  ["F klavyede hız testi yapabilir miyim?", "Evet. Bilgisayarında klavyeyi Türkçe F olarak ayarla ve <a href=\"/tr/\">yazma hızı testini</a> aç. Chrome ve Edge'de ekrandaki klavye de F dizilimine döner."],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="tr" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name: h1, description, locale: "tr", features: plan.map((p, i) => `Ders ${i + 1}: ${p.keys}`) }), faqNode(path, faq)]}>
+  <PageHead title={h1} intro="F klavyede bakmadan yazmayı adım adım öğren. Her ders birkaç tuş ekler. Bilgisayarın Q klavyeye ayarlı olsa bile çalışır." compact sky />
+  <Practice client:load locale="tr" variant="f" t={copy.ui} lessons={course.lessons} first={course.round(0)} test={{ href: "/tr/", label: "Hız testi" }} />
+  <div class="body"><div class="prose">
+    <h2>F klavye dizilimi ve parmaklar</h2>
+    <p>İşaret parmakların <strong>A</strong> ve <strong>K</strong> üzerinde durur; F klavyede çıkıntılar bu iki tuştadır. Sol el sesli harflerin üzerindedir: U, İ, E, A. Sağ elin altında en sık kullanılan sessizlerden K, M, L ve Y bulunur. Her parmak kendi sütununa bakar ve bastıktan sonra yerine döner.</p>
+    <KeyMap print={f} label="F klavye dizilimi, parmaklara göre renklendirilmiş" />
+    <dl class="finger-list">{order.map((k) => <div><dt>{fingers[k]}</dt><dd>{own(k)}</dd></div>)}</dl>
+
+    <h2>F ve Q klavye farkı</h2>
+    <p>Bu sitedeki Türkçe metinleri, toplam {onF.letters.toLocaleString("tr-TR")} harfi, iki klavyede de saydık. En büyük fark ellerin sırayla çalışmasında: bir el yazarken öteki sonraki harfe hazırlanır.</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>Türkçe yazarken</th><th>F klavye</th><th>Q klavye</th></tr></thead><tbody>
+      <tr><td>Orta sırada kalan harfler</td><td>%{onF.home}</td><td>%{onQ.home}</td></tr>
+      <tr><td>Bir sol, bir sağ el</td><td>%{onF.turns}</td><td>%{onQ.turns}</td></tr>
+      <tr><td>Serçe parmaklara düşen harfler</td><td>%{onF.little}</td><td>%{onQ.little}</td></tr>
+    </tbody></table></div>
+    <p>Bu rakamlar F klavyede yazan herkesin daha hızlı olduğu anlamına gelmez. Hızı alışkanlık ve düzenli çalışma belirler. Ama aynı metin için parmakların daha az yol gider.</p>
+
+    <h2>Windows'ta F klavye nasıl açılır?</h2>
+    <ol>
+      <li>Ayarlar'ı aç, “Zaman ve dil” bölümünden “Dil ve bölge”ye gir.</li>
+      <li>Türkçe'nin yanındaki üç noktaya tıkla ve “Dil seçenekleri”ni seç.</li>
+      <li>“Klavye ekle”ye bas, listeden “Türkçe F”yi seç.</li>
+      <li>Windows tuşu ile boşluğa basarak Q ve F arasında geçiş yap.</li>
+    </ol>
+    <p>Bu derslere başlamak için ayarı değiştirmen gerekmez. Öğrendiklerini günlük yazılarında kullanmaya başlayınca gerekir.</p>
+
+    <h2>F klavye nerede isteniyor?</h2>
+    <p>Aralık 2013'te yayımlanan Başbakanlık genelgesi, kamu kurumlarının TS 2117 standardındaki F klavyeye geçmesini, yeni alınacak bilgisayarların da F klavyeli olmasını istedi (<a href={CIRCULAR}>Bloomberg HT</a>). Uygulamada iki klavye bugün de yan yana kullanılıyor. Bir işe ya da sınava hazırlanıyorsan, ilanda hangi klavyenin istendiğine bak.</p>
+
+    <h2>{copy.plan[0]}</h2>
+    <div class="scroll-x"><table class="table plan"><thead><tr>{copy.plan.slice(1).map((h) => <th>{h}</th>)}</tr></thead><tbody>{plan.map((p, i) => <tr><td>{i + 1}</td><td>{p.keys}</td><td>{p.words}</td></tr>)}</tbody></table></div>
+
+    <h2 id="faq">F klavye hakkında sorular</h2>
+    {faq.map(([question, a]) => <><h3>{question}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href="/tr/">Hızını ölç</a><a class="key" href="/tr/typing-practice/">Q klavye dersleri</a><a class="key" href="/tr/zabit-katipligi-klavye-testi/">Zabıt kâtipliği testi</a></p>
+  </div></div>
+</SiteLayout>

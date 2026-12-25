@@ -3,6 +3,7 @@ import { DIFFICULTIES, loadPack, type Difficulty } from "../../data/packs/types"
 import { Session, type InputMode, type TestScore } from "../../engine/session";
 import { koreanStrokes, TIERS, tierFor, accuracy } from "../../engine/scoring";
 import { LoopStream, splitClauses, TextStream, type Token } from "../../engine/stream";
+import { ACCENTED, barePack, plainPack } from "../../engine/plain";
 import { sounds } from "../../audio/engine";
 import type { UiStrings } from "../../i18n/ui";
 import type { Locale } from "../../lib/i18n";
@@ -26,8 +27,12 @@ interface Props {
   initial: string[];
   /** Pages such as "1 minute typing test" open with their own length. */
   preset?: number;
+  /** Pages about another language start in that one. */
+  language?: Locale;
+  /** Small letters and no punctuation, as in some official exams. */
+  bare?: boolean;
 }
-interface Settings extends RunSetup { flow: boolean; ghost: boolean; guide: boolean; board: boolean }
+interface Settings extends RunSetup { flow: boolean; ghost: boolean; guide: boolean; board: boolean; /** Type without accents. */ plain: boolean }
 type Status = "idle" | "running" | "done";
 interface Outcome { score: TestScore; setup: RunSetup; previous: Best | null; isBest: boolean; saved: "saved" | "guest" | "failed" | "skipped" | null }
 
@@ -35,7 +40,7 @@ const STORE = "goattype:setup:v1";
 const SENTINEL = " ";
 /** Before a test the goat gallops by itself; from the first key on, you are the one who makes it run. */
 const HERO_PACE = 76;
-const CALM = { flow: true, ghost: false, guide: true, board: true };
+const CALM = { flow: true, ghost: false, guide: true, board: true, plain: false };
 const CODES: Record<string, string> = { Minus: "-", Comma: ",", Period: ".", Slash: "/", BracketLeft: "[", BracketRight: "]", Space: " " };
 const typeable = (e: KeyboardEvent) => (e.key.length === 1 ? e.key : /^Key[A-Z]$/.test(e.code) ? e.code[3].toLowerCase() : /^Digit\d$/.test(e.code) ? e.code[5] : CODES[e.code] ?? "");
 const onlyTouch = () => window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
@@ -49,13 +54,13 @@ function restore(locale: Locale, languages: Props["languages"], durations: Props
     const from = saved ?? (old ? { difficulty: old.difficulty, seconds: old.duration } : {});
     if (DIFFICULTIES.includes(from.difficulty as Difficulty)) base.difficulty = from.difficulty!;
     if (!preset && durations.some((d) => d.seconds === from.seconds)) base.seconds = from.seconds!;
-    if (saved) { base.flow = saved.flow !== false; base.ghost = saved.ghost === true; base.board = saved.board !== false; base.guide = saved.guide !== false; if (saved.kind === "words") base.kind = "words"; }
+    if (saved) { base.flow = saved.flow !== false; base.ghost = saved.ghost === true; base.board = saved.board !== false; base.guide = saved.guide !== false; base.plain = saved.plain === true; if (saved.kind === "words") base.kind = "words"; }
   } catch { /* storage blocked */ }
   return languages.some((l) => l.code === base.language) ? base : { ...base, language: "en" };
 }
 
-export default function Tester({ locale, t, soundNames, languages, durations, leaderboardHref, leaderboardLabel, initial, preset }: Props) {
-  const [settings, setSettings] = useState<Settings>({ language: locale, kind: "text", difficulty: "easy", seconds: preset ?? 60, ...CALM });
+export default function Tester({ locale, t, soundNames, languages, durations, leaderboardHref, leaderboardLabel, initial, preset, language, bare }: Props) {
+  const [settings, setSettings] = useState<Settings>({ language: language ?? locale, kind: "text", difficulty: "easy", seconds: preset ?? 60, ...CALM });
   const [status, setStatus] = useState<Status>("idle"), [outcome, setOutcome] = useState<Outcome | null>(null), [custom, setCustom] = useState(false), [draft, setDraft] = useState(""), [focused, setFocused] = useState(false), [touch, setTouch] = useState(false), [live, setLive] = useState(false), [Results, setResults] = useState<typeof ResultsView | null>(null);
   const shell = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), area = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
   const clock = useRef<HTMLElement>(null), speed = useRef<HTMLElement>(null), right = useRef<HTMLElement>(null), bar = useRef<HTMLElement>(null), desk = useRef<HTMLDivElement>(null), board = useRef<HTMLCanvasElement>(null), hud = useRef<Hud | null>(null);
@@ -73,7 +78,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
   /** Prepare a new run. `again` repeats the text just typed. */
   const reset = useCallback(async (again = false) => {
     const ticket = ++job.current, s = conf.current, before = again ? session.current?.tokens.slice() : undefined;
-    const pack = s.kind === "text" || s.kind === "words" ? await loadPack(s.language) : null;
+    const own = s.kind === "text" || s.kind === "words" ? await loadPack(s.language) : null, pack = own && bare ? barePack(own, s.language) : own && s.plain && ACCENTED.has(s.language) ? plainPack(own, s.language) : own;
     if (ticket !== job.current) return;
     const asian = s.kind === "custom" && cjk.test(text.current) && !/\s/.test(text.current.trim().slice(0, 40));
     const mode: InputMode = s.kind === "free" ? "free" : s.kind === "custom" ? (asian ? "joined" : "spaced") : s.language === "ja" ? (onlyTouch() ? "kana" : "romaji") : s.language === "zh" ? "joined" : "spaced";
@@ -89,7 +94,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     if (clock.current) clock.current.textContent = String(s.seconds); if (bar.current) bar.current.style.transform = "scaleX(1)";
     setLive(true);
     hud.current?.update(session.current, "");
-  }, [arrange, go]);
+  }, [arrange, bare, go]);
 
   const change = useCallback((patch: Partial<Settings>) => {
     conf.current = { ...conf.current, ...patch }; setSettings(conf.current);
@@ -105,7 +110,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     const score = s.score(), setup: RunSetup = { language: conf.current.language, kind: conf.current.kind, difficulty: conf.current.difficulty, seconds: conf.current.seconds };
     // Two keys and Escape is not a test: just start over.
     if (!score.complete && score.correctKeys + score.wrongKeys < 12) { void reset(true); return; }
-    const { previous, isBest } = rememberRun(setup, score); window.dispatchEvent(new Event("goat:run"));
+    const { previous, isBest } = rememberRun(setup, score); window.dispatchEvent(new CustomEvent("goat:run", { detail: { score, setup } }));
     results(); go("done"); arrange(); input.current?.blur(); if (scene.current) scene.current.cruise = 0; scene.current?.setRank(score.wpm); scene.current?.run(false); if (isBest) scene.current?.celebrate();
     sounds.result(TIERS.indexOf(tierFor(score.wpm)));
     setOutcome({ score, setup, previous, isBest, saved: null });
@@ -169,12 +174,17 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
         e.preventDefault(); react(s.key(char), char);
       } else if (active !== input.current && onStage && char !== " ") input.current?.focus({ preventScroll: true });
     };
-    window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey);
-  }, [finish, react, reset]);
+    // Buttons elsewhere on the page can hand over a text to practise.
+    const onText = (e: Event) => {
+      const next = (e as CustomEvent<string>).detail; if (typeof next !== "string" || next.trim().length < 20) return;
+      text.current = next; setDraft(next); setCustom(false); change({ kind: "custom" }); shell.current?.closest("[data-stage]")?.scrollIntoView({ block: "start", behavior: "auto" }); if (!onlyTouch()) input.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener("keydown", onKey); window.addEventListener("goat:text", onText); return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("goat:text", onText); };
+  }, [change, finish, react, reset]);
 
   // --- start up -------------------------------------------------------------
   useEffect(() => {
-    conf.current = restore(locale, languages, durations, preset); setSettings(conf.current); setTouch(onlyTouch());
+    conf.current = restore(language ?? locale, languages, durations, preset); setSettings(conf.current); setTouch(onlyTouch());
     const stage = shell.current!.closest<HTMLElement>("[data-stage]")!, night = (scene.current = new Night(canvas.current!, { cruise: HERO_PACE, veil: () => {
       const el = area.current, box = canvas.current; if (!el || !box || state.current === "done" || !el.offsetParent) return null;
       const r = el.getBoundingClientRect(), flow = conf.current.flow; return { y: r.top - box.getBoundingClientRect().top + r.height * (flow ? 0.42 : 0.5), h: r.height * (flow ? 0.7 : 0.9), bottom: ((flow && el.querySelector(".caret")?.getBoundingClientRect().bottom) || r.bottom + 24) - box.getBoundingClientRect().top };
@@ -244,6 +254,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
             <p>{t.view}</p>{group(t.view, settings.flow ? "flow" : "lines", [["flow", t.viewFlow], ["lines", t.viewLines]], (v) => change({ flow: v === "flow" }))}
             {!touch && <label className="check"><input type="checkbox" checked={settings.board} onChange={(e) => change({ board: e.currentTarget.checked })} />{t.board3d}</label>}
             <label className="check"><input type="checkbox" checked={settings.ghost} onChange={(e) => change({ ghost: e.currentTarget.checked })} />{t.ghost}</label>
+            {ACCENTED.has(settings.language) && <label className="check"><input type="checkbox" checked={settings.plain} onChange={(e) => change({ plain: e.currentTarget.checked })} />{t.plain}</label>}
             {settings.language === "ja" && <label className="check"><input type="checkbox" checked={settings.guide} onChange={(e) => change({ guide: e.currentTarget.checked })} />{t.romajiGuide}</label>}
           </div></details>
         </div>

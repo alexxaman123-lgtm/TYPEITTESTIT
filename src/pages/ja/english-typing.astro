@@ -1,0 +1,83 @@
+---
+import "../../styles/tools.css";
+import Stage from "../../components/home/Stage.astro";
+import { DRILLS } from "../../data/english-drills";
+import { loadPack } from "../../data/packs/types";
+import { howTo } from "../../data/signs";
+import { toRomaji } from "../../engine/romaji";
+import { parsePhrase } from "../../engine/stream";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { appNode, faqNode } from "../../seo/site";
+
+const path = "/ja/english-typing/", title = "英文タイピング練習｜無料で速度測定・長文と単語【GOATTYPE】", name = "英文タイピング練習";
+const description = "英文タイピングを無料で練習。英語の文章を打って、WPMと正確率を1秒ごとのグラフで確認できます。ローマ字では使わないL・V・X・Qの集中練習、記号の打ち方、英語検定の合格ラインも。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
+
+// How often each letter is needed: counted in the English and the Japanese texts of this site.
+const letters = (text: string) => text.toLowerCase().replace(/[^a-z]/g, ""), share = (text: string) => { const out: Record<string, number> = {}; for (const c of text) out[c] = (out[c] ?? 0) + 100 / text.length; return out; };
+const [english, japanese] = await Promise.all([loadPack("en"), loadPack("ja")]), all = (p: typeof english) => Object.values(p.passages).flat(2).join(" ");
+const en = share(letters(all(english))), ja = share(letters(all(japanese).split(" ").map((p) => toRomaji(parsePhrase(p).reading!)).join("")));
+const NEVER = 0.05, rare = Object.keys(en).filter((c) => (ja[c] ?? 0) < NEVER).sort((a, b) => en[b] - en[a]), much = rare.reduce((sum, c) => sum + en[c], 0), pc = (v = 0) => v.toFixed(1);
+const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"], hot = (v = 0) => `${Math.min(72, 6 + v * 5.2).toFixed(0)}%`;
+const boards = ([["ローマ字入力", ja], ["英文", en]] as Array<[string, Record<string, number>]>).map(([label, use]) => ({
+  label, most: Object.entries(use).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, v]) => `${c.toUpperCase()} ${pc(v)}%`).join("、"),
+  rows: ROWS.map((row) => [...row].map((c) => ({ key: c.toUpperCase(), never: (use[c] ?? 0) < NEVER, hot: hot(use[c]), share: `${c.toUpperCase()} ${pc(use[c])}%` }))),
+}));
+const vowels = (s: Record<string, number>) => Math.round([..."aiueo"].reduce((sum, c) => sum + (s[c] ?? 0), 0));
+
+const signs: Array<[string, string]> = [["'", "don't、it's などの短縮形"], ["\"", "会話や引用"], ["?", "疑問文"], ["!", "感嘆文"], ["-", "well-known など、語をつなぐ"], [":", "時刻、説明の前"], [";", "2つの文をつなぐ"], ["(", "補足の始まり"], [")", "補足の終わり"], ["$", "金額"], ["&", "会社名など"], ["@", "メールアドレス"]];
+const EXAM = "https://www.goukaku.ne.jp/test_pcspeed_eg.html", STUDY = "https://userinterfaces.aalto.fi/136Mkeystrokes/";
+const grades: Array<[string, number]> = [["6級", 100], ["5級", 200], ["4級", 500], ["3級", 700], ["準2級", 900], ["2級", 1200], ["準1級", 1600], ["1級", 2000], ["初段", 3000], ["特段", 4000]];
+const n = (v: number) => v.toLocaleString("ja-JP");
+const faq: Array<[string, string]> = [
+  ["日本語入力は、オフにしますか？", "オフにします。Windowsは半角/全角キー、Macは英数キーです。オンのままだと、打った文字がひらがなになってしまいます。"],
+  ["WPMとは、何ですか？", "1分間に打てる単語の数です。単語の長さはまちまちなので、空白もふくめて5打鍵を1単語として数えます。1分間に200打なら40WPMです。"],
+  ["英文は、何WPMあれば速いほうですか？", `16万8千人が参加した研究では、平均が52WPM、上位1割が約78WPMでした（<a href="${STUDY}" hreflang="en">アールト大学、英語</a>）。日本の英語の検定では、40WPMで1級に届きます。`],
+  ["日本語は速いのに、英語になると遅いのはなぜですか？", `使うキーがちがうからです。このサイトの文章で数えると、英文の文字の${pc(much)}%は、ローマ字入力ではほとんど押さないキーでした。速く打てるキーと、まだ覚えていないキーがまざるので、手が止まります。`],
+  ["英語の長文でも練習できますか？", "できます。時間を5分にして、難易度を上げてください。教科書やニュースの文章を打ちたいときは、「自分の文章」に貼りつけます。"],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="ja" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name, description, locale: "ja", features: ["英語の文章でWPMを測定", "15秒〜5分", "苦手キーの集中練習", "英語検定の級の目安"] }), faqNode(path, faq)]} floating>
+  <Stage locale="ja" language="en" preset={60} h1={name} lede="英語の文章を打って、WPMと正確率を測ります。日本語入力をオフにして、そのまま打ちはじめてください。" />
+  <article class="body"><div class="prose">
+    <h2>ローマ字で慣れた指が、英語で止まるところ</h2>
+    <p>下の図は、このサイトの英文と日本文（ローマ字入力）で、どのキーをどれだけ使うかを数えたものです。色が濃いほど、よく使います。</p>
+    <div class="heat-pair">
+      {boards.map((b) => (
+        <figure>
+          <figcaption>{b.label}</figcaption>
+          <div class="heat" role="img" aria-label={`${b.label}でよく使うキー：${b.most}`}>
+            {b.rows.map((row, r) => <div style={`--row:${r * 1.4}`}>{row.map((k) => <span class:list={[{ never: k.never }]} style={`--hot:${k.hot}`} title={k.share}>{k.key}</span>)}</div>)}
+          </div>
+        </figure>
+      ))}
+    </div>
+    <p>ローマ字は、文字の{vowels(ja)}%が母音（A・I・U・E・O）です。英文では{vowels(en)}%しかありません。そのかわりに子音が続きます。とくに{rare.slice(0, 4).map((c) => c.toUpperCase()).join("・")}は、ローマ字入力ではほとんど出番がないのに、英文では文字の{pc(much)}%を占めます。まずはこの4つから練習するのが近道です。</p>
+
+    <h2>苦手なところだけを打つ</h2>
+    <p>選ぶと、上のテストがその文章に変わります。</p>
+    <div class="drills">{DRILLS.map((d) => <button type="button" data-text={d.text}><b>{d.name}</b><small>{d.why}</small><span>練習する</span></button>)}</div>
+    <p>どの指で押すかを1つずつ覚えたい人には、<a href="/typing-practice/" hreflang="en">英語のタッチタイピングコース</a>があります。説明は英語ですが、画面の手が指を教えてくれるので、読まなくても進められます。</p>
+
+    <h2>英文で使う記号の打ち方</h2>
+    <p>日本語配列と英語配列では、記号の場所がちがいます。英文でとくによく使うのは、アポストロフィとハイフンです。</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>記号</th><th>日本語配列</th><th>英語配列</th><th>使うところ</th></tr></thead><tbody>{signs.map(([s, use]) => <tr><td class="sign">{s}</td><td>{howTo(s, "jis")}</td><td>{howTo(s, "ansi")}</td><td>{use}</td></tr>)}</tbody></table></div>
+    <p>ほかの記号は<a href="/ja/keyboard-symbols/">記号の読み方と打ち方</a>にまとめました。</p>
+    <h3>英文を打つときの決まり</h3>
+    <ul>
+      <li>ピリオド、カンマ、コロンのあとには、半角の空白を1つ入れます。前には入れません。</li>
+      <li>かっこと引用符は、外側に空白を入れ、内側には入れません。</li>
+      <li>文のはじめ、人や町の名前、曜日、月、そして I（わたし）は大文字にします。大文字の文字と反対側の手でShiftを押すと、手の形がくずれません。</li>
+    </ul>
+
+    <h2>英語の検定は、何WPMで何級？</h2>
+    <p>日本情報処理検定協会の<a href={EXAM}>文章入力スピード認定試験（英語）</a>は、10分間に打ったストローク数で級が決まります。5打鍵を1単語として、WPMに直しました。</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>段・級</th><th>10分間の純ストローク</th><th>WPMにすると</th></tr></thead><tbody>{grades.map(([grade, need]) => <tr><td>{grade}</td><td>{n(need)}以上</td><td>{need / 50}</td></tr>)}</tbody></table></div>
+    <p>1ミスにつき2ストロークが引かれます。1級のラインで10回まちがえると、20ストローク、WPMにして0.4の損です。大きくはありませんが、直しているあいだに失う時間のほうが、ずっと響きます。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href="/ja/keyboard-symbols/">記号の打ち方を見る</a><a class="key" href="/ja/">日本語のテスト</a><a class="key" href="/ja/wpm-calculator/">WPMを換算する</a></p>
+  </div></article>
+</SiteLayout>
+<script>document.querySelectorAll<HTMLButtonElement>("[data-text]").forEach((b) => b.addEventListener("click", () => window.dispatchEvent(new CustomEvent("goat:text", { detail: b.dataset.text }))));</script>

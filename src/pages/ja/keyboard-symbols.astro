@@ -1,0 +1,64 @@
+---
+import "../../styles/tools.css";
+import SignBoard from "../../components/ja/SignBoard";
+import PageHead from "../../components/page/PageHead.astro";
+import { howTo, SIGNS } from "../../data/signs";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { appNode, faqNode } from "../../seo/site";
+
+const path = "/ja/keyboard-symbols/", title = "キーボード記号の読み方・打ち方一覧｜打てない・ずれる時の直し方", name = "キーボードの記号の読み方と打ち方";
+const description = "@、_、~、^、& など、キーボードにある記号33種類の読み方と打ち方の一覧。日本語配列と英語配列に対応。キーを押すと名前がわかり、記号がずれる原因も調べられます。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
+const HP = "https://jp.ext.hp.com/v-ivr/common/os-howto/faq/32/", FMV = "https://www.fmworld.net/cs/azbyclub/qanavi/jsp/qacontents.jsp?PID=2508-4148";
+const kanji: Array<[string, string]> = [["やじるし", "→ ← ↑ ↓ ⇒"], ["まる", "○ ● ◎"], ["さんかく", "△ ▲ ▽ ▼"], ["しかく", "□ ■ ◇ ◆"], ["ほし", "☆ ★"], ["こめ", "※"], ["おなじ", "々 〃"], ["から", "〜"], ["てん", "… ・ 、"], ["かっこ", "「」『』【】《》"], ["ばつ", "×"], ["わる", "÷"], ["ど", "° ℃"], ["おんぷ", "♪"], ["ゆうびん", "〒"], ["たんい", "㎝ ㎏ ㎡"]];
+const faq: Array<[string, string]> = [
+  ["@（アットマーク）は、どこにありますか？", "日本語配列では、Pの右どなりです。Shiftは要りません。英語配列では、Shiftを押しながら2を押します。"],
+  ["_（アンダーバー）は、どうやって打ちますか？", "日本語配列では、Shiftを押しながら、右のShiftの左どなりにある「ろ」のキーを押します。英語配列では、Shiftとハイフンです。Shiftを押し忘れると、¥や\\が入力されます。"],
+  ["~（チルダ）と〜（波線）は、同じものですか？", "ちがう文字です。Webサイトのアドレスで使うのは半角の~で、日本語入力をオフにして打ちます。文章の「10時〜12時」で使うのは全角の〜で、「から」と入力して変換すると出てきます。"],
+  ["¥を打つと\\になるのは、なぜですか？", "Windowsでは、¥のキーで入力されるのが、実はバックスラッシュと同じ文字だからです。日本語のフォントはそれを¥の形で、英語のフォントは\\の形で表示します。フォルダの区切りとしては、どちらに見えても同じ働きをします。"],
+  ["#は「シャープ」と読んではいけないのですか？", "正しくは「ナンバーサイン」や「番号記号」です。音楽のシャープは♯で、縦の線がまっすぐ、横の線がななめになっています。ただし日本では、#も「シャープ」と呼ぶ人が多く、会話ではたいてい通じます。"],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="ja" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name, description, locale: "ja", features: ["記号33種類の読み方", "日本語配列と英語配列", "押したキーの名前を表示", "キーボード設定のずれを検出", "記号の早打ちクイズ"] }), faqNode(path, faq)]}>
+  <PageHead title={name} crumbs={crumbs} compact intro="記号のキーを押すと、名前と打ち方がわかります。刻印とちがう記号が出るときは、パソコンの設定がずれていないかも調べられます。" />
+  <SignBoard client:load />
+  <article class="body"><div class="prose">
+    <h2>記号の読み方と打ち方の一覧</h2>
+    <p>どれも、日本語入力をオフ（半角英数）にして打ちます。「Shift + 2」は、Shiftを押したまま2を押すという意味です。</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>記号</th><th>読み方</th><th>日本語配列</th><th>英語配列</th><th>よく使うところ</th></tr></thead><tbody>
+      {SIGNS.map((s) => <tr><td class="sign">{s.sign}</td><td><strong>{s.name}</strong>{s.also && <><br /><small class="soft">{s.also}</small></>}</td><td>{howTo(s.sign, "jis")}</td><td>{howTo(s.sign, "ansi") || "なし（変換で入力）"}</td><td>{s.use}</td></tr>)}
+    </tbody></table></div>
+    <p class="cite">「ろ」は、右のShiftの左どなりにあるキーです。読み方は、会社や教科書によって少しずつちがいます（参考：<a href={FMV}>FMVサポートの記号一覧</a>）。</p>
+
+    <h2 id="zureru">記号がずれる、ちがう記号が出る</h2>
+    <p>いちばん多い原因は、パソコンの設定とキーボードの種類がちがうことです。日本語配列のキーボードなのに英語配列の設定になっていると、@を押したのに [ が出ます。上のキーボードで @ のキーを押してみてください。設定がずれていれば、お知らせが出ます。</p>
+    <h3>Windows 11での直し方</h3>
+    <ol>
+      <li>スタートボタンから「設定」を開き、「時刻と言語」の「言語と地域」を選びます。</li>
+      <li>「日本語」の右にある「…」を押して、「言語のオプション」を選びます。</li>
+      <li>「キーボード レイアウト」の「レイアウトを変更する」を押します。</li>
+      <li>「日本語キーボード（106/109キー）」を選び、「今すぐ再起動する」を押します。</li>
+    </ol>
+    <p>英語配列のキーボードを使っているのに日本語配列の設定になっているときは、4番で「英語キーボード（101/102キー）」を選びます。Windows 10では、「時刻と言語」の「言語」から同じ設定に進めます（<a href={HP}>日本HPのサポートページ</a>）。</p>
+    <h3>それでも打てないとき</h3>
+    <ul>
+      <li><strong>全角になっている。</strong>＠や＿のように幅が広いときは、日本語入力がオンです。半角/全角キーでオフにします。</li>
+      <li><strong>Shiftが反応していない。</strong>大文字も打てないなら、Shiftの故障かもしれません。<a href="/ja/keyboard-test/">キーボードテスト</a>で、左右のShiftを1つずつ押してみてください。</li>
+      <li><strong>数字を押しても記号が出る。</strong>Shiftが押されたままになっています。Shiftを5回続けて押すとオンになる「固定キー機能」が原因のこともあります。</li>
+      <li><strong>文字キーから数字が出る。</strong>小さなノートパソコンでは、NumLockがオンだと、右側の文字キーが数字になります。</li>
+    </ul>
+
+    <h2>キーにない記号は、読みから変換する</h2>
+    <p>日本語入力をオンにして、名前をひらがなで打って変換します。</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>読み</th><th>出てくる記号</th></tr></thead><tbody>{kanji.map(([yomi, signs]) => <tr><td>{yomi}</td><td>{signs}</td></tr>)}</tbody></table></div>
+    <p>読みがわからないときは、「きごう」と打って変換すると、記号が一覧で出てきます。候補の並び方は、使っている日本語入力によって変わります。</p>
+
+    <h2>記号を見ないで打つには</h2>
+    <p>記号は、数字の段と右手の小指に集まっています。どちらもホームポジションから遠いので、つい手元を見てしまうところです。まずは @ _ - . の4つから始めましょう。メールアドレスで毎日使うので、すぐに指が覚えます。上の「記号の早打ち」は、慣れると1問1秒を切れます。</p>
+    <p>プログラムを書く人は、<a href="/ja/code-typing-test/">コードのタイピング練習</a>で、かっこや引用符を文章の中でまとめて練習できます。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="cta"><a class="key key-main" href="/ja/code-typing-test/">記号の多い文を打つ</a><a class="key" href="/ja/keyboard-test/">キーボードテスト</a><a class="key" href="/ja/romaji-table/">ローマ字表</a></p>
+  </div></article>
+</SiteLayout>

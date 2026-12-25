@@ -43,11 +43,11 @@ export class Run {
   get fingers(): number[] { const k = this.keys; if (!k) return []; const number = (code: string) => { const [hand, finger] = fingerFor(code); return finger ? hand * 4 + finger : 0; }, main = number(k.code); return [main, ...(k.shift ? [main > 4 ? 4 : 8] : [])]; }
 
   private right(e: Press, char: string): boolean {
-    if (e.key === char) return true;
+    if (e.key === char && !this.print.byPlace) return true;
     const want = this.strokes(char)[this.step]; if (!want) return false;
     const small = (c: string) => c.toLocaleLowerCase(this.print.locale === "tr" ? "tr" : undefined), one = this.strokes(char).length === 1;
     // Trust what the key says when it speaks the same alphabet; otherwise trust where it is.
-    const plain = one && [...e.key].length === 1 && this.print.face.get(want.code) === small(char) && (e.key.charCodeAt(0) < 0x250) === (char.charCodeAt(0) < 0x250);
+    const plain = one && !this.print.byPlace && [...e.key].length === 1 && this.print.face.get(want.code) === small(char) && (e.key.charCodeAt(0) < 0x250) === (char.charCodeAt(0) < 0x250);
     return (plain ? small(e.key) === small(char) : e.code === want.code) && (!want.shift || e.shiftKey);
   }
 

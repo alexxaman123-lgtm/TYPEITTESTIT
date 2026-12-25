@@ -1,0 +1,57 @@
+---
+import "../../styles/tools.css";
+import { EXAMS } from "../../components/ja/ExamTool";
+import LongText from "../../components/ja/LongText";
+import PageHead from "../../components/page/PageHead.astro";
+import { lengthOf, LONG_TEXTS } from "../../data/long-texts";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { appNode, faqNode } from "../../seo/site";
+
+const path = "/ja/long-typing/", title = "長文タイピング練習（変換あり）｜無料・10分の検定形式", name = "長文タイピング練習（変換あり）";
+const description = "漢字に変換しながら長文を打つ、無料のタイピング練習。1分から10分、時間制限なしも。検定と同じ純字数で採点し、何級に届く速さかを表示します。例文は案内状や名作の冒頭など10本。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
+const RULE = "https://www.goukaku.ne.jp/test_pcspeed.html", books: Array<[string, string]> = [["吾輩は猫である", "https://www.aozora.gr.jp/cards/000148/card789.html"], ["坊っちゃん", "https://www.aozora.gr.jp/cards/000148/card752.html"], ["注文の多い料理店", "https://www.aozora.gr.jp/cards/000081/card43754.html"]];
+const n = (v: number) => v.toLocaleString("ja-JP");
+const faq: Array<[string, string]> = [
+  ["変換なしで練習できますか？", "はい。<a href=\"/ja/\">タイピングテスト</a>なら、ローマ字を打つだけで漢字の文章が進みます。キーを打つ速さそのものを上げたいときは、そちらが向いています。"],
+  ["漢字とひらがなの使い分けがちがったら、ミスになりますか？", "なります。「とき」と「時」のように、見本とちがう表記はミスとして数えます。検定でも、見本どおりに入力するのが決まりです。「、。」と「，．」のちがい、全角と半角のちがい、改行と空白は採点しません。"],
+  ["「時間制限なし」を選ぶと、どうなりますか？", "選んだ文章を最後まで打ち終えたところで採点します。そこまでの時間から、1分あたりの速さも計算します。途中でやめたいときは「ここで終わる」を押してください。"],
+  ["スマートフォンでも使えますか？", "使えます。フリック入力でも、変換を確定した文字を同じように採点します。ただし検定はキーボードで受けるものなので、級の目安はパソコンで打ったときの参考にしてください。"],
+  ["自分の文章で練習できますか？", "<a href=\"/ja/\">タイピングテスト</a>の「自分の文章」に貼りつけてください。空白のない日本語の文章なら、漢字に変換しながら打てます。"],
+  ["小説の文章を使っても大丈夫なのですか？", `夏目漱石と宮沢賢治の作品は、著作権の保護期間が終わっています。本文は青空文庫の公開データをもとに、ふりがなを外して冒頭を使いました（「吾輩は猫である」は一部を省略）。元の作品：${books.map(([t, href]) => `<a href="${href}">${t}</a>`).join("、")}。`],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="ja" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name, description, locale: "ja", features: ["漢字変換あり", "純字数で採点", "1分・3分・5分・10分・時間制限なし", "検定の級の目安", "例文10本"] }), faqNode(path, faq)]}>
+  <PageHead title="長文タイピング練習" crumbs={crumbs} compact intro="変換ありで打つ、長文の練習です。見本のとおりに漢字へ変換しながら入力すると、検定と同じ数え方で採点し、いまの速さなら何級に届くかを表示します。" />
+  <LongText client:load />
+  <article class="body"><div class="prose">
+    <h2>検定と同じ「純字数」で採点します</h2>
+    <p>入力した文字の数から、ミスの数を引いたものが純字数です。ミスは3種類。ちがう字を打った「誤字」、抜かした「脱字」、余分に打った「余字」を、どれも1か所につき1字として引きます。<a href={RULE}>文章入力スピード認定試験（日本語）</a>と同じ引き方です。</p>
+    <p>採点では、見本と入力した文章を1字ずつつき合わせます。途中で1字抜かしても、そのあとが全部まちがいになることはありません。どこでどうまちがえたかは、終わったあとに見本の上へ赤で書きこまれます。</p>
+
+    <h2>何文字打てれば、何級？</h2>
+    <div class="scroll-x"><table class="table"><thead><tr><th>段・級</th><th>10分間の純字数</th><th>1分あたり</th><th>5分なら</th></tr></thead><tbody>{EXAMS[0].steps.map(([grade, need]) => <tr><td>{grade}</td><td>{n(need)}字以上</td><td>{n(need / 10)}字</td><td>{n(need / 2)}字</td></tr>)}</tbody></table></div>
+    <p>高校2年生の平均は、1分間に35.2字です（<a href="/ja/typing-speed-average/">文部科学省の2024年度調査</a>）。3級の合格ラインとほぼ同じ速さになります。ほかの検定の基準は<a href="/ja/typing-exam/">検定の級と合格ライン</a>にまとめました。</p>
+
+    <h2>変換で時間をなくさないコツ</h2>
+    <ul>
+      <li><strong>読点までを目安に変換する。</strong>長すぎると直す場所をさがすのに時間がかかり、短すぎると変換の回数が増えます。</li>
+      <li><strong>区切りがちがったら、Shiftと左右の矢印。</strong>文節の長さを変えられます。打ち直すよりずっと早い直し方です。</li>
+      <li><strong>カタカナはF7、半角の英数字はF10。</strong>変換候補から選ばなくても、1回で変わります。</li>
+      <li><strong>候補は数字キーで選ぶ。</strong>スペースキーを何度も押すと、行きすぎて戻ることになりがちです。</li>
+      <li><strong>確定した直後なら、CtrlとBackspaceで元に戻せる。</strong>読みを打ち直さずに、もう一度変換できます。</li>
+    </ul>
+    <p class="cite">キーの働きは、Windowsに入っている日本語入力（Microsoft IME）の標準設定のものです。</p>
+
+    <h2>変換なしの練習と使い分ける</h2>
+    <p>変換ありの速さは、指の速さと、変換の手ぎわの両方で決まります。どちらが足りないかは、くらべるとわかります。このサイトの文章では、変換したあとの1字がおよそ2.3打鍵です。<a href="/ja/">変換なしのテスト</a>で230打/分なら、変換の時間がまったくないときの速さは1分間に100字。ここでの結果がその半分くらいなら、指よりも変換に時間がかかっています。</p>
+
+    <h2>例文の一覧</h2>
+    <p>練習に使っている文章です。読んでから打ちたいときや、紙に印刷して手元に置きたいときにどうぞ。</p>
+    <ul class="texts">{LONG_TEXTS.map((t) => <li><details><summary>{t.title}<small>{t.by ? `${t.by}・` : ""}{lengthOf(t)}字・{t.kind}</small></summary>{t.text.map((p) => <p>{p}</p>)}</details></li>)}</ul>
+
+    <h2 id="faq">よくある質問</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href="/ja/typing-exam/">検定の合格ラインを見る</a><a class="key" href="/ja/">変換なしのテスト</a><a class="key" href="/ja/typing-practice/">タイピング練習</a></p>
+  </div></article>
+</SiteLayout>

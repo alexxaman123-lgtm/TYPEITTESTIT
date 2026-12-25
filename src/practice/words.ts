@@ -12,7 +12,7 @@ export const MORE_WORDS: Partial<Record<Locale, string>> = {
   it: "sala salsa alla dalla dal falla falda sa da la ala gala gas saga alga più così lunedì giù laggiù virtù martedì mercoledì giovedì venerdì tribù gioventù",
   pt: "sala salada fala falas asa asas das fada fadas laça faça alça salsa dada gala galas haja alga algas saga afaga",
   pl: "jak las sala fala skala kasa laska kajak fasada daj dla lada salsa lalka hak halka flaga saga gala hala ile idea deska kilka dalej jedli jakie lekki siadaj liga fale lis siedli skale klej rak gra ulga drugie druga kura jura rejs serial figura galeria rada fakir lekarka skarga hura kurs kuferek ser rafa kariera",
-  tr: "kasa dal kaş şaka fal kafa sakal asla laf sal şal saf sala daha hafif sahil sahi haki gaga dahil silgi ilgi kişi hadi iki diş fiil şifa hala",
+  tr: "kasa dal kaş şaka fal kafa sakal asla laf sal şal saf sala daha hafif sahil sahi haki gaga dahil silgi ilgi kişi hadi iki diş fiil şifa hala kek emek ekmek makam kama akma ekme kalem elma ayak kimya kule kayak aile kilim yemek kelime ilk uyku kuyu uyum yayla leylek",
   uk: "вода лава два віл лід діла вал дід вола дав влада вдова жало від до давав право правда пара ріпа порада опора радіо провід жар дар пора рада папір опір вправа відро ваша душа шафа ваш шов шар дупло удар пішов прошу душ",
   id: "ada dada kala jasa lada alas saja jaksa kakak salak akal kadal gagah gajah salah kalah hal jaga sah laga dahaga halal lah zaman zebra izin ijazah lezat zat zamrud rezeki zona gizi mozaik zigzag zaitun",
   ko: "나라 어머니 언니 나이 아이 머리 이마 아니 미리 안 남 말 일 날 인어 만남 미나리 얼마 엄마 호랑이 오리 노랑 하나 할머니 모임 오이 허리 하마 몸 노인 로마 홀로 다리 달 돌 어디 마당 라디오 야호",

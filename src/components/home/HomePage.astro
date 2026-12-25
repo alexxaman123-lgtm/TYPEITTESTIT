@@ -23,7 +23,8 @@ const nodes = [
 ];
 const practice: [string, string] = [PRACTICE[locale].h1, withLocalePrefix(locale, "/typing-practice/")];
 const guides: Array<[string, string]> = locale === "ja"
-  ? [practice, ["タイピング速度の平均", "/ja/typing-speed-average/"], ["検定の級と合格ライン", "/ja/typing-exam/"], ["ローマ字表", "/ja/romaji-table/"], ["テンキー練習", "/ja/ten-key-test/"]]
+  ? [practice, ["速度測定と平均", "/ja/typing-speed-average/"], ["長文（変換あり）", "/ja/long-typing/"], ["英文タイピング", "/ja/english-typing/"], ["検定の合格ライン", "/ja/typing-exam/"], ["記号の打ち方", "/ja/keyboard-symbols/"], ["ローマ字表", "/ja/romaji-table/"], ["テンキー練習", "/ja/ten-key-test/"]]
+  : locale === "tr" ? [practice, ["F klavye dersleri", "/tr/f-klavye/"], ["Zabıt kâtipliği testi", "/tr/zabit-katipligi-klavye-testi/"], [uiText(locale, "guides"), guidesPath(locale)]]
   : [practice, [uiText(locale, "guides"), guidesPath(locale)]];
 ---
 <SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} nodes={nodes} modified="2026-12-25" floating boot>

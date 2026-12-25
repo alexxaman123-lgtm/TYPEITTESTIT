@@ -1,0 +1,9 @@
+/** What Japanese typists stumble over in English: keys that romaji never needs, combinations that don't exist in it, capitals and symbols. */
+export interface DrillSet { name: string; why: string; text: string }
+export const DRILLS: DrillSet[] = [
+  { name: "L・V・X・Q", why: "ローマ字入力では、ほとんど出番のないキー", text: "level clever excel quick velvet vocal exclusive lovely cliff box quality civil oxygen valley local equal clock vivid exact collect queen liquid volcano extra cycle valve complex quiet lively expect collar quilt mixture classic velocity exclaim quarrel vehicle" },
+  { name: "th・wh・ck・ght", why: "子音が続く、英語らしい並び", text: "the that this there which where while what when whole back check quick black track light night right thought through though weather whether brother mother north south width length strength white wheel stick clock lucky ticket bright fight eight weight" },
+  { name: "大文字", why: "左右のShiftの使い分け", text: "London Paris Tokyo Monday Friday January March English Japanese America Europe Anna Peter Mr Smith Dr Brown New York West Africa Mount Fuji Lake Victoria Good Morning Thank You Best Regards Oxford Kyoto Sunday" },
+  { name: "記号と数字", why: "アポストロフィ、引用符、コロンなど", text: "\"Don't worry!\" she said. It's 9:30 - are you ready? I've paid $25 (about half). Let's meet at Tom's office; he'll wait. Isn't that John's well-known cafe? Yes! We're open from 8:00 to 17:30. That's 50% off. Who's next?" },
+  { name: "よく使う100語", why: "覚えると、文章全体が速くなる", text: "the of and to in is you that it he was for on are as with his they at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part" },
+];

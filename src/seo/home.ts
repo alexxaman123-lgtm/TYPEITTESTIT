@@ -5,8 +5,9 @@ export interface HomeCopy { title: string; description: string; h1: string; lede
 /**
  * Home page copy per language. Titles and descriptions use the words people in
  * each country actually searched for in Search Console (December 2026), for
- * example "klavye yazma hızı testi", "test na szybkość pisania",
- * "simulador de digitação" and ゴットタイピング / タイピングゴット.
+ * example "klavye yazma hızı testi", "test na szybkość pisania" and
+ * "simulador de digitação". In Japan most visitors look for the site by the
+ * name タイピングゴット, so that comes first there, before ゴットタイピング.
  */
 export const HOME: Record<Locale, HomeCopy> = {
   en: {
@@ -16,46 +17,46 @@ export const HOME: Record<Locale, HomeCopy> = {
     appName: "GOATTYPE typing test", also: ["Typing speed test", "WPM test"], features: ["Typing speed in WPM", "Accuracy and consistency", "Second-by-second speed graph", "15 second to 5 minute tests", "13 typing languages", "Custom text", "16 key sounds", "Leaderboard"],
   },
   es: {
-    title: "Test de mecanografía online gratis: mide tus WPM | GOATTYPE",
-    description: "Test de velocidad de escritura gratis: WPM, precisión y regularidad en un gráfico. De 15 segundos a 5 minutos, en 13 idiomas y sin registro.",
+    title: "Test de velocidad de escritura y mecanografía | GOATTYPE",
+    description: "Test de mecanografía online gratis: mide tu velocidad en WPM y pulsaciones por minuto, con o sin acentos. De 15 segundos a 5 minutos, sin registro.",
     h1: "Test de mecanografía gratis", lede: "Tú escribes y una cabra sube la montaña a tu ritmo. Después ves tus WPM, tu precisión y tu regularidad, segundo a segundo.",
-    appName: "Test de mecanografía GOATTYPE", also: ["Test de velocidad de escritura"], features: ["Velocidad en WPM", "Precisión y regularidad", "Gráfico segundo a segundo", "Tests de 15 segundos a 5 minutos", "Texto personalizado", "Clasificación"],
+    appName: "Test de mecanografía GOATTYPE", also: ["Test de velocidad de escritura", "Test de velocidad de escritura en teclado"], features: ["Velocidad en WPM y pulsaciones por minuto", "Texto con o sin acentos", "Precisión y regularidad", "Gráfico segundo a segundo", "Tests de 15 segundos a 5 minutos", "Texto personalizado", "Clasificación"],
   },
   de: {
     title: "Schreibtest online: Tippgeschwindigkeit in WPM | GOATTYPE",
-    description: "Kostenloser Tipptest mit WPM, Genauigkeit und Gleichmäßigkeit im Diagramm. Von 15 Sekunden bis 5 Minuten, in 13 Sprachen, ohne Anmeldung.",
+    description: "Kostenloser Tipptest: WPM, Anschläge pro Minute und Genauigkeit im Diagramm. Von 15 Sekunden bis 5 Minuten, mit oder ohne Umlaute, ohne Anmeldung.",
     h1: "Kostenloser Schreibtest", lede: "Du tippst, und eine Ziege klettert in deinem Tempo auf den Berg. Danach siehst du WPM, Genauigkeit und Gleichmäßigkeit, Sekunde für Sekunde.",
-    appName: "GOATTYPE Schreibtest", also: ["Tipptest", "Tippgeschwindigkeit testen"], features: ["Tippgeschwindigkeit in WPM", "Genauigkeit und Gleichmäßigkeit", "Diagramm Sekunde für Sekunde", "Tests von 15 Sekunden bis 5 Minuten", "Eigener Text", "Rangliste"],
+    appName: "GOATTYPE Schreibtest", also: ["Tipptest", "Tippgeschwindigkeit testen"], features: ["Tippgeschwindigkeit in WPM und Anschlägen pro Minute", "Genauigkeit und Gleichmäßigkeit", "Diagramm Sekunde für Sekunde", "Tests von 15 Sekunden bis 5 Minuten", "Eigener Text", "Rangliste"],
   },
   fr: {
-    title: "Test de vitesse de frappe gratuit en ligne | GOATTYPE",
-    description: "Test de vitesse de frappe en ligne : mots par minute, précision et régularité sur un graphique. De 15 secondes à 5 minutes, sans inscription.",
+    title: "Test de vitesse de frappe au clavier gratuit | GOATTYPE",
+    description: "Test de frappe en ligne : mots par minute, caractères par minute et précision, avec ou sans accents. De 15 secondes à 5 minutes, sans inscription.",
     h1: "Test de frappe gratuit", lede: "Vous tapez, et une chèvre gravit la montagne à votre rythme. Ensuite, découvrez votre vitesse, votre précision et votre régularité, seconde par seconde.",
-    appName: "Test de frappe GOATTYPE", also: ["Test de vitesse de frappe", "Test de dactylographie"], features: ["Vitesse en mots par minute", "Précision et régularité", "Graphique seconde par seconde", "Tests de 15 secondes à 5 minutes", "Texte personnalisé", "Classement"],
+    appName: "Test de frappe GOATTYPE", also: ["Test de vitesse de frappe", "Test de dactylographie"], features: ["Vitesse en mots et en caractères par minute", "Texte avec ou sans accents", "Précision et régularité", "Graphique seconde par seconde", "Tests de 15 secondes à 5 minutes", "Texte personnalisé", "Classement"],
   },
   it: {
     title: "Test di digitazione gratis: misura i tuoi WPM | GOATTYPE",
-    description: "Test di velocità di scrittura alla tastiera: WPM, precisione e costanza in un grafico. Da 15 secondi a 5 minuti, in 13 lingue, senza registrazione.",
+    description: "Test di velocità di scrittura alla tastiera: WPM, battute al minuto e precisione, con o senza accenti. Da 15 secondi a 5 minuti, senza registrazione.",
     h1: "Test di digitazione gratis", lede: "Tu scrivi e una capra scala la montagna al tuo ritmo. Poi vedi WPM, precisione e costanza, secondo per secondo.",
     appName: "Test di digitazione GOATTYPE", also: ["Test velocità di scrittura", "Test di dattilografia"], features: ["Velocità in WPM", "Precisione e costanza", "Grafico secondo per secondo", "Test da 15 secondi a 5 minuti", "Testo personalizzato", "Classifica"],
   },
   pt: {
-    title: "Teste de digitação online grátis: meça seus WPM | GOATTYPE",
-    description: "Teste e simulador de digitação grátis: WPM, precisão e regularidade em um gráfico. De 15 segundos a 5 minutos, em 13 idiomas e sem cadastro.",
+    title: "Teste e simulador de digitação online grátis | GOATTYPE",
+    description: "Teste de digitação online grátis: meça sua velocidade em WPM e toques por minuto, com ou sem acentos. De 15 segundos a 5 minutos, sem cadastro.",
     h1: "Teste de digitação grátis", lede: "Você digita e uma cabra sobe a montanha no seu ritmo. Depois, veja seus WPM, sua precisão e sua regularidade, segundo a segundo.",
-    appName: "Teste de digitação GOATTYPE", also: ["Simulador de digitação", "Teste de velocidade de digitação"], features: ["Velocidade em WPM", "Precisão e regularidade", "Gráfico segundo a segundo", "Testes de 15 segundos a 5 minutos", "Texto personalizado", "Ranking"],
+    appName: "Teste de digitação GOATTYPE", also: ["Simulador de digitação", "Teste de velocidade de digitação"], features: ["Velocidade em WPM e toques por minuto", "Texto com ou sem acentos", "Precisão e regularidade", "Gráfico segundo a segundo", "Testes de 15 segundos a 5 minutos", "Texto personalizado", "Ranking"],
   },
   pl: {
     title: "Test szybkości pisania na klawiaturze online | GOATTYPE",
-    description: "Darmowy test na szybkość pisania: WPM, dokładność i równomierność na wykresie. Od 15 sekund do 5 minut, w 13 językach, bez rejestracji.",
-    h1: "Darmowy test pisania", lede: "Ty piszesz, a koza wspina się na górę w twoim tempie. Potem zobaczysz WPM, dokładność i równomierność, sekunda po sekundzie.",
-    appName: "Test pisania GOATTYPE", also: ["Test na szybkość pisania", "Test szybkości pisania"], features: ["Szybkość w WPM", "Dokładność i równomierność", "Wykres sekunda po sekundzie", "Testy od 15 sekund do 5 minut", "Własny tekst", "Ranking"],
+    description: "Darmowy test pisania na klawiaturze: WPM, znaki na minutę i dokładność, z polskimi znakami lub bez. Od 15 sekund do 5 minut, bez rejestracji.",
+    h1: "Test na szybkość pisania", lede: "Ty piszesz, a koza wspina się na górę w twoim tempie. Potem zobaczysz WPM, dokładność i równomierność, sekunda po sekundzie.",
+    appName: "Test pisania GOATTYPE", also: ["Test na szybkość pisania", "Test szybkości pisania"], features: ["Szybkość w WPM i znakach na minutę", "Tekst z polskimi znakami lub bez", "Dokładność i równomierność", "Wykres sekunda po sekundzie", "Testy od 15 sekund do 5 minut", "Własny tekst", "Ranking"],
   },
   tr: {
-    title: "Klavye yazma hızı testi: ücretsiz WPM ölç | GOATTYPE",
-    description: "Hızlı yazma testiyle dakikada kaç kelime yazdığını ölç: WPM, doğruluk ve tutarlılık grafikte. 15 saniyeden 5 dakikaya, 13 dilde, kayıt gerekmez.",
+    title: "Klavye hız testi: yazma hızını ücretsiz ölç | GOATTYPE",
+    description: "Hızlı yazı yazma testi: dakikada kaç kelime ve kaç vuruş yazdığını gör. 15 saniyeden 5 dakikaya, Q veya F klavyeyle, ücretsiz ve kayıtsız.",
     h1: "Klavye yazma hızı testi", lede: "Sen yazarsın, bir keçi senin hızında dağa tırmanır. Sonra hızını, doğruluğunu ve tutarlılığını saniye saniye görürsün.",
-    appName: "GOATTYPE yazma hızı testi", also: ["Hızlı yazma testi", "Yazma hız testi"], features: ["WPM cinsinden hız", "Doğruluk ve tutarlılık", "Saniye saniye grafik", "15 saniyeden 5 dakikaya testler", "Kendi metnin", "Sıralama"],
+    appName: "GOATTYPE yazma hızı testi", also: ["Klavye hız testi", "Hızlı yazı yazma testi", "Yazma hız testi"], features: ["WPM ve dakikada vuruş cinsinden hız", "Doğruluk ve tutarlılık", "Saniye saniye grafik", "15 saniyeden 5 dakikaya testler", "Kendi metnin", "Sıralama"],
   },
   uk: {
     title: "Тест швидкості друку онлайн безкоштовно | GOATTYPE",
@@ -76,10 +77,10 @@ export const HOME: Record<Locale, HomeCopy> = {
     appName: "GOATTYPE 打字测试", also: ["打字速度测试", "在线打字练习"], features: ["每分钟字数与 WPM", "准确率和稳定度", "逐秒速度图表", "15 秒到 5 分钟", "自定义文字", "排行榜"],
   },
   ja: {
-    title: "ゴットタイピング｜無料タイピングテスト・練習【GOATTYPE】",
-    description: "「タイピングゴット」とも呼ばれる無料タイピングテスト、GOATTYPE（ゴットタイピング）。ローマ字入力対応で、打/分・WPM・正確率を1秒ごとのグラフで確認。15秒〜5分、登録不要。",
-    h1: "ゴットタイピング", lede: "無料タイピングテスト。打つほどに、ヤギが山を登ります。終わったら、速さ・正確率・安定度が1秒ごとにわかります。",
-    appName: "GOATTYPE（ゴットタイピング）", also: ["ゴットタイピング", "タイピングゴット", "無料タイピングテスト"], features: ["ローマ字入力に対応", "打/分とWPM", "正確率と安定度", "1秒ごとのスピードグラフ", "15秒〜5分のテスト", "16種類の打鍵音", "ランキング"],
+    title: "タイピングゴット｜無料タイピングテスト【ゴットタイピング】",
+    description: "タイピングゴット（ゴットタイピング）は、登録不要の無料タイピングテスト。ローマ字入力で速度を測定し、打/分・WPM・正確率をグラフで確認。練習コース、変換ありの長文、英文タイピングも。",
+    h1: "タイピングゴット", lede: "無料タイピングテスト「ゴットタイピング」です。打つほどに、ヤギが山を登ります。終わったら、速さ・正確率・安定度が1秒ごとにわかります。",
+    appName: "タイピングゴット（GOATTYPE）", also: ["ゴットタイピング", "タイピングゴット", "GOATTYPE", "タイピング速度測定"], features: ["タイピング速度の測定", "ローマ字入力に対応", "打/分とWPM", "正確率と安定度", "1秒ごとのスピードグラフ", "15秒〜5分のテスト", "16種類の打鍵音", "ランキング"],
   },
   ko: {
     title: "무료 타자 속도 테스트 · 타자 연습 | GOATTYPE",

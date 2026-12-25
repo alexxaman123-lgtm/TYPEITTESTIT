@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { TestScore } from "../../engine/session";
+import type { RunSetup } from "../../lib/runs";
 
 /**
  * Where do I stand? Distribution of characters entered per minute in the MEXT
@@ -12,7 +14,7 @@ export const SURVEY = {
 } as const;
 type Grade = keyof typeof SURVEY;
 /** Key presses per finished character in the texts on this site. */
-const STROKES = 2.3;
+export const STROKES = 2.3;
 
 export function topPercent(grade: Grade, speed: number): number {
   const bins = SURVEY[grade], total = bins.reduce<number>((a, b) => a + b, 0), at = Math.min(12, Math.floor(speed / 5));
@@ -21,14 +23,18 @@ export function topPercent(grade: Grade, speed: number): number {
 }
 
 export default function RankTool() {
-  const [grade, setGrade] = useState<Grade>("中学2年生"), [unit, setUnit] = useState<"chars" | "keys">("chars"), [text, setText] = useState("30");
+  const [grade, setGrade] = useState<Grade>("中学2年生"), [unit, setUnit] = useState<"chars" | "keys">("chars"), [text, setText] = useState("30"), [fresh, setFresh] = useState(false);
+  useEffect(() => {
+    const onRun = (e: Event) => { const { score, setup } = (e as CustomEvent<{ score: TestScore; setup: RunSetup }>).detail; if (setup.language !== "ja" || !score.kpm) return; setUnit("keys"); setText(String(score.kpm)); setFresh(true); };
+    window.addEventListener("goat:run", onRun); return () => window.removeEventListener("goat:run", onRun);
+  }, []);
   const value = Math.max(0, Math.min(999, Number(text) || 0)), speed = unit === "chars" ? value : value / STROKES, top = topPercent(grade, speed), here = Math.min(12, Math.floor(speed / 5)), max = Math.max(...SURVEY[grade]);
   return (
     <div className="rank-tool no-print">
       <div>
         <div className="seg" role="radiogroup" aria-label="学年">{(Object.keys(SURVEY) as Grade[]).map((g) => <button key={g} type="button" role="radio" aria-checked={g === grade} onClick={() => setGrade(g)}>{g}</button>)}</div>
-        <p style={{ margin: "18px 0 8px" }}><label htmlFor="speed">1分間に打てる量</label></p>
-        <input id="speed" className="field" type="number" inputMode="numeric" min={0} max={999} value={text} onInput={(e) => setText((e.target as HTMLInputElement).value)} />
+        <p style={{ margin: "18px 0 8px" }}><label htmlFor="speed">{fresh ? "いまのテストの結果" : "1分間に打てる量"}</label></p>
+        <input id="speed" className="field" type="number" inputMode="numeric" min={0} max={999} value={text} onInput={(e) => { setText((e.target as HTMLInputElement).value); setFresh(false); }} />
         <div className="seg" role="radiogroup" aria-label="単位" style={{ marginTop: 12 }}><button type="button" role="radio" aria-checked={unit === "chars"} onClick={() => setUnit("chars")}>文字（変換後）</button><button type="button" role="radio" aria-checked={unit === "keys"} onClick={() => setUnit("keys")}>打/分（このサイトの結果）</button></div>
         <output htmlFor="speed" aria-live="polite" style={{ marginTop: 22 }}><span className="soft">{grade}の中で</span><br /><span className="display">上位 約{top < 10 ? top.toFixed(1) : Math.round(top)}%</span></output>
         {unit === "keys" && <p className="cite">このサイトの文章では、1文字がおよそ{STROKES}打鍵です（約{speed.toFixed(0)}字に換算）。調査とちがって漢字変換の時間を含まないため、少し高めに出ます。</p>}

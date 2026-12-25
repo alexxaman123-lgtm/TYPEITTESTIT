@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../../audio/engine";
 import type { Board } from "../../chrome/board";
-import { Print } from "../../chrome/keys";
+import { Print, type Variant } from "../../chrome/keys";
 import type { PracticeUi } from "../../i18n/pages/practice";
 import type { Locale } from "../../lib/i18n";
 import type { Course, Lesson, Word } from "../../practice/course";
@@ -11,7 +11,7 @@ import { reducedMotion } from "../../scene/ticker";
 import Climb from "./Climb";
 import KeyMap from "./KeyMap";
 
-interface Props { locale: Locale; t: PracticeUi; lessons: Lesson[]; /** The first round, so there is something to read before any script has run. */ first: Word[]; test: { href: string; label: string } }
+interface Props { locale: Locale; t: PracticeUi; lessons: Lesson[]; /** The first round, so there is something to read before any script has run. */ first: Word[]; test: { href: string; label: string }; /** Learn another keyboard than the usual one. */ variant?: Variant }
 
 const STORE = "goattype:course:v1";
 const read = (locale: string): number[] => { try { const all = JSON.parse(localStorage.getItem(STORE) ?? "{}") as Record<string, unknown>, mine = all[locale]; return Array.isArray(mine) ? mine.map((n) => (typeof n === "number" ? Math.max(0, Math.min(3, n)) : 0)) : []; } catch { return []; } };
@@ -28,9 +28,9 @@ function Line({ word, at, run, index }: { word: Word; at: number; run: Run; inde
 
 interface View { run: Run; n: number; done: boolean; /** When the last key was pressed. */ at: number }
 
-export default function Practice({ locale, t, lessons: known, first, test }: Props) {
-  const [view, setView] = useState<View>(() => ({ run: new Run(first, new Print(locale)), n: 0, done: false, at: 0 })), [course, setCourse] = useState<Course | null>(null), [stars, setStars] = useState<number[]>([]), [flat, setFlat] = useState(false), [touch, setTouch] = useState(false);
-  const live = useRef(view), book = useRef<Course | null>(null), stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), board = useRef<Board | null>(null), turn = useRef(0), rest = useRef(0), lessons = course?.lessons ?? known;
+export default function Practice({ locale, t, lessons: known, first, test, variant }: Props) {
+  const [view, setView] = useState<View>(() => ({ run: new Run(first, new Print(locale, variant)), n: 0, done: false, at: 0 })), [course, setCourse] = useState<Course | null>(null), [stars, setStars] = useState<number[]>([]), [flat, setFlat] = useState(false), [touch, setTouch] = useState(false);
+  const live = useRef(view), book = useRef<Course | null>(null), stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), board = useRef<Board | null>(null), turn = useRef(0), rest = useRef(0), lessons = course?.lessons ?? known, slot = variant ? `${locale}-${variant}` : locale;
   const names = useMemo(() => lessons.map((l, i) => `${t.lesson.replace("{n}", String(i + 1))}: ${l.id === "accents" || l.id === "sentences" || l.id === "numbers" ? t.names[l.id] : l.letters.map((c) => show(c, locale)).join(" ")}`), [lessons, t, locale]);
 
   /** Shows a new state and points the hands at the next key. */
@@ -40,21 +40,21 @@ export default function Practice({ locale, t, lessons: known, first, test }: Pro
   const pick = useCallback((n: number) => { open(n); sounds.unlock(); const top = stage.current!.getBoundingClientRect().top; if (Math.abs(top - 84) > 60) window.scrollTo({ top: window.scrollY + top - 84, behavior: reducedMotion() ? "instant" : "smooth" }); }, [open]);
 
   useEffect(() => {
-    let gone = false; const mine = read(locale), solid = window.matchMedia("(any-pointer: fine)").matches && window.innerWidth >= 760;
+    let gone = false; const mine = read(slot), solid = window.matchMedia("(any-pointer: fine)").matches && window.innerWidth >= 760;
     setStars(mine); setTouch(window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches); setFlat(!solid);
-    void realPrint(locale).then((real) => openCourse(locale, real)).then((c) => {
+    void (variant ? Promise.resolve(new Print(locale, variant)) : realPrint(locale)).then((real) => openCourse(locale, real)).then((c) => {
       if (gone) return; book.current = c; setCourse(c); const { run } = live.current; if (run.hits || run.slips) return;
       // Carry on where you left off, unless someone is already typing.
       const next = Math.min(c.lessons.length - 1, mine.reduce((a, s, i) => (s ? i + 1 : a), 0)); if (next) open(next); else put({ run: new Run(c.round(0), c.print) });
     }).catch(() => undefined);
-    if (solid) void import("../../chrome/board").then(({ Board }) => Board.create(canvas.current!, { hands: true, locale })).then((b) => { if (gone) { b?.destroy(); return; } if (!b) { setFlat(true); return; } board.current = b; put({}); }).catch(() => setFlat(true));
+    if (solid) void import("../../chrome/board").then(({ Board }) => Board.create(canvas.current!, { hands: true, locale, print: variant ? new Print(locale, variant) : undefined })).then((b) => { if (gone) { b?.destroy(); return; } if (!b) { setFlat(true); return; } board.current = b; put({}); }).catch(() => setFlat(true));
     return () => { gone = true; quiet(); board.current?.destroy(); board.current = null; };
-  }, [locale, open, put, quiet]);
+  }, [locale, slot, variant, open, put, quiet]);
 
   useEffect(() => {
     const finish = () => {
       const { run, n } = live.current, got = run.stars; quiet(); put({ done: true }); sounds.finish(got - 1);
-      setStars((old) => { const next = Array.from({ length: Math.max(old.length, n + 1) }, (_, i) => old[i] ?? 0); next[n] = Math.max(next[n], got); write(locale, next); return next; });
+      setStars((old) => { const next = Array.from({ length: Math.max(old.length, n + 1) }, (_, i) => old[i] ?? 0); next[n] = Math.max(next[n], got); write(slot, next); return next; });
     };
     const onDown = (e: KeyboardEvent) => {
       const graph = e.getModifierState("AltGraph") || (e.altKey && !e.ctrlKey && e.key.length === 1 && e.key.charCodeAt(0) > 126), el = document.activeElement as HTMLElement | null;
@@ -74,7 +74,7 @@ export default function Practice({ locale, t, lessons: known, first, test }: Pro
     const onUp = (e: KeyboardEvent) => board.current?.release(e.code), onBlur = () => board.current?.releaseAll();
     window.addEventListener("keydown", onDown); window.addEventListener("keyup", onUp); window.addEventListener("blur", onBlur);
     return () => { window.removeEventListener("keydown", onDown); window.removeEventListener("keyup", onUp); window.removeEventListener("blur", onBlur); };
-  }, [locale, open, put, quiet]);
+  }, [slot, open, put, quiet]);
 
   const { run: r, n, done } = view, lesson = lessons[n], keys = r.keys, next = r.next, climbed = stars.filter(Boolean).length, home = (code: string) => show(r.print.face.get(code) ?? "", locale);
   return (

@@ -41,6 +41,10 @@ const ALT: Partial<Record<Locale, Record<string, string>>> = { pl: { ą: "a", ć
 /** Accent keys that are pressed before the letter: accent, then the key and whether it needs Shift. */
 const DEAD: Partial<Record<Locale, Record<string, [string, boolean]>>> = { es: { "\u0301": ["´", false], "\u0308": ["´", true] }, fr: { "\u0302": ["^", false], "\u0308": ["^", true] }, pt: { "\u0301": ["´", false], "\u0300": ["´", true], "\u0303": ["~", false], "\u0302": ["~", true] }, tr: { "\u0302": ["3", true] } };
 
+/** Other keyboards of the same language. F is the one made for Turkish; schools and offices in Turkey teach it. */
+export type Variant = "f";
+const VARIANT: Record<Variant, string[]> = { f: ["+1234567890/-", "fgğıodrnhpqwx", "uieaütkmlyş", "jövcçzsb.,"] };
+
 export interface Stroke { code: string; shift: boolean; alt: boolean }
 
 export class Print {
@@ -48,7 +52,9 @@ export class Print {
   readonly face = new Map<string, string>();
   private where = new Map<string, string>();
   readonly locale: Locale;
-  constructor(locale: Locale) { this.locale = locale; const rows = PRINT[locale] ?? US; rows.forEach((row, r) => [...row].forEach((c, i) => this.learn(CODES[r][i], c))); }
+  /** Set for a keyboard someone wants to learn, whatever the computer thinks is connected: then only the place of a key counts. */
+  readonly byPlace: boolean;
+  constructor(locale: Locale, variant?: Variant) { this.locale = locale; this.byPlace = !!variant; const rows = variant ? VARIANT[variant] : PRINT[locale] ?? US; rows.forEach((row, r) => [...row].forEach((c, i) => this.learn(CODES[r][i], c))); }
   /** The real keyboard says something else is printed here: believe it. */
   learn(code: string, char: string) { const was = this.face.get(code); if (!code || was === char) return false; if (was && this.where.get(was) === code) this.where.delete(was); this.face.set(code, char); this.where.set(char, code); return true; }
 

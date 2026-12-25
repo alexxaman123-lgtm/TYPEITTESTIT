@@ -1,0 +1,73 @@
+---
+import "../../styles/tools.css";
+import Stage from "../../components/home/Stage.astro";
+import { loadPack } from "../../data/packs/types";
+import { barePack } from "../../engine/plain";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { appNode, faqNode } from "../../seo/site";
+
+/** The practical exam for court clerks: three minutes, ninety correct words. The rules come from the Ministry of Justice's own documents. */
+const path = "/tr/zabit-katipligi-klavye-testi/", title = "Zabıt katipliği klavye testi: 3 dakikada 90 kelime | GOATTYPE", h1 = "Zabıt kâtipliği klavye testi";
+const description = "Zabıt kâtipliği uygulamalı sınavına hazırlan: 3 dakika, küçük harf, noktalama yok. 90 doğru kelime sınırını geçiyor musun, hemen gör. F ve Q klavye, ücretsiz.";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/tr/"], [h1, path]];
+const NOTICE = "https://rayp.adalet.gov.tr/resimler/437/dosya/ilan01-08-20255-06-pm.pdf", RULES = "https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/5092025151355De%C4%9Ferlendirme%20Kriterleri.pdf";
+const words = Object.values(barePack(await loadPack("tr"), "tr").passages).flat(2).join(" ").split(" "), size = words.join("").length / words.length + 1, keys = Math.round((90 * size) / 10) * 10, minute = Math.round(keys / 30) * 10, wpm = Math.round(minute / 5);
+const tr = (v: number) => v.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+const slips: Array<[string, string, string]> = [
+  ["Fazla harf", "adalet → adalett", "1 kelime hatası"], ["Eksik harf", "adalet → adale", "1 kelime hatası"], ["Harflerin yeri değişmiş", "adalet → adalte", "1 kelime hatası"], ["Kelimeyi bölmek", "adalet → ad al et", "1 kelime hatası"],
+  ["Kelimeleri birleştirmek", "adalet bakanlığı → adaletbakanlığı", "1 kelime hatası"], ["Araya fazla boşluk", "adalet   bakanlığı", "1 kelime hatası"], ["Metinde olmayan işaret", "adalet → adalet.", "1 kelime hatası"],
+  ["Süre bitince yarım kalan son kelime", "adalet → ada", "Hata sayılmaz"], ["Atlanan kelime", "", "Hata sayılmaz, ama toplam 22 ve üzeri olursa sınav başarısız"],
+];
+const faq: Array<[string, string]> = [
+  ["Bu, sınavın resmî programı mı?", "Hayır. Bu sayfa bağımsız bir hazırlık aracıdır ve Adalet Bakanlığı ile bir bağı yoktur. Gerçek sınav, Bakanlığın kendi On Parmak Klavye Programı ile yapılır. Süre, 90 kelime sınırı ve küçük harfli, noktalamasız metin aynıdır."],
+  ["F klavye mi, Q klavye mi kullanmalıyım?", `İkisi de olur. 2025 ilanına göre aday F ya da Q klavyeden istediğini seçiyor. Hangisinde daha hızlıysan onunla gir. Sıfırdan başlıyorsan <a href="/tr/f-klavye/">F klavye derslerine</a> ya da <a href="/tr/typing-practice/">Q klavye derslerine</a> bak.`],
+  ["Sınav metinleriyle çalışabilir miyim?", `Evet. İlana göre Bakanlık, metinleri uygulamalı sınavdan en az bir hafta önce internet sitesinde yayımlıyor. Yayımlanan metni kopyala, testin üstündeki “Kendi metnim” seçeneğine yapıştır ve süreyi 3 dakika yap.`],
+  ["90 kelime yazmak yeterli mi?", "Uygulamalı sınavı geçmek için evet. Ama sözlü sınava, geçenler arasından en çok doğru kelime yazanlar çağrılıyor. Bu yüzden 90'ın üzerine çıkmaya çalış."],
+  ["Kelimeler ne kadar uzun?", `Bu sayfadaki metinlerde bir kelime, boşluğuyla birlikte ortalama ${tr(size)} vuruş. Sınav metinlerinde “değerlendirilmesi” gibi uzun kelimeler çok geçerse aynı 90 kelime daha fazla vuruş ister.`],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="tr" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name: h1, description, locale: "tr", features: ["3 dakikalık deneme", "Doğru kelime sayısı", "90 kelime sınırı", "Küçük harfli, noktalamasız metin", "F ve Q klavye"] }), faqNode(path, faq)]} floating>
+  <Stage locale="tr" preset={180} bare h1={h1} lede="Uygulamalı sınavdaki gibi: 3 dakika, küçük harf, noktalama yok. Süre bitince kaç doğru kelime yazdığını aşağıda görürsün. Geçmek için 90 gerekir." />
+  <article class="body"><div class="prose">
+    <div class="clerk"><output class="display" id="clerk-count">90</output><p id="clerk-verdict"><strong>3 dakikada en az 90 doğru kelime.</strong></p><p id="clerk-detail">Testi bitirince sonucun burada, sınavdaki gibi kelimeyle hesaplanır.</p></div>
+
+    <h2>Uygulamalı sınavın kuralları</h2>
+    <ul>
+      <li><strong>Süre 3 dakika.</strong> Bilgisayarda, verilen metinden yanlışsız ve tekrarsız en az doksan kelime yazman gerekir.</li>
+      <li><strong>Vuruş değil, kelime sayılır.</strong> Tutanakta vuruş sayısı da yazar, ama değerlendirmede kelime sayısına bakılır.</li>
+      <li><strong>Metin küçük harfli ve noktalamasızdır.</strong> Kendin noktalama işareti ya da rakam eklersen hata sayılır.</li>
+      <li><strong>F ya da Q klavye:</strong> seçim adayındır.</li>
+      <li><strong>Başarısız sayılan iki durum daha var:</strong> yanlış kelimeler yazdıklarının yüzde yirmi beşini geçerse ya da toplam 22 ve üzeri kelime atlarsan, 90'ı aşsan bile sınav geçersiz olur.</li>
+    </ul>
+    <p class="cite">Kaynak: Adalet Bakanlığı Personel Genel Müdürlüğü, <a href={NOTICE}>2025 sözleşmeli zabıt kâtibi alımı ilanı (PDF)</a> ve <a href={RULES}>uygulamalı sınav değerlendirme kriterleri (PDF)</a>. Aralık 2026'da okundu. Kurallar değişebilir; başvurmadan önce güncel ilana bak.</p>
+
+    <h2>Neler hata sayılıyor?</h2>
+    <div class="scroll-x"><table class="table"><thead><tr><th>Ne oldu</th><th>Örnek</th><th>Sonuç</th></tr></thead><tbody>{slips.map(([what, sample, cost]) => <tr><td>{what}</td><td>{sample}</td><td>{cost}</td></tr>)}</tbody></table></div>
+    <p>Bir kelimede kaç yanlış harf olduğu fark etmez: kelime ya doğrudur ya yanlış. Bu yüzden hatayı aynı kelimedeyken fark edersen düzeltmek kazandırır. Üç kelime sonra fark ettiysen devam et.</p>
+
+    <h2>90 kelime kaç vuruş eder?</h2>
+    <p>Bu sayfadaki metinlerle hesaplarsak yaklaşık {tr(keys)} vuruş, yani dakikada {tr(minute)} vuruş ya da {wpm} WPM. Ortalama bir yazıcı için ulaşılır bir hız: 168 bin kişinin katıldığı bir araştırmada ortalama 52 WPM çıkmıştı. Asıl zor olan, bu hızı heyecanlıyken ve üç dakika boyunca hatasız sürdürmek.</p>
+
+    <h2>Sınava nasıl hazırlanmalı?</h2>
+    <ol>
+      <li><strong>Önce bakmadan yaz.</strong> Gözün klavyeye her indiğinde metindeki yerini kaybedersin, kelime atlamak da buradan çıkar.</li>
+      <li><strong>Hep 3 dakikalık denemeler yap.</strong> Bir dakikadaki hızın seni yanıltır, çoğu kişi ikinci dakikadan sonra yavaşlar.</li>
+      <li><strong>105 kelimeyi hedefle.</strong> Heyecan ve birkaç hata için pay kalır.</li>
+      <li><strong>Hatalı kelime oranını izle.</strong> Yanlışlar yazdıklarının yüzde beşini geçiyorsa hızlanma, yavaşla.</li>
+      <li><strong>Yayımlanan metinleri çalış.</strong> Hukuk dilindeki uzun kelimeler günlük metinlerde pek geçmez, parmakların önceden tanısın.</li>
+    </ol>
+
+    <h2 id="faq">Sınav hakkında sorular</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href="#tester">Denemeye başla</a><a class="key" href="/tr/f-klavye/">F klavye dersleri</a><a class="key" href="/tr/typing-practice/">Q klavye dersleri</a></p>
+  </div></article>
+</SiteLayout>
+<script>
+  import type { TestScore } from "../../engine/session";
+  /** Counts a run the way the exam does: a word is right or wrong, and a half-finished last word is neither. */
+  window.addEventListener("goat:run", (e) => {
+    const { score } = (e as CustomEvent<{ score: TestScore }>).detail, right = score.words.filter((w) => w.typed === w.text).length, wrong = score.words.filter((w) => !w.ok).length, minutes = score.seconds / 60, full = score.planned === 180 && score.complete, count = full ? right : Math.round((right / minutes) * 3), share = wrong / Math.max(1, right + wrong), put = (id: string, text: string) => { document.getElementById(id)!.textContent = text; };
+    put("clerk-count", String(count)); document.querySelector("#clerk-verdict strong")!.textContent = share > 0.25 ? "Yanlış kelime oranı yüzde yirmi beşi geçti. Sınavda bu sonuç geçersiz sayılırdı." : count >= 90 ? `Sınırı ${count - 90 ? `${count - 90} kelimeyle ` : ""}geçtin.` : `Sınıra ${90 - count} kelime kaldı.`;
+    put("clerk-detail", full ? `3 dakikada ${right} doğru, ${wrong} yanlış kelime.` : `Bu deneme 3 dakika sürmedi (${right} doğru, ${wrong} yanlış kelime). Yukarıdaki sayı, aynı hızla 3 dakikada yazacağın doğru kelimeleri gösterir.`);
+  });
+</script>

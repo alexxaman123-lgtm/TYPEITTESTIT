@@ -3,7 +3,7 @@ import { LOCALE_META, LOCALES, type Locale } from "../lib/i18n";
 export const SITE = "https://typeittestit.com";
 export const BRAND = "GOATTYPE";
 /** Names people really search for; the Japanese ones come from Search Console. */
-export const BRAND_NAMES = ["GOAT TYPE", "TypeItTestIt", "ゴットタイピング", "タイピングゴット"];
+export const BRAND_NAMES = ["GOAT TYPE", "TypeItTestIt", "タイピングゴット", "ゴットタイピング"];
 
 type Node = Record<string, unknown>;
 const id = (name: string) => `${SITE}/#${name}`;

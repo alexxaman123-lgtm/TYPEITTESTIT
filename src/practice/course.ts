@@ -78,8 +78,9 @@ export class Course {
     if (id === "sentences") { for (const line of pick(this.lines, 8, random)) if (long() < letters * 0.9) out.push(...line); return out; }
     if (id === "numbers") { while (long() < letters * 0.8) out.push({ text: figures(random) }); return out; }
     const words = this.words(n), drills = pick(this.drills(n), words.length < 8 ? 14 : n < 2 ? 6 : Math.min(4, codes.length * 2), random).map((text) => ({ text }));
-    out.push(...drills); let bag: Word[] = [];
-    while (long() < letters) { if (!bag.length) bag = pick(words.length ? words : drills, 60, random); out.push(bag.pop()!); }
+    // A handful of words would come round again and again, so they are mixed with the exercises.
+    const bank = words.length > 5 ? words : [...words, ...drills]; out.push(...drills); let bag: Word[] = [];
+    while (long() < letters) { if (!bag.length) bag = pick(bank, 60, random); out.push(bag.pop()!); }
     // Comma and full stop hang on to words, as they do in life.
     if (id === "bottom") for (const mark of codes.map((c) => this.print.face.get(c)!).filter((c) => /[,.]/.test(c))) for (let i = mark === "," ? 5 : 7; i < out.length; i += 4) if (/\p{L}$/u.test(out[i].text)) out[i] = { ...out[i], text: out[i].text + mark, ...(out[i].guide ? { guide: out[i].guide + mark } : {}) };
     return out;

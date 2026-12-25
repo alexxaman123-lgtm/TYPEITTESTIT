@@ -1,19 +1,40 @@
 ---
-import RankTool from "../../components/ja/RankTool";
-import PageHead from "../../components/page/PageHead.astro";
+import Stage from "../../components/home/Stage.astro";
+import { EXAMS } from "../../components/ja/ExamTool";
+import RankTool, { STROKES, topPercent } from "../../components/ja/RankTool";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { articleNode } from "../../seo/site";
+import { appNode, articleNode, faqNode } from "../../seo/site";
 
-const path = "/ja/typing-speed-average/", title = "タイピング速度の平均｜小中高生の最新データと順位チェック", name = "タイピング速度の平均";
-const description = "1分間に入力できる文字数の平均は、小学5年生23.0字、中学2年生33.2字、高校2年生35.2字（文部科学省の2024年度調査）。自分の速さが上位何％かもその場で調べられます。";
+const path = "/ja/typing-speed-average/", title = "タイピング速度測定｜1分・1秒の平均と目安がわかる【GOATTYPE】", name = "タイピング速度の測定と平均";
+const description = "1分のテストでタイピング速度を無料で測定。打/分・WPMと、上位何％かがわかります。1分間の平均は中学2年生33.2字、高校2年生35.2字（文部科学省の調査）。1秒あたりの打鍵数の目安も。";
 const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
 const REPORT = "https://www.mext.go.jp/content/20261102-mxt_jogai01-000026776_004.pdf";
+const n = (v: number) => v.toLocaleString("ja-JP");
+/** One line per key press a second: what that is in every unit people use, and where it would put you. */
+const steps = [1, 1.5, 2, 3, 4, 5, 6, 8].map((s) => {
+  const chars = (s * 60) / STROKES, ten = chars * 10, grade = EXAMS[0].steps.filter(([, need]) => ten >= need).pop(), top = topPercent("高校2年生", chars);
+  return { s, keys: s * 60, wpm: s * 12, chars: Math.round(chars), top: chars >= 60 ? "上位 約6%以内" : `上位 約${Math.round(top)}%`, grade: grade![0] };
+});
+const mean = 35.2 * STROKES;
+const faq: Array<[string, string]> = [
+  ["1分間に何文字打てれば速いですか？", "高校2年生では、1分間に50字以上打てる人が約12%、60字以上が約6%です（文部科学省、2024年度）。変換したあとの文字数で50字を超えれば、10人に1人の速さだと考えてよいでしょう。"],
+  ["1秒に何打が平均ですか？", `高校2年生の平均35.2字を、このサイトの換算（変換後の1字が約${STROKES}打鍵）で直すと、1分間に約${Math.round(mean)}打、1秒に約${(mean / 60).toFixed(1)}打です。1秒に2打を超えると、同じ学年の上位1割に近づきます。`],
+  ["測るたびに結果が変わるのは、なぜですか？", "文章によって打ちやすさがちがい、手の温まり方や集中でも変わるからです。同じ時間と難易度で3回測って、まんなかの結果を自分の速さと考えてください。"],
+  ["スマートフォンでも測定できますか？", "できます。フリック入力で測ると、かなの文字数で計算します。キーボードの打鍵数とは数え方がちがうので、パソコンの結果とはくらべられません。"],
+  ["仕事で必要な速さは、どのくらいですか？", "決まった基準はなく、会社や仕事によってちがいます。求人に検定の級が書かれているときは、<a href=\"/ja/typing-exam/\">級ごとの合格ライン</a>で必要な文字数を確かめてください。"],
+];
 ---
-<SiteLayout title={title} description={description} path={path} locale="ja" type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: name, description, locale: "ja", published: "2026-12-25", modified: "2026-12-25" })]}>
-  <PageHead title={name} crumbs={crumbs} intro="2026年11月に公表された文部科学省の調査をもとに、小・中・高校生の平均をまとめました。自分が全国でどのあたりか、その場で調べられます。" />
+<SiteLayout title={title} description={description} path={path} locale="ja" type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name, description, locale: "ja", features: ["1分間のタイピング速度を測定", "打/分・WPM・正確率", "学年別の分布で上位何％かを表示"] }), articleNode({ path, title: name, description, locale: "ja", published: "2026-12-25", modified: "2026-12-25" }), faqNode(path, faq)]} floating>
+  <Stage locale="ja" preset={60} h1="タイピング速度測定" lede="1分のテストで、打/分・WPM・正確率を測ります。終わったら下へ進んでください。同じ学年の中で上位何％かがわかります。" />
   <article class="body">
-    <div class="wide"><RankTool client:load /></div>
+    <div class="wide"><h2 class="display rank-title">あなたは上位何％？</h2><RankTool client:load /></div>
     <div class="prose">
+      <h2>1秒・1分の打鍵数でみる目安</h2>
+      <p>「1秒に何打」から、ほかの単位と順位、検定の級に直した表です。</p>
+      <div class="scroll-x"><table class="table"><thead><tr><th>1秒</th><th>1分（打/分）</th><th>WPM</th><th>文字/分</th><th>高校2年生の中で</th><th>検定なら</th></tr></thead><tbody>{steps.map((r) => <tr><td>{r.s}打</td><td>{n(r.keys)}</td><td>{r.wpm}</td><td>約{r.chars}字</td><td>{r.top}</td><td>{r.grade}</td></tr>)}</tbody></table></div>
+      <p class="cite">変換後の1字を約{STROKES}打鍵として計算しました。漢字に変換する時間はふくみません。検定は<a href="/ja/typing-exam/">文章入力スピード認定試験</a>の基準で、10分間同じ速さが続いた場合です。</p>
+      <p>変換もふくめた速さを知りたいときは、<a href="/ja/long-typing/">長文タイピング練習（変換あり）</a>で測ってください。検定と同じ数え方で採点します。</p>
+
       <h2>学年別の平均</h2>
       <p>文部科学省は、全国の小学5年生・中学2年生・高校2年生に同じ文章を3分間入力してもらい、1分間あたりの文字数を調べています。最新の2024年度の結果は次のとおりです。</p>
       <div class="scroll-x"><table class="table"><thead><tr><th>学年</th><th>平均</th><th>まんなか（中央値）</th><th>前回（2021年度）の平均</th></tr></thead><tbody>
@@ -21,8 +42,7 @@ const REPORT = "https://www.mext.go.jp/content/20261102-mxt_jogai01-000026776_00
         <tr><td>中学2年生</td><td>33.2字</td><td>33.0字</td><td>23.0字</td></tr>
         <tr><td>高校2年生</td><td>35.2字</td><td>34.0字</td><td>28.4字</td></tr>
       </tbody></table></div>
-      <p>3年前とくらべると、どの学年も大きく伸びました。とくに中学2年生は、10字以上速くなっています。</p>
-      <p>ここでの「文字」は、漢字に変換したあとの文字数です。キーを押した回数（打鍵数）ではありません。</p>
+      <p>3年前とくらべると、どの学年も大きく伸びました。とくに中学2年生は、10字以上速くなっています。ここでの「文字」は、漢字に変換したあとの文字数です。</p>
 
       <h2>どのくらい打てれば速い？</h2>
       <p>同じ調査の分布から計算すると、次のようになります。</p>
@@ -32,13 +52,11 @@ const REPORT = "https://www.mext.go.jp/content/20261102-mxt_jogai01-000026776_00
         <tr><td>50字以上</td><td>上位 約4%</td><td>上位 約12%</td><td>上位 約12%</td></tr>
         <tr><td>60字以上</td><td>上位 約2%</td><td>上位 約5%</td><td>上位 約6%</td></tr>
       </tbody></table></div>
-
-      <h2>国の目標は、小学生40字・中学生60字</h2>
       <p>文部科学省は、2026年度までに1分間の平均を小学校で40字、中学校で60字に上げる目標を立てています。2024年度の調査で60字以上打てた中学2年生は、約5%でした。目標はかなり高いところにあります。</p>
 
-      <h2>大人の平均は？</h2>
-      <p>日本語については、大人を対象にした公的な調査は見つけられませんでした。「社会人の平均は◯文字」という数字をよく見かけますが、出典が書かれていないものがほとんどです。</p>
-      <p>英語の入力では、16万8千人が参加した研究で、平均は52WPM（1分間に約260打）でした。上位1割は約78WPMを超えています。<a href="https://userinterfaces.aalto.fi/136Mkeystrokes/" hreflang="en">アールト大学の研究ページ（英語）</a></p>
+      <h2>社会人の平均は？</h2>
+      <p>日本語については、大人を対象にした公的な調査は見つけられませんでした。「社会人の平均は◯文字」という数字をよく見かけますが、出典が書かれていないものがほとんどです。いちばん近い公的な数字は、上の高校2年生の平均になります。</p>
+      <p>英語の入力では、16万8千人が参加した研究で、平均は52WPM（1分間に約260打、1秒に約4.3打）でした。上位1割は約78WPMを超えています。<a href="https://userinterfaces.aalto.fi/136Mkeystrokes/" hreflang="en">アールト大学の研究ページ（英語）</a></p>
 
       <h2>「文字/分」「打/分」「WPM」のちがい</h2>
       <ul>
@@ -46,11 +64,14 @@ const REPORT = "https://www.mext.go.jp/content/20261102-mxt_jogai01-000026776_00
         <li><strong>打/分</strong>：キーを押した回数。「今日は晴れ」は5文字ですが、ローマ字では kyouhahare の10打です。</li>
         <li><strong>WPM</strong>：5打を1単語として数えた速さ。打/分を5で割った数です。</li>
       </ul>
-      <p>ゴットタイピングの結果に出るのは、打/分とWPMです。上のチェックでは「打/分」を選ぶと、おおよその文字数に直して順位を計算します。</p>
+      <p>単位を直したいときは<a href="/ja/wpm-calculator/">タイピング速度の計算</a>が使えます。</p>
 
       <h2>平均より速くなるには</h2>
       <p>手元を見ずに打てるようになると、伸び方が変わります。まずは指の置き場所から始めましょう。</p>
-      <p class="cta"><a class="key key-main" href="/ja/">いまの速さを測る</a><a class="key" href="/ja/home-position/">ホームポジション練習</a><a class="key" href="/ja/romaji-table/">ローマ字表</a></p>
+
+      <h2 id="faq">よくある質問</h2>
+      {faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+      <p class="cta"><a class="key key-main" href="/ja/typing-practice/">タイピング練習を始める</a><a class="key" href="/ja/long-typing/">変換ありで測る</a><a class="key" href="/ja/typing-exam/">検定の合格ライン</a></p>
       <p class="cite">出典：文部科学省<a href={REPORT}>「情報活用能力調査（令和6年度実施）」報告書（PDF）</a>。調査対象は小学5年生4,471人、中学2年生4,840人、高校2年生5,000人、時期は2025年1〜2月。分布と順位は、図表2-4-1・2-4-2をもとにGOATTYPEが計算しました。5字きざみのデータなので、順位はおおよその値です。</p>
     </div>
   </article>

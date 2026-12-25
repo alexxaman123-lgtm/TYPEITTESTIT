@@ -1,23 +1,24 @@
 ---
 import PageHead from "../../components/page/PageHead.astro";
+import { PRACTICE } from "../../i18n/pages/practice";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { GUIDE_COPY, GUIDE_SLUG, type GuideLocale } from "../../lib/guideLocales";
 import { withLocalePrefix } from "../../lib/i18n";
 import { GUIDE_LOCALES } from "../../seo/routes";
-import { articleNode } from "../../seo/site";
+import { articleNode, faqNode } from "../../seo/site";
 
 export const getStaticPaths = () => GUIDE_LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
 const { locale } = Astro.props as { locale: GuideLocale };
 const copy = GUIDE_COPY[locale], path = withLocalePrefix(locale, GUIDE_SLUG), home = withLocalePrefix(locale, "/");
 const crumbs: Array<[string, string]> = [["GOATTYPE", home], ...(locale === "ja" ? [["ガイド", "/ja/guide/"] as [string, string]] : []), [copy.crumb, path]];
 ---
-<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={GUIDE_LOCALES} type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: copy.h1, description: copy.description, locale, published: "2026-12-03", modified: "2026-12-25" })]}>
+<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={GUIDE_LOCALES} type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: copy.h1, description: copy.description, locale, published: "2026-12-03", modified: "2026-12-25" }), faqNode(path, copy.faqs)]}>
   <PageHead title={copy.h1} intro={copy.intro} crumbs={crumbs} />
   <article class="body"><div class="prose">
-    {copy.sections.map(([title, paragraphs]) => <><h2>{title}</h2>{paragraphs.map((p) => <p>{p}</p>)}</>)}
+    {copy.sections.map(([title, paragraphs]) => <><h2>{title}</h2>{paragraphs.map((p) => <p set:html={p} />)}</>)}
     {locale !== "ja" && <p class="cite">Dhakal, Feit, Kristensson, Oulasvirta: <a href="https://userinterfaces.aalto.fi/136Mkeystrokes/" hreflang="en">Observations on Typing from 136 Million Keystrokes</a>, CHI 2018.</p>}
     <h2>{copy.faqTitle}</h2>
-    {copy.faqs.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
-    <p class="cta"><a class="key key-main" href={home}>{copy.cta}</a><a class="key" href={withLocalePrefix(locale, "/keyboard-test/")}>{copy.keyboard}</a></p>
+    {copy.faqs.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href={home}>{copy.cta}</a><a class="key" href={withLocalePrefix(locale, "/typing-practice/")}>{PRACTICE[locale].h1}</a><a class="key" href={withLocalePrefix(locale, "/keyboard-test/")}>{copy.keyboard}</a></p>
   </div></article>
 </SiteLayout>

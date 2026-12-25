@@ -74,7 +74,7 @@ const SOURCES = { key: [KEY_VERTEX, KEY_FRAGMENT, ["aEdge", "aRing", "iPlace", "
 const REACH = 8;
 
 interface Wave { x: number; z: number; age: number; power: number }
-export interface BoardOptions { hands?: boolean; locale: Locale; /** Camera height above the desk, 0 flat to 1 from above. */ from?: number; onKey?: (code: string) => void }
+export interface BoardOptions { hands?: boolean; locale: Locale; /** A keyboard to show instead of the usual one of the language. */ print?: Print; /** Camera height above the desk, 0 flat to 1 from above. */ from?: number; onKey?: (code: string) => void }
 
 export class Board {
   private gl: WebGL2RenderingContext;
@@ -104,7 +104,7 @@ export class Board {
   static async create(canvas: HTMLCanvasElement, options: BoardOptions): Promise<Board | null> { const gl = context(canvas); if (!gl) return null; if (options.hands) void loadMesh("/3d/hand.mesh").catch(() => undefined); try { return new Board(canvas, gl, options, await programs(gl, SOURCES)); } catch { return null; } }
 
   private constructor(private canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, private options: BoardOptions, ready: Record<"key" | "plate" | "hand", Program>) {
-    this.gl = gl; this.print = new Print(options.locale); this.paint(); this.build(ready); this.faces(); this.relearn();
+    this.gl = gl; this.print = options.print ?? new Print(options.locale); this.paint(); this.build(ready); this.faces(); this.relearn();
     window.addEventListener("themechange", this.onTheme); window.addEventListener("pointermove", this.onMove, { passive: true });
     if (options.hands) void loadMesh("/3d/hand.mesh").then((m) => {
       if (gl.isContextLost()) return; const vao = gl.createVertexArray()!; gl.bindVertexArray(vao); const put = (i: number, data: BufferSource, n: number, type: number, norm: boolean, whole = false) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(i); if (whole) gl.vertexAttribIPointer(i, n, type, 0, 0); else gl.vertexAttribPointer(i, n, type, norm, 0, 0); };
@@ -120,7 +120,7 @@ export class Board {
   // --- what happens on it -----------------------------------------------------
   speak(locale: Locale) { if (locale === this.print.locale) return; this.print = new Print(locale); this.relearn(); this.faces(); }
   /** Chrome and Edge can say what is printed on the real keyboard. */
-  private relearn() { const print = this.print, kb = (navigator as Navigator & { keyboard?: { getLayoutMap?: () => Promise<Map<string, string>> } }).keyboard; if (["uk", "ko"].includes(print.locale)) return; void kb?.getLayoutMap?.().then((map) => { let news = false; for (const [code, char] of map) if (INDEX.has(code) && char.length === 1) news = print.learn(code, char) || news; if (news && print === this.print) this.faces(); }).catch(() => undefined); }
+  private relearn() { const print = this.print, kb = (navigator as Navigator & { keyboard?: { getLayoutMap?: () => Promise<Map<string, string>> } }).keyboard; if (print.byPlace || ["uk", "ko"].includes(print.locale)) return; void kb?.getLayoutMap?.().then((map) => { let news = false; for (const [code, char] of map) if (INDEX.has(code) && char.length === 1) news = print.learn(code, char) || news; if (news && print === this.print) this.faces(); }).catch(() => undefined); }
 
   press(code: string) {
     const i = INDEX.get(code); if (i === undefined) return; const k = KEYS[i]; this.down.add(i);

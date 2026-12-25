@@ -1,9 +1,12 @@
-export type GuideLocale = "es" | "de" | "pt" | "ja";
+import type { Locale } from "./i18n";
+
+/** Every language but English, which has the blog. */
+export type GuideLocale = Exclude<Locale, "en">;
 export const GUIDE_SLUG = "/typing-test-guide/";
 
 export interface GuideCopy { title: string; description: string; h1: string; intro: string; crumb: string; cta: string; keyboard: string; sections: Array<[string, string[]]>; faqTitle: string; faqs: Array<[string, string]> }
 
-/** What the test measures and how to use it, for languages without a full set of guides. */
+/** What the test measures and how to use it. Texts may contain links. */
 export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
   es: {
     title: "Cómo funciona el test de mecanografía: WPM y precisión", crumb: "Guía",
@@ -14,10 +17,11 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
       ["Qué cuenta como palabra", ["Las palabras reales tienen distinta longitud, así que los tests usan una estándar: cinco caracteres, contando los espacios. Si escribes 250 caracteres correctos en un minuto, son 50 WPM, da igual que fueran cincuenta palabras cortas o treinta largas."]],
       ["WPM y velocidad bruta", ["La velocidad bruta incluye todo lo que escribes, errores incluidos. Las WPM solo cuentan las palabras que están bien de principio a fin. Es la misma regla que usa Monkeytype.", "Un ejemplo: escribes 300 caracteres en un minuto y dejas un error en cuatro palabras de cinco letras. La velocidad bruta es de 60 WPM. Esas palabras y sus espacios suman 24 caracteres que no cuentan, así que tu resultado es de unas 55 WPM."]],
       ["Qué velocidad es buena", ["En un estudio con 168.000 personas, la media fue de 52 WPM y una de cada diez superaba las 78 WPM. Para trabajar con comodidad importa más mantener la precisión por encima del 95 % que ganar las últimas cinco WPM."]],
+      ["Con acentos o sin ellos", ["En español, una vocal con tilde cuesta dos pulsaciones: primero la tilde, luego la letra. La ñ tiene su propia tecla y cuesta una sola. El test cuenta letras, no teclas, así que con muchas tildes el resultado baja un poco.", "Si usas un teclado extranjero, o tu prueba se hace sin acentos, marca «Sin acentos» en los ajustes del test. Las palabras son las mismas, sin las tildes."]],
       ["Qué duración elegir", ["Un minuto es lo habitual y lo mejor para comparar. Quince o treinta segundos muestran tu velocidad máxima. Con tres o cinco minutos sabrás si puedes mantenerla, que es lo que más se parece a trabajar de verdad."]],
       ["Cómo mejorar", ["Busca la velocidad a la que casi no fallas y quédate ahí unos días. Mira la pantalla, no las manos. Y después de cada test, practica las teclas que aparecen en «Teclas para practicar»: suelen ser pocas y siempre las mismas."]],
     ],
-    faqTitle: "Preguntas", faqs: [["¿Conviene corregir los errores?", "Si lo notas en la misma palabra, sí: dos o tres pulsaciones salvan la palabra entera. Si lo notas cinco palabras después, sigue adelante."], ["¿Cuántas WPM piden en una oferta de trabajo?", "Depende del puesto. Para tareas de oficina suele bastar con 35 o 45; para introducir datos piden más. Manda siempre lo que diga la oferta."]],
+    faqTitle: "Preguntas", faqs: [["¿Conviene corregir los errores?", "Si lo notas en la misma palabra, sí: dos o tres pulsaciones salvan la palabra entera. Si lo notas cinco palabras después, sigue adelante."], ["¿Cuántas WPM piden en una oferta de trabajo?", "Depende del puesto. Para tareas de oficina suele bastar con 35 o 45; para introducir datos piden más. Manda siempre lo que diga la oferta."], ["¿Cuántas pulsaciones por minuto son 50 WPM?", "Son 250 pulsaciones por minuto, espacios incluidos. Solo tienes que multiplicar las WPM por cinco. El resultado del test muestra las dos cifras."]],
   },
   de: {
     title: "Schreibtest verstehen: WPM, Brutto und Genauigkeit", crumb: "Ratgeber",
@@ -28,6 +32,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
       ["Was als Wort zählt", ["Echte Wörter sind verschieden lang. Deshalb rechnen Schreibtests mit einem Standardwort aus fünf Zeichen, Leerzeichen inbegriffen. 250 richtige Zeichen in einer Minute sind also 50 WPM, egal ob es fünfzig kurze oder dreißig lange Wörter waren. Im Deutschen, mit seinen langen Wörtern, ist das besonders wichtig."]],
       ["WPM und Brutto", ["Brutto zählt alles, was du tippst, auch die Fehler. WPM zählt nur Wörter, die von vorne bis hinten stimmen. Dieselbe Regel gilt bei Monkeytype.", "Ein Beispiel: Du tippst 300 Zeichen in einer Minute und lässt in vier Wörtern mit je fünf Buchstaben einen Fehler stehen. Brutto sind das 60 WPM. Die vier Wörter samt Leerzeichen, zusammen 24 Zeichen, zählen aber nicht. Es bleiben rund 55 WPM."]],
       ["Welche Geschwindigkeit gut ist", ["In einer Studie mit 168.000 Personen lag der Durchschnitt bei 52 WPM, jede zehnte schaffte mehr als etwa 78. Im Alltag bringt eine Genauigkeit über 95 % mehr als die letzten fünf WPM."]],
+      ["Mit oder ohne Umlaute", ["Ä, Ö, Ü und ß haben auf der deutschen Tastatur eigene Tasten, liegen aber alle beim rechten kleinen Finger. Auf einer ausländischen Tastatur fehlen sie ganz. Dann hilft „Ohne Umlaute und ß“ in den Einstellungen des Tests: Aus „Größe“ wird „Groesse“, alles andere bleibt gleich."]],
       ["Welche Dauer passt", ["Eine Minute ist üblich und am besten vergleichbar. 15 oder 30 Sekunden zeigen dein Spitzentempo. Drei oder fünf Minuten zeigen, ob du es halten kannst, und kommen echter Arbeit am nächsten."]],
       ["So wirst du schneller", ["Finde das Tempo, bei dem du fast keine Fehler machst, und bleib ein paar Tage dabei. Schau auf den Bildschirm, nicht auf die Hände. Und übe nach jedem Test die Tasten, die unter „Tasten zum Üben“ stehen. Meist sind es wenige und immer dieselben."]],
     ],
@@ -42,10 +47,131 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
       ["O que conta como palavra", ["As palavras têm tamanhos diferentes, então os testes usam uma palavra padrão: cinco caracteres, contando os espaços. Digitar 250 caracteres certos em um minuto dá 50 WPM, tanto faz se foram cinquenta palavras curtas ou trinta longas."]],
       ["WPM e velocidade bruta", ["A velocidade bruta inclui tudo o que você digita, até os erros. Os WPM só contam palavras certas do começo ao fim. É a mesma regra do Monkeytype.", "Um exemplo: você digita 300 caracteres em um minuto e deixa um erro em quatro palavras de cinco letras. A velocidade bruta é de 60 WPM. Essas palavras e seus espaços somam 24 caracteres que não contam, então seu resultado é de uns 55 WPM."]],
       ["Qual velocidade é boa", ["Em um estudo com 168 mil pessoas, a média foi de 52 WPM, e uma em cada dez passava de cerca de 78. No dia a dia, manter a precisão acima de 95% vale mais do que os últimos cinco WPM."]],
+      ["Com ou sem acentos", ["Em português, á, ã, â e ê custam dois toques: primeiro o acento, depois a letra. Só o ç tem tecla própria. Se você usa um teclado estrangeiro, ou se a sua prova é feita sem acentos, marque “Sem acentos” nos ajustes do teste. As palavras continuam as mesmas, só os sinais somem."]],
       ["Que duração escolher", ["Um minuto é o padrão e o melhor para comparar. Quinze ou trinta segundos mostram sua velocidade máxima. Três ou cinco minutos mostram se você consegue mantê-la, o que mais se parece com trabalho de verdade."]],
       ["Como melhorar", ["Encontre a velocidade em que você quase não erra e fique nela por alguns dias. Olhe para a tela, não para as mãos. E, depois de cada teste, treine as teclas da lista “Teclas para treinar”: costumam ser poucas e sempre as mesmas."]],
     ],
-    faqTitle: "Perguntas", faqs: [["Vale a pena corrigir os erros?", "Se você perceber na mesma palavra, sim: dois ou três toques salvam a palavra inteira. Se perceber cinco palavras depois, siga em frente."], ["Serve como simulador para concurso?", "Serve para treinar. Escolha “Meu texto”, cole um texto do mesmo tipo da prova e use a duração indicada no edital."]],
+    faqTitle: "Perguntas", faqs: [["Vale a pena corrigir os erros?", "Se você perceber na mesma palavra, sim: dois ou três toques salvam a palavra inteira. Se perceber cinco palavras depois, siga em frente."], ["Serve como simulador para concurso?", "Serve para treinar. Escolha “Meu texto”, cole um texto do mesmo tipo da prova e use a duração indicada no edital."], ["Quantos toques por minuto são 40 WPM?", "São 200 toques por minuto, contando os espaços. Basta multiplicar os WPM por cinco. O resultado do teste mostra os dois números."]],
+  },
+  fr: {
+    title: "Vitesse de frappe : moyenne, calcul et progrès", crumb: "Guide",
+    description: "Comment se calcule la vitesse de frappe, quelle est la moyenne en mots et en caractères par minute, et comment l'améliorer en dix minutes par jour.",
+    h1: "Comprendre votre vitesse de frappe", intro: "Un test de frappe donne un chiffre, mais ce chiffre obéit à des règles. Voici lesquelles, quel résultat est bon et comment faire mieux.",
+    cta: "Faire le test", keyboard: "Tester mon clavier",
+    sections: [
+      ["Ce qui compte comme un mot", ["Les mots n'ont pas tous la même longueur. Les tests utilisent donc un mot standard de cinq caractères, espaces compris. Taper 250 caractères justes en une minute donne 50 WPM, que ce soient cinquante mots courts ou trente longs. Pour obtenir des caractères par minute, multipliez les WPM par cinq."]],
+      ["WPM et vitesse brute", ["La vitesse brute inclut tout ce que vous tapez, fautes comprises. Les WPM ne comptent que les mots justes du début à la fin. C'est aussi la règle de Monkeytype.", "Un exemple : vous tapez 300 caractères en une minute et laissez une faute dans quatre mots de cinq lettres. La vitesse brute est de 60 WPM. Ces quatre mots et leurs espaces font 24 caractères qui ne comptent pas. Il reste environ 55 WPM."]],
+      ["Quelle est la vitesse moyenne ?", ["Dans une étude portant sur 168 000 personnes, la moyenne était de 52 WPM, soit 260 caractères par minute. Une personne sur dix dépassait environ 78 WPM. Au quotidien, garder une précision supérieure à 95 % compte plus que gagner les cinq derniers WPM."]],
+      ["Avec ou sans accents ?", ["En français, les accents coûtent du temps. Sur un clavier AZERTY, é, è, ç et à ont leur propre touche, mais tout en haut, sur la rangée des chiffres. L'accent circonflexe et le tréma demandent deux frappes : le signe, puis la lettre.", "Si vous tapez sur un clavier étranger, ou si votre épreuve se passe sans accents, cochez « Sans accents » dans les réglages du test. Les mots restent les mêmes, sans leurs signes."]],
+      ["Quelle durée choisir ?", ["Une minute est la référence, idéale pour comparer. Quinze ou trente secondes montrent votre vitesse de pointe. Trois ou cinq minutes montrent si vous pouvez la tenir, ce qui ressemble le plus à un vrai travail."]],
+      ["Comment progresser", ["Trouvez la vitesse à laquelle vous ne faites presque pas de fautes et gardez-la quelques jours. Regardez l'écran, pas vos mains. Après chaque test, travaillez les touches de la liste « Touches à travailler » : elles sont souvent peu nombreuses, et toujours les mêmes."]],
+    ],
+    faqTitle: "Questions", faqs: [["Faut-il corriger ses fautes ?", "Si vous les voyez dans le mot en cours, oui : deux ou trois frappes sauvent le mot entier. Cinq mots plus loin, continuez."], ["Combien de WPM demande une offre d'emploi ?", "Cela dépend du poste, et beaucoup d'annonces ne donnent aucun chiffre. Si l'annonce parle de caractères ou de frappes par minute, divisez par cinq pour comparer avec votre résultat en WPM."]],
+  },
+  it: {
+    title: "Velocità di scrittura: come si calcola e qual è la media", crumb: "Guida",
+    description: "Come si calcola la velocità di scrittura alla tastiera, qual è la media in WPM e in battute al minuto e come migliorarla con dieci minuti al giorno.",
+    h1: "Capire la tua velocità di scrittura", intro: "Un test di digitazione ti dà un numero, ma dietro quel numero ci sono delle regole. Ecco quali sono, quale risultato è buono e come migliorarlo.",
+    cta: "Fai il test", keyboard: "Prova la tastiera",
+    sections: [
+      ["Che cosa conta come parola", ["Le parole non sono tutte lunghe uguali. Per questo i test usano una parola standard di cinque caratteri, spazi compresi. Se scrivi 250 caratteri giusti in un minuto fai 50 WPM, che siano cinquanta parole corte o trenta lunghe. Per avere le battute al minuto, moltiplica i WPM per cinque."]],
+      ["WPM e velocità lorda", ["La velocità lorda comprende tutto quello che scrivi, errori inclusi. I WPM contano solo le parole giuste dall'inizio alla fine. È la stessa regola di Monkeytype.", "Un esempio: scrivi 300 caratteri in un minuto e lasci un errore in quattro parole di cinque lettere. La velocità lorda è di 60 WPM. Quelle quattro parole con i loro spazi fanno 24 caratteri che non contano. Restano circa 55 WPM."]],
+      ["Qual è la velocità media", ["In uno studio su 168.000 persone la media era di 52 WPM, cioè 260 battute al minuto. Una persona su dieci superava circa 78 WPM. Ogni giorno conta di più restare sopra il 95% di precisione che guadagnare gli ultimi cinque WPM."]],
+      ["Con o senza accenti", ["Sulla tastiera italiana à, è, ì, ò e ù hanno un tasto proprio, tutti vicino al mignolo destro. Su una tastiera straniera quei tasti non ci sono, e ogni «perché» diventa una piccola caccia. In quel caso attiva «Senza accenti» nelle impostazioni del test: le parole restano le stesse, senza segni."]],
+      ["Quale durata scegliere", ["Un minuto è lo standard e la durata migliore per i confronti. Quindici o trenta secondi mostrano la velocità massima. Tre o cinque minuti mostrano se riesci a mantenerla, ed è la prova più simile al lavoro vero."]],
+      ["Come migliorare", ["Trova la velocità a cui non sbagli quasi mai e restaci per qualche giorno. Guarda lo schermo, non le mani. E dopo ogni test allena i tasti dell'elenco «Tasti da allenare»: di solito sono pochi, e sempre gli stessi."]],
+    ],
+    faqTitle: "Domande", faqs: [["Conviene correggere gli errori?", "Se li noti nella stessa parola, sì: due o tre tasti salvano la parola intera. Se te ne accorgi cinque parole dopo, vai avanti."], ["Quante battute al minuto sono 40 WPM?", "Sono 200 battute al minuto, spazi compresi. Alcuni bandi parlano di battute nette: in quel caso gli errori vengono tolti dal totale, quindi leggi bene come."]],
+  },
+  pl: {
+    title: "Szybkość pisania na klawiaturze: średnia i jak ją liczyć", crumb: "Poradnik",
+    description: "Jak liczy się szybkość pisania na klawiaturze, jaka jest średnia w WPM i znakach na minutę oraz jak ją poprawić, ćwicząc dziesięć minut dziennie.",
+    h1: "Szybkość pisania bez tajemnic", intro: "Test pisania daje jedną liczbę, ale stoją za nią zasady. Zobacz, jakie to zasady, jaki wynik jest dobry i jak go poprawić.",
+    cta: "Zrób test", keyboard: "Sprawdź klawiaturę",
+    sections: [
+      ["Co liczy się jako słowo", ["Słowa mają różną długość, dlatego testy używają słowa umownego: pięciu znaków razem ze spacjami. Jeśli w minutę wpiszesz 250 poprawnych znaków, masz 50 WPM. Nieważne, czy było to pięćdziesiąt krótkich słów, czy trzydzieści długich. Znaki na minutę dostaniesz, mnożąc WPM przez pięć."]],
+      ["WPM i wynik brutto", ["Brutto obejmuje wszystko, co wpiszesz, także błędy. WPM liczy tylko słowa poprawne od początku do końca. Tak samo liczy Monkeytype.", "Przykład: wpisujesz 300 znaków w minutę i zostawiasz błąd w czterech pięcioliterowych słowach. Brutto to 60 WPM. Te cztery słowa ze spacjami to 24 znaki, które się nie liczą. Zostaje około 55 WPM."]],
+      ["Jaka jest średnia szybkość pisania", ["W badaniu z udziałem 168 tysięcy osób średnia wyniosła 52 WPM, czyli 260 znaków na minutę. Co dziesiąta osoba pisała szybciej niż około 78 WPM. Na co dzień dokładność powyżej 95% daje więcej niż ostatnie pięć WPM."]],
+      ["Z polskimi znakami czy bez", ["Ą, ę, ś i pozostałe polskie litery wpisujesz z prawym Altem, czyli dwoma klawiszami naraz. To dodatkowy ruch, którego w tekście angielskim nie ma. Warto go wyćwiczyć osobno, bo kciuk i palec z drugiej ręki muszą trafić w tej samej chwili.", "Jeśli piszesz na obcej klawiaturze albo używasz tekstów bez ogonków, zaznacz „Bez polskich znaków” w ustawieniach testu. Słowa zostają te same, znikają tylko znaki."]],
+      ["Jaki czas wybrać", ["Minuta to standard i najlepszy czas do porównań. Piętnaście i trzydzieści sekund pokazuje prędkość maksymalną. Trzy i pięć minut pokazuje, czy umiesz ją utrzymać, a to najbardziej przypomina prawdziwą pracę."]],
+      ["Jak pisać szybciej", ["Znajdź tempo, w którym prawie się nie mylisz, i trzymaj się go przez kilka dni. Patrz na ekran, nie na ręce. Po każdym teście poćwicz klawisze z listy „Klawisze do poćwiczenia”. Zwykle jest ich kilka i ciągle te same."]],
+    ],
+    faqTitle: "Pytania", faqs: [["Czy poprawiać błędy?", "Jeśli zauważysz je w tym samym słowie, tak: dwa lub trzy naciśnięcia ratują całe słowo. Jeśli pięć słów później, pisz dalej."], ["Czy test po angielsku wypadnie lepiej?", "Często tak, bo odpadają polskie znaki, a słowa są krótsze. Porównuj więc wyniki w tym samym języku. Język tekstu zmienisz nad testem."]],
+  },
+  tr: {
+    title: "Klavye hızı nasıl hesaplanır? Ortalama ve iyi yazma hızı", crumb: "Rehber",
+    description: "WPM ve dakikada vuruş nasıl hesaplanır, ortalama yazma hızı kaçtır, sınavlarda ne isteniyor ve günde on dakikayla nasıl hızlanırsın?",
+    h1: "Klavye hızı nasıl hesaplanır?", intro: "Yazma testi sana bir sayı verir ama o sayının arkasında kurallar var. Kurallar neler, hangi sonuç iyi ve nasıl yükselir, hepsi burada.",
+    cta: "Teste başla", keyboard: "Klavyemi test et",
+    sections: [
+      ["Bir kelime nasıl sayılıyor", ["Kelimelerin uzunluğu birbirinden farklı. Bu yüzden testler, boşluklar dahil beş karakteri bir kelime sayar. Dakikada 250 doğru karakter yazarsan 50 WPM eder. Dakikadaki vuruş sayısını bulmak için WPM'i beşle çarp.", "Türkçe kelimeler eklerle uzadığı için bu ayrım önemli. Bu sitedeki Türkçe metinlerde bir kelime, boşluğuyla birlikte ortalama 6,8 karakter. Yani 50 WPM, dakikada yaklaşık 37 gerçek Türkçe kelime demek."]],
+      ["WPM ve ham hız", ["Ham hız, hatalar dahil yazdığın her şeyi sayar. WPM yalnızca baştan sona doğru yazılan kelimeleri sayar. Monkeytype da aynı kuralı kullanır.", "Örnek: bir dakikada 300 karakter yazdın ve beş harfli dört kelimede hata bıraktın. Ham hızın 60 WPM. O dört kelime ve boşlukları 24 karakter eder ve sayılmaz. Geriye yaklaşık 55 WPM kalır."]],
+      ["Ortalama yazma hızı kaç", ["168 bin kişiyle yapılan bir araştırmada ortalama 52 WPM, yani dakikada 260 vuruş çıktı. Her on kişiden biri yaklaşık 78 WPM'den hızlıydı. Günlük işlerde doğruluğu %95'in üzerinde tutmak, son beş WPM'den daha çok işe yarar."]],
+      ["Sınavlarda hız nasıl ölçülüyor", ["Her sınavın kendi hesabı var. Adalet Bakanlığı'nın zabıt kâtipliği sınavında vuruş değil, kelime sayılır: üç dakikada en az 90 doğru kelime. Aynı kurallarla denemek için <a href=\"/tr/zabit-katipligi-klavye-testi/\">zabıt kâtipliği klavye testi</a> hazır."]],
+      ["Q klavye mi, F klavye mi", ["Q daha yaygın, F ise Türkçe için tasarlandı: sesli harfler sol elin, sık kullanılan sessizler sağ elin altında. İkisiyle de hızlı yazılır. Sıfırdan başlıyorsan <a href=\"/tr/f-klavye/\">F klavye derslerine</a> bir göz at, orada iki klavyeyi rakamlarla karşılaştırdık."]],
+      ["Nasıl hızlanırsın", ["Neredeyse hiç hata yapmadığın hızı bul ve birkaç gün orada kal. Ellerine değil ekrana bak. Her testten sonra “Çalışılacak tuşlar” listesindeki tuşları çalış. Genelde birkaç tanedir ve hep aynılarıdır."]],
+    ],
+    faqTitle: "Sorular", faqs: [["Hataları düzeltmeli miyim?", "Aynı kelimedeyken fark edersen evet: iki üç tuş bütün kelimeyi kurtarır. Beş kelime sonra fark ettiysen devam et."], ["Dakikada 200 vuruş kaç WPM eder?", "40 WPM. Vuruş sayısını beşe bölmen yeterli."]],
+  },
+  uk: {
+    title: "Швидкість друку: середня, добра і як її рахують", crumb: "Посібник",
+    description: "Як рахують швидкість друку, яка вона в середньому у WPM і знаках за хвилину, який результат добрий і як друкувати швидше, займаючись по десять хвилин на день.",
+    h1: "Як зрозуміти свою швидкість друку", intro: "Тест друку дає одне число, але за ним стоять правила. Тут написано, які саме, який результат добрий і як його поліпшити.",
+    cta: "Пройти тест", keyboard: "Перевірити клавіатуру",
+    sections: [
+      ["Що вважається словом", ["Слова бувають різної довжини, тому тести рахують умовне слово з п'яти символів разом із пробілами. Якщо за хвилину ви набрали 250 правильних символів, це 50 WPM, байдуже, чи було то п'ятдесят коротких слів, чи тридцять довгих. Щоб дізнатися знаки за хвилину, помножте WPM на п'ять."]],
+      ["WPM і брутто", ["Брутто враховує все, що ви набрали, разом із помилками. WPM рахує лише слова, правильні від початку до кінця. Так само рахує Monkeytype.", "Приклад: ви набрали 300 символів за хвилину й залишили помилку в чотирьох словах по п'ять літер. Брутто становить 60 WPM. Ці чотири слова з пробілами дають 24 символи, які не враховуються. Лишається приблизно 55 WPM."]],
+      ["Яка швидкість друку середня", ["У дослідженні за участю 168 тисяч людей середній результат становив 52 WPM, тобто 260 знаків за хвилину. Кожен десятий друкував швидше ніж приблизно 78 WPM. Щодня корисніше тримати точність понад 95%, ніж виборювати останні п'ять WPM."]],
+      ["Українська розкладка", ["На українській розкладці більше літер, ніж на латинській, тому мізинець правої руки працює за двох: на ньому Х, Ї, Ж, Є. Ґ зазвичай набирають правим Alt і Г. Якщо ви саме переходите з іншої розкладки, спершу тренуйте ці клавіші окремо, а вже потім цілі тексти."]],
+      ["Яку тривалість вибрати", ["Одна хвилина є звичним стандартом і найкраще підходить для порівняння. П'ятнадцять і тридцять секунд показують максимальну швидкість. Три і п'ять хвилин показують, чи можете ви її втримати, а це найбільше схоже на справжню роботу."]],
+      ["Як друкувати швидше", ["Знайдіть темп, у якому майже не помиляєтеся, і тримайтеся його кілька днів. Дивіться на екран, а не на руки. Після кожного тесту потренуйте клавіші зі списку «Клавіші для тренування». Зазвичай їх небагато, і щоразу ті самі."]],
+    ],
+    faqTitle: "Запитання", faqs: [["Чи варто виправляти помилки?", "Якщо помітили в тому самому слові, так: два-три натискання рятують ціле слово. Якщо через п'ять слів, друкуйте далі."], ["Скільки знаків за хвилину дає 40 WPM?", "200 знаків за хвилину разом із пробілами."]],
+  },
+  id: {
+    title: "Kecepatan mengetik: rata-rata dan cara menghitungnya", crumb: "Panduan",
+    description: "Cara menghitung kecepatan mengetik, berapa rata-ratanya dalam WPM dan ketukan per menit, serta cara meningkatkannya dengan latihan sepuluh menit sehari.",
+    h1: "Memahami kecepatan mengetik Anda", intro: "Tes mengetik memberi satu angka, tetapi ada aturan di baliknya. Di sini Anda melihat aturannya, hasil seperti apa yang bagus, dan cara menaikkannya.",
+    cta: "Mulai tes", keyboard: "Uji keyboard saya",
+    sections: [
+      ["Apa yang dihitung sebagai kata", ["Panjang kata berbeda-beda, jadi tes memakai kata standar: lima karakter, termasuk spasi. Mengetik 250 karakter yang benar dalam satu menit berarti 50 WPM, entah itu lima puluh kata pendek atau tiga puluh kata panjang. Untuk mendapat ketukan per menit, kalikan WPM dengan lima."]],
+      ["WPM dan kecepatan kotor", ["Kecepatan kotor menghitung semua yang Anda ketik, termasuk yang salah. WPM hanya menghitung kata yang benar dari awal sampai akhir. Monkeytype memakai aturan yang sama.", "Contoh: Anda mengetik 300 karakter dalam satu menit dan meninggalkan kesalahan di empat kata yang masing-masing lima huruf. Kecepatan kotornya 60 WPM. Keempat kata itu beserta spasinya berjumlah 24 karakter dan tidak dihitung. Sisanya sekitar 55 WPM."]],
+      ["Berapa rata-rata kecepatan mengetik", ["Dalam penelitian terhadap 168.000 orang, rata-ratanya 52 WPM atau 260 ketukan per menit. Satu dari sepuluh orang mengetik lebih cepat dari sekitar 78 WPM. Untuk pekerjaan sehari-hari, akurasi di atas 95% lebih berguna daripada lima WPM terakhir."]],
+      ["Di ponsel atau di keyboard", ["Tes ini juga berjalan di ponsel. Hasilnya sebaiknya tidak dibandingkan dengan keyboard komputer, karena di ponsel Anda biasanya mengetik dengan dua ibu jari. Bandingkan ponsel dengan ponsel dan keyboard dengan keyboard."]],
+      ["Durasi mana yang dipilih", ["Satu menit adalah standar dan paling cocok untuk membandingkan. Lima belas atau tiga puluh detik menunjukkan kecepatan puncak. Tiga atau lima menit menunjukkan apakah Anda bisa mempertahankannya, dan itu paling mirip dengan pekerjaan sungguhan."]],
+      ["Cara mengetik lebih cepat", ["Temukan kecepatan yang hampir tanpa kesalahan dan bertahanlah di situ beberapa hari. Lihat layar, bukan tangan. Setelah setiap tes, latih tombol di daftar “Tombol yang perlu dilatih”. Biasanya hanya beberapa, dan selalu yang itu-itu saja."]],
+    ],
+    faqTitle: "Pertanyaan", faqs: [["Apakah kesalahan perlu diperbaiki?", "Jika terlihat di kata yang sama, ya: dua atau tiga ketukan menyelamatkan seluruh kata. Jika baru terlihat lima kata kemudian, lanjutkan saja."], ["Berapa ketukan per menit dari 40 WPM?", "200 ketukan per menit, termasuk spasi."]],
+  },
+  zh: {
+    title: "打字速度怎么算？平均水平和提速方法", crumb: "指南",
+    description: "每分钟字数和 WPM 是怎么算出来的，平均打字速度是多少，多快才算快，以及每天练习十分钟怎样提高打字速度。",
+    h1: "打字速度怎么算", intro: "打字测试给出的数字背后有一套规则。这里说明规则是什么、什么样的成绩算好，以及怎样提高。",
+    cta: "开始测试", keyboard: "键盘测试",
+    sections: [
+      ["每分钟字数和 WPM", ["中文通常看每分钟字数（字/分），也就是一分钟里正确输入了多少个汉字和标点。WPM 是英文的单位：每五个字符（含空格）算一个单词。一分钟正确输入 250 个英文字符，就是 50 WPM。", "两个数字不能直接比较。同一个人打中文和打英文，用到的按键和选词方式都不一样。比较成绩时，要用同一种语言、同一个时长。"]],
+      ["净速度和毛速度", ["毛速度把打错的也算进去。净速度只算从头到尾都正确的词。两者相差很大，说明拖慢你的是错误，而不是手指。"]],
+      ["平均打字速度是多少", ["一项有 16.8 万人参加的英文打字研究显示，平均速度为 52 WPM，大约十分之一的人超过 78 WPM。中文方面，我们没有找到同样规模的公开数据，网上流传的“平均每分钟多少字”大多没有注明出处。与其和别人比，不如每周用同样的设置测一次，看自己的变化。"]],
+      ["拼音输入怎样更快", ["按词组或短句输入，再一次选定，比一个字一个字地选要快，因为输入法能根据前后文猜出你要的字。选词用数字键或空格键，手不要离开键盘去拿鼠标。经常打错的读音，停下来确认一次，比每次都改要省时间。"]],
+      ["测试多长时间合适", ["一分钟是通用标准，最适合比较。15 秒和 30 秒看最高速度。3 分钟和 5 分钟看能否保持，也最接近实际工作。"]],
+      ["怎样提高", ["先找到几乎不出错的速度，保持几天，再慢慢加快。眼睛看屏幕，不看手。每次测试后，练一练“需要练习的键”里列出的键，通常只有几个，而且总是那几个。"]],
+    ],
+    faqTitle: "常见问题", faqs: [["打错了要不要改？", "在同一个词里发现，就改，几下按键能保住整个词。过了好几个词才发现，就继续往下打。"], ["可以测英文打字速度吗？", "可以。在测试上方把语言换成 English 就行，共有 13 种语言可选。"]],
+  },
+  ko: {
+    title: "타자 속도 계산법: 분당 타수, WPM, 평균", crumb: "가이드",
+    description: "분당 타수와 WPM은 어떻게 계산할까요? 한글 타수 세는 법, 평균 타자 속도, 하루 10분으로 빨라지는 연습 방법까지 예를 들어 설명합니다.",
+    h1: "타자 속도는 어떻게 계산할까요?", intro: "타자 테스트가 보여 주는 숫자에는 규칙이 있습니다. 어떤 규칙인지, 어느 정도면 빠른 편인지, 어떻게 올릴 수 있는지 정리했습니다.",
+    cta: "테스트 시작", keyboard: "키보드 테스트",
+    sections: [
+      ["한글 타수 세는 법", ["분당 타수는 1분 동안 정확하게 누른 자판의 수입니다. 한글은 자모 하나를 한 타로 셉니다. ‘한글’은 ㅎ, ㅏ, ㄴ, ㄱ, ㅡ, ㄹ이므로 6타입니다. ‘과’처럼 모음을 두 번 눌러야 하는 글자는 3타, ‘값’처럼 겹받침이 있는 글자는 4타가 됩니다. Shift를 함께 누르는 쌍자음은 한 타로 셉니다."]],
+      ["WPM과의 차이", ["WPM은 영어권에서 쓰는 단위로, 다섯 글자를 한 단어로 봅니다. 1분에 250타를 정확하게 치면 50 WPM입니다. 분당 타수를 5로 나누면 거의 같은 값이 나오지만, WPM은 오타가 남은 단어를 빼고 계산하기 때문에 조금 낮게 나옵니다."]],
+      ["평균 타자 속도는 얼마일까", ["16만 8천 명이 참여한 영문 타자 연구에서 평균은 52 WPM, 곧 분당 260타였습니다. 열 명 중 한 명은 약 78 WPM보다 빨랐습니다. 한글에 대해서는 이만한 규모의 공개된 조사를 찾지 못했습니다. ‘한글 평균 몇 타’라는 숫자는 출처가 없는 경우가 많으니 참고만 하세요."]],
+      ["빠른 것보다 정확한 것", ["정확도가 95%보다 낮으면 고치는 데 드는 시간이 더 큽니다. 오타 하나를 고치려면 지우고 다시 치느라 적어도 두세 타가 더 필요합니다. 먼저 거의 틀리지 않는 속도를 찾고, 거기서 조금씩 올리세요."]],
+      ["테스트 시간 고르기", ["기록을 비교하려면 1분이 표준입니다. 15초와 30초는 최고 속도를, 3분과 5분은 그 속도를 유지할 수 있는지를 보여 줍니다. 실제 업무에 가장 가까운 것은 3분이나 5분입니다."]],
+      ["빨라지는 연습 방법", ["손이 아니라 화면을 보세요. 테스트가 끝나면 ‘연습할 키’에 나온 자판을 따로 연습하세요. 대개 몇 개뿐이고 늘 같은 자판입니다. 하루 10분이라도 매일 하는 편이 주말에 한 시간 하는 것보다 낫습니다."]],
+    ],
+    faqTitle: "자주 묻는 질문", faqs: [["오타는 고치는 게 좋을까요?", "같은 단어 안에서 알아챘다면 고치세요. 두세 타로 단어 전체를 살릴 수 있습니다. 다섯 단어쯤 지나서 알았다면 그냥 이어서 치세요."], ["영문 타자도 잴 수 있나요?", "네. 테스트 위에서 언어를 English로 바꾸면 됩니다. 모두 13개 언어를 고를 수 있습니다."]],
   },
   ja: {
     title: "タイピングテストの見方｜打/分・WPM・正確率の意味", crumb: "テストの見方",
