@@ -1,0 +1,22 @@
+---
+import { loadPack } from "../../data/packs/types";
+import { parsePhrase, splitClauses } from "../../engine/stream";
+import { soundNames, uiStrings, uiText } from "../../i18n/ui";
+import { THEMES } from "../../lib/themes";
+import { LOCALE_META, LOCALES, tr, withLocalePrefix, type Locale } from "../../lib/i18n";
+import Tester from "../stage/Tester";
+
+/** The first screen: headline, settings and the test itself. */
+interface Props { locale: Locale; h1: string; lede: string; preset?: number }
+const { locale, h1, lede, preset } = Astro.props;
+const pack = await loadPack(locale), first = pack.passages.easy.flat().slice(0, 3).join(" ");
+const initial = locale === "ja" ? first.split(" ").slice(0, 12).map((p) => parsePhrase(p).text) : locale === "zh" ? splitClauses(first) : first.split(" ").slice(0, 16);
+const unit = (seconds: number) => { const minutes = seconds >= 60; return new Intl.NumberFormat(LOCALE_META[locale].bcp47, { style: "unit", unit: minutes ? "minute" : "second", unitDisplay: "short" }).format(minutes ? seconds / 60 : seconds); };
+const durations = [15, 30, 60, 120, 180, 300].map((seconds) => ({ seconds, label: unit(seconds) }));
+const languages = LOCALES.map((code) => ({ code, name: LOCALE_META[code].nativeName }));
+---
+<section class="stage" id="tester" data-stage>
+  <div class="stage-head"><h1 class="display" style={`--len:${[...h1].length}`}>{h1}</h1><p>{lede}</p></div>
+  <Tester client:load locale={locale} t={uiStrings(locale)} soundNames={soundNames(locale)} languages={languages} durations={durations} initial={initial} preset={preset} leaderboardHref={withLocalePrefix(locale, "/leaderboard/")} leaderboardLabel={tr(locale, "nav", "leaderboard")} />
+  <div class="moons" role="group" aria-label={uiText(locale, "themesTitle")}><span aria-hidden="true">{tr(locale, "nav", "theme")}</span>{THEMES.map((t) => <button type="button" data-theme-id={t.id} title={t.name} aria-label={t.name} style={`--sky:${t.swatch[0]};--moon:${t.swatch[1]}`}></button>)}</div>
+</section>

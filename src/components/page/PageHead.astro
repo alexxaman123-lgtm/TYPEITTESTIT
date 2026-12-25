@@ -1,0 +1,15 @@
+---
+/** Title area of every page except the home page: the same night, and the goat runs when you scroll. */
+interface Props { title: string; intro?: string; crumbs?: Array<[string, string]>; meta?: string }
+const { title, intro, crumbs = [], meta } = Astro.props;
+---
+<header class="head">
+  <canvas class="head-scene" data-ridge aria-hidden="true"></canvas>
+  <div class="wrap">
+    {crumbs.length > 1 && <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map(([name, href], i) => (i < crumbs.length - 1 ? <><a href={href}>{name}</a><span aria-hidden="true">/</span></> : <span aria-current="page">{name}</span>))}</nav>}
+    <h1 class="display">{title}</h1>
+    {intro && <p class="head-intro" set:html={intro} />}
+    {meta && <p class="head-meta">{meta}</p>}
+    <slot />
+  </div>
+</header>

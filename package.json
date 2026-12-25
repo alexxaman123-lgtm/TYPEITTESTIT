@@ -5,38 +5,34 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "npm run sitemap",
     "build": "astro build",
     "preview": "astro preview",
-    "sitemap": "node scripts/generate-sitemap.mjs",
+    "test": "node --test tests/*.test.ts",
     "security": "npm audit --audit-level=high",
     "typecheck": "tsc --noEmit",
     "security:static": "node scripts/security-check.mjs",
     "lint": "eslint ."
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@astrojs/preact": "^6.1.7",
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
     "@supabase/supabase-js": "^2.112.4",
-    "clsx": "2.1.1",
-    "lucide-react": "^1.37.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "react-ga4": "^3.0.1",
-    "tailwind-merge": "3.6.0"
+    "preact": "^11.3.0"
   },
   "devDependencies": {
-    "@astrojs/react": "^6.0.5",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "22.19.17",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "6.1.1",
-    "astro": "^7.2.10",
+    "astro": "7.4.8",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
     "vite": "^8.2.2"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
+
+

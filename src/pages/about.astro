@@ -1,16 +1,4 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Header from "../components/Header";
-import AboutPage from "../components/AboutPage";
-import Footer from "../components/Footer";
-
-const title = "About GOATTYPE | Free Typing Test";
-const description = "Learn about GOATTYPE, a free online typing test for measuring WPM, accuracy, typing progress, and consistent practice across timed sessions.";
+import Page from "../components/page/AboutPage.astro";
 ---
-<SiteLayout title={title} description={description} pageKey="about">
-  <div class="relative min-h-screen">
-    <Header client:load />
-    <main><AboutPage /></main>
-    <Footer />
-  </div>
-</SiteLayout>
+<Page locale="en" />

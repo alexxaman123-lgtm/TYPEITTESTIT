@@ -37,6 +37,10 @@ jobs:
         if: always()
         run: npm run typecheck
 
+      - name: Unit tests
+        if: always()
+        run: npm test
+
       - name: Lint
         if: always()
         # The eslint toolchain is installed with --no-save so package-lock.json

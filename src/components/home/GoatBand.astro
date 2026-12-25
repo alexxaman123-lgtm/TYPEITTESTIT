@@ -1,0 +1,59 @@
+---
+import { uiText } from "../../i18n/ui";
+import type { Locale } from "../../lib/i18n";
+import { skyline } from "../../scene/ridge";
+
+/** The moon comes up over the mountains, and inside it the GOAT is at his desk, typing. */
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const line = uiText(locale, "goatTitle");
+// The same mountains as everywhere else on the site, drawn once at build time.
+const ridge = (seed: number, octaves: number[], sharp: number, height: number) => {
+  const rock = skyline(seed, octaves, sharp), points = Array.from({ length: 121 }, (_, i) => `${i * 12} ${Math.round(300 - rock[Math.floor((i / 121) * rock.length)] * height)}`);
+  return `M0 300L${points.join("L")}L1440 300Z`;
+};
+const ridges = [ridge(11, [5, 13, 31, 71], 1.25, 290), ridge(29, [6, 17, 41, 83], 1.2, 250), ridge(47, [4, 11, 27, 61], 1.3, 210)];
+let seed = 7; const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 70 }, () => [Math.round(random() * 1440), Math.round(random() * random() * 640), 0.5 + Math.round(random() * 9) / 10]);
+const craters = Array.from({ length: 15 }, () => { const a = random() * 6.28, d = Math.sqrt(random()) * 44; return [50 + Math.cos(a) * d, 50 + Math.sin(a) * d, 1.2 + random() * random() * 8].map((v) => Math.round(v * 10) / 10); });
+---
+<section class="band" data-band aria-labelledby="band-title">
+  <div class="band-pin">
+    <svg class="band-stars" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</svg>
+    <div class="band-moon">
+      <div class="band-disc">
+        <video muted loop playsinline preload="none" poster="/goat-typing-poster.webp" data-src="/goat-typing-720.mp4" width="410" height="722" aria-hidden="true" tabindex="-1"></video>
+        <div class="band-tint" aria-hidden="true"><svg viewBox="0 0 100 100">{craters.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</svg></div>
+      </div>
+    </div>
+    <svg class="band-ridge r1" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d={ridges[0]} /></svg>
+    <h2 id="band-title" class="display band-line">{line}</h2>
+    <svg class="band-ridge r2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d={ridges[1]} /></svg>
+    <svg class="band-ridge r3" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d={ridges[2]} /></svg>
+  </div>
+</section>
+<script>
+  import { animate, reducedMotion } from "../../scene/ticker";
+  const band = document.querySelector<HTMLElement>("[data-band]");
+  if (band) {
+    const one = <T extends Element>(s: string) => band.querySelector<T>(s)!, video = one<HTMLVideoElement>("video"), line = one<HTMLElement>(".band-line"), moon = one<HTMLElement>(".band-moon"), tint = one<HTMLElement>(".band-tint"), stars = one<SVGElement>(".band-stars"), ridges = [...band.querySelectorAll<SVGElement>(".band-ridge")], still = reducedMotion();
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    // The clip loads when it is about to be seen, plays while visible and rests otherwise.
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !still && !saver) { if (!video.src) video.src = video.dataset.src!; void video.play().catch(() => undefined); } else video.pause(); }, { rootMargin: "300px" }).observe(band);
+    if (!still) {
+      band.classList.add("is-live"); let now = -1;
+      const step = (from: number, to: number, p: number) => { const t = Math.min(1, Math.max(0, (p - from) / (to - from))); return t * t * (3 - 2 * t); };
+      animate(band, (dt) => {
+        const r = band.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, goal = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - h)));
+        now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-dt * 8));
+        // Near things move most: the moon climbs, the ranges sink past it one after the other, the words cross in between.
+        const rise = step(-0.12, 0.5, now), entering = Math.min(1, Math.max(0, r.top / h));
+        moon.style.transform = `translate3d(0, ${((1 - rise) * 0.8 * h - now * 0.04 * h).toFixed(1)}px, 0) scale(${(0.82 + rise * 0.18 + now * 0.05).toFixed(4)})`;
+        tint.style.opacity = (1 - step(0.34, 0.58, now) + step(0.93, 1, now) * 0.55).toFixed(3);
+        stars.style.transform = `translate3d(0, ${(-now * 0.05 * h).toFixed(1)}px, 0)`;
+        ridges.forEach((el, i) => { el.style.transform = `translate3d(${(-(now * [2, 5, 9][i])).toFixed(3)}%, ${((entering * [0.05, 0.1, 0.18][i] + now * [0.03, 0.08, 0.16][i]) * h).toFixed(1)}px, 0)`; });
+        line.style.transform = `translate3d(${(w * 1.02 - step(0.1, 1.06, now) * (line.offsetWidth + w * 0.55)).toFixed(1)}px, 0, 0)`;
+      });
+    }
+  }
+</script>

@@ -1,20 +1,19 @@
-# TYPEITTESTIT security notes
+# Security notes
 
-This project is a client-side typing application. The security hardening here is designed to preserve its existing interface and functionality while reducing common web-application risks.
+The site is static. The only server it talks to is Supabase, for login, typing history and the leaderboard.
 
-## Included hardening
+## What protects it
 
-- Production security headers for hosts supporting `vercel.json` or `_headers`.
-- Content Security Policy compatible with the existing single-file Vite build.
-- Clickjacking protection through `frame-ancestors` and `X-Frame-Options`.
-- MIME-sniffing, referrer, transport-security, and browser-permission restrictions.
-- A React error boundary so an unexpected runtime exception does not leave the whole page unusable.
-- Validation of local-storage data before it is trusted.
-- Validation of allowed difficulty/duration values before persistence.
-- A bounded custom/free-typing input size to reduce accidental memory abuse.
+- Security headers in `public/_headers`, and again in `_worker.js` for pages: content security policy, no framing by other sites, HTTPS only, no access to camera, microphone or location.
+- The content security policy lists the Google hosts that analytics, ads and Google's consent window need. Any other outside script is refused. If you add a service, add its hosts in `public/_headers`, `_worker.js` and `security-headers.conf`.
+- The key in `src/lib/supabaseConfig.ts` is the public one and is meant to be visible. What it may do is limited by row level security in the database.
+- Scores and history are written only through database functions that check every value. Impossible speeds are refused.
+- What someone types is never sent anywhere. Only the numbers of a finished test are saved, and only for people who are logged in.
+- Everything read from the browser's storage is checked before use, and pasted text has a size limit.
 
-## Important deployment requirement
+## Rules
 
-Security headers are enforced by the production web server/hosting platform, not by React alone. Keep HTTPS enabled in production and use the included hosting configuration for the platform you deploy to. Never place API keys, database credentials, service-role tokens, or other secrets in `src/` or client-side environment variables.
+- Never put service-role keys, passwords or tokens in `src/` or in environment variables that reach the browser.
+- `npm run security` and `npm run security:static` run on every change on GitHub.
 
-The included CSP still allows inline scripts/styles because the current application uses Vite's single-file build. A stricter nonce/hash-based CSP can be adopted later if the build is changed to external assets.
+To report a problem, see `public/.well-known/security.txt`.

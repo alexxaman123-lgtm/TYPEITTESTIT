@@ -1,103 +1,38 @@
-import type { TestResult } from "./useTypingTest";
+import type { TestScore } from "../engine/session";
+import { Goat } from "../scene/goat";
+import { readPalette } from "../scene/palette";
+import { skyline } from "../scene/ridge";
 
-export function buildShareText(result: TestResult): string {
-  const mode = result.isCustom ? "CUSTOM" : result.difficulty.toUpperCase();
-  return `I just scored ${result.wpm.toFixed(1)} actual WPM with ${result.accuracy}% accuracy on GOATTYPE (${mode} mode, ${result.targetDurationSec}s test). Can you beat my score?\n\nTYPE LIKE A GOAT: https://typeittestit.com`;
+const LINK = "https://typeittestit.com";
+
+/** The result as a picture: your number, your rank and your own speed curve as the mountain. */
+async function drawCard(score: TestScore, rank: string): Promise<HTMLCanvasElement> {
+  await Promise.all([document.fonts.load("900 100px Anybody"), document.fonts.load("600 30px Onest")]).catch(() => undefined);
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630;
+  const g = c.getContext("2d")!, pal = readPalette(), css = getComputedStyle(document.documentElement), ink = css.getPropertyValue("--app-ink").trim(), soft = css.getPropertyValue("--app-text-muted").trim();
+  const sky = g.createLinearGradient(0, 0, 0, 560); sky.addColorStop(0, pal.sky); sky.addColorStop(0.45, pal.sky); sky.addColorStop(1, pal.horizon); g.fillStyle = sky; g.fillRect(0, 0, 1200, 630);
+  const glow = g.createRadialGradient(905, 300, 120, 905, 300, 430); glow.addColorStop(0, pal.halo); glow.addColorStop(1, "transparent"); g.fillStyle = glow; g.fillRect(0, 0, 1200, 630);
+  const moon = g.createRadialGradient(850, 240, 20, 905, 300, 185); moon.addColorStop(0, pal.moon[0]); moon.addColorStop(0.6, pal.moon[1]); moon.addColorStop(1, pal.moon[2]); g.fillStyle = moon; g.beginPath(); g.arc(905, 300, 178, 0, 7); g.fill();
+  const far = skyline(11, [7, 17, 37, 79], 1.25); [[0, 150, 430], [1, 100, 480]].forEach(([i, h, y]) => { g.beginPath(); g.moveTo(0, 630); for (let x = 0; x <= 1200; x += 6) g.lineTo(x, y - far[Math.floor(x * 0.42 + i * 300) % far.length] * h * (1 - 0.6 * Math.exp(-(((x - 905) / 230) ** 2)))); g.lineTo(1200, 630); g.fillStyle = pal.ridges[i]; g.fill(); });
+  // The near ridge is the run itself.
+  const s = score.samples.length > 4 ? score.samples.map((p) => p.wpm) : Array(8).fill(score.wpm), top = Math.max(...s, 1), y = (x: number) => { const u = Math.max(0, Math.min(1, x / 1200)) * (s.length - 1), i = Math.floor(u), f = u - i, v = s[i] + ((s[i + 1] ?? s[i]) - s[i]) * f * f * (3 - 2 * f); return 588 - (v / top) * 74; };
+  g.beginPath(); g.moveTo(0, 640); for (let x = 0; x <= 1200; x += 6) g.lineTo(x, y(x)); g.lineTo(1200, 640); g.fillStyle = pal.ground; g.fill(); g.beginPath(); for (let x = -6; x <= 1206; x += 6) g.lineTo(x, y(x)); g.strokeStyle = pal.line; g.lineWidth = 3; g.stroke();
+  const goat = new Goat(); for (let i = 0; i < 90; i++) goat.update(1 / 60, (dx) => y(905 + dx * 1.4) - y(905)); goat.draw(g, 905, y(905), 1.4, pal.goat);
+  g.fillStyle = ink; (g as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = "ultra-expanded"; g.font = "900 40px Anybody, 'Arial Black', sans-serif"; g.fillText("GOATTYPE", 70, 104);
+  const number = score.wpm.toFixed(score.wpm >= 100 ? 0 : 1); g.font = "900 190px Anybody, 'Arial Black', sans-serif"; const width = g.measureText(number).width; if (width > 560) g.font = `900 ${Math.floor((190 * 560) / width)}px Anybody, 'Arial Black', sans-serif`; g.fillText(number, 62, 316);
+  g.font = "700 38px Onest, sans-serif"; g.fillStyle = soft; g.fillText("WPM", 72, 370);
+  g.font = "700 38px Onest, 'Hiragino Sans', 'Noto Sans JP', sans-serif"; g.fillStyle = css.getPropertyValue("--app-accent").trim(); g.fillText(rank, 72, 428);
+  g.font = "600 28px Onest, sans-serif"; g.fillStyle = ink; g.fillText(`${score.accuracy}%  ·  ${score.planned}s  ·  typeittestit.com`, 72, 474);
+  return c;
 }
 
-function drawShareCard(result: TestResult): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1200;
-  canvas.height = 630;
-  const ctx = canvas.getContext("2d")!;
-  const root = window.getComputedStyle(document.documentElement);
-  const themeColor = (name: string, fallback: string) =>
-    root.getPropertyValue(name).trim() || fallback;
-  const canvasColor = themeColor("--app-canvas", "#000000");
-  const ink = themeColor("--app-ink", "#ffffff");
-  const inkSoft = themeColor("--app-ink-soft", ink);
-  const muted = themeColor("--app-text-muted", inkSoft);
-  const accent = themeColor("--app-accent", "#ff2548");
-  const rgba = (color: string, alpha: number) => {
-    const match = color.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/iu);
-    if (!match) return color;
-    let hex = match[1];
-    if (hex.length === 3) hex = hex.split("").map((part) => part + part).join("");
-    const red = Number.parseInt(hex.slice(0, 2), 16);
-    const green = Number.parseInt(hex.slice(2, 4), 16);
-    const blue = Number.parseInt(hex.slice(4, 6), 16);
-    return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
-  };
-
-  ctx.fillStyle = canvasColor;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const grad = ctx.createRadialGradient(600, 180, 50, 600, 180, 700);
-  grad.addColorStop(0, rgba(accent, 0.18));
-  grad.addColorStop(1, rgba(accent, 0));
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = rgba(ink, 0.08);
-  ctx.lineWidth = 1;
-  for (let x = 0; x < canvas.width; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
-  for (let y = 0; y < canvas.height; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
-  ctx.textBaseline = "alphabetic";
-  ctx.font = "700 34px 'JetBrains Mono', monospace";
-  ctx.fillStyle = ink;
-  ctx.fillText("GOAT", 80, 100);
-  const goatWidth = ctx.measureText("GOAT").width;
-  ctx.fillStyle = accent;
-  ctx.fillText("TYPE", 80 + goatWidth, 100);
-  ctx.font = "600 22px Inter, sans-serif";
-  ctx.fillStyle = muted;
-  ctx.fillText("TYPE LIKE A GOAT", 80, 140);
-  ctx.font = "800 190px Inter, sans-serif";
-  ctx.fillStyle = accent;
-  ctx.fillText(`${result.wpm}`, 80, 400);
-  ctx.font = "700 46px Inter, sans-serif";
-  ctx.fillStyle = ink;
-  ctx.fillText("WPM", 80, 450);
-  ctx.font = "600 40px Inter, sans-serif";
-  ctx.fillStyle = inkSoft;
-  ctx.fillText(`${result.accuracy}% ACCURACY`, 80, 510);
-  const mode = result.isCustom ? "CUSTOM TEXT" : `${result.difficulty.toUpperCase()} MODE`;
-  ctx.font = "600 28px Inter, sans-serif";
-  ctx.fillStyle = muted;
-  ctx.fillText(`${mode}  ·  ${result.targetDurationSec}s TEST`, 80, 560);
-  ctx.font = "700 30px Inter, sans-serif";
-  ctx.fillStyle = accent;
-  ctx.textAlign = "right";
-  ctx.fillText("TYPE LIKE A GOAT — GOATTYPE", canvas.width - 80, 590);
-  ctx.textAlign = "left";
-  return canvas;
-}
-
-export async function shareResult(result: TestResult): Promise<"shared" | "copied" | "downloaded" | "failed"> {
-  const text = buildShareText(result);
+export async function shareResult(score: TestScore, rank: string): Promise<"shared" | "copied" | "downloaded" | "failed"> {
+  const text = `${score.wpm} WPM, ${score.accuracy}% (${rank}) 🐐 ${LINK}`;
   try {
-    const canvas = drawShareCard(result);
-    const blob: Blob | null = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-    if (blob && navigator.canShare && navigator.canShare({ files: [new File([blob], "goattype-result.png", { type: "image/png" })] })) {
-      const file = new File([blob], "goattype-result.png", { type: "image/png" });
-      await navigator.share({ title: "GOATTYPE — Typing Test Result", text, files: [file] });
-      return "shared";
-    }
-    if (navigator.share) { await navigator.share({ title: "GOATTYPE — Typing Test Result", text }); return "shared"; }
-    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); if (blob) downloadBlob(blob, "goattype-result.png"); return "copied"; }
-    if (blob) { downloadBlob(blob, "goattype-result.png"); return "downloaded"; }
-    return "failed";
-  } catch (err) {
-    if ((err as Error)?.name === "AbortError") return "failed";
-    try { await navigator.clipboard.writeText(text); return "copied"; } catch { return "failed"; }
-  }
-}
-
-function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+    const canvas = await drawCard(score, rank), blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/png")), file = blob && new File([blob], "goattype.png", { type: "image/png" });
+    if (file && navigator.canShare?.({ files: [file] }) && window.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text, files: [file] }); return "shared"; }
+    if (blob) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "goattype.png"; document.body.append(a); a.click(); a.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 2000); }
+    await navigator.clipboard?.writeText(text).catch(() => undefined);
+    return blob ? "downloaded" : "copied";
+  } catch (error) { return (error as Error).name === "AbortError" ? "failed" : navigator.clipboard ? navigator.clipboard.writeText(text).then(() => "copied" as const).catch(() => "failed" as const) : "failed"; }
 }

@@ -1,100 +1,79 @@
-# TYPEITTESTIT
+# GOATTYPE
 
-A fast, multilingual typing practice and testing website built with Astro, React, TypeScript, and Tailwind CSS.
+A free typing test in thirteen languages. You type, and a goat runs up the mountain as fast as you do.
 
 **Live site:** https://typeittestit.com
 
-## Features
+## What is in it
 
-- Interactive typing tests and practice flows
-- Multiple difficulty and duration options
-- Multilingual routes and localized content
-- Optional Supabase-backed leaderboard
-- Responsive UI with locally packaged fonts
-- Cloudflare Workers deployment configuration
-- Automated dependency, type, build, and security checks
+- Typing tests from 15 seconds to 5 minutes: texts, single words, your own text or free typing
+- Japanese typed in romaji (all common spellings) or kana, Chinese and Korean through the normal input method
+- Standard WPM, raw speed, accuracy and consistency, with a second-by-second chart
+- Sixteen key sounds, made in the browser, and nineteen themes
+- A keyboard test for US, ISO and Japanese layouts that also finds double presses
+- Optional Google login with typing history and a leaderboard (Supabase)
+- Guides, and tools for Japanese learners
 
-## Tech stack
+## Built with
 
-- [Astro](https://astro.build/)
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Supabase](https://supabase.com/)
-- [Cloudflare Workers](https://workers.cloudflare.com/)
+[Astro](https://astro.build/) (static pages), [Preact](https://preactjs.com/) through its React interface, TypeScript, CSS, Canvas 2D and Web Audio. Hosted on Cloudflare Workers.
 
-## Requirements
+Astro is pinned to an exact version on purpose: newer releases contain a file that Windows Application Control blocks on some computers. Check `npm run build` on Windows before raising it.
 
-- Node.js 22 (see `.node-version` and `.nvmrc`)
-- npm
+## Run it
 
-## Local development
+Needs Node.js 22.18 or newer.
 
 ```bash
-git clone https://github.com/alexxaman123-lgtm/TYPEITTESTIT.git
-cd TYPEITTESTIT
 npm install
 npm run dev
 ```
 
-Astro will print the local development URL in the terminal.
+On Windows you can also double-click `START-TYPEITTESTIT.bat`.
 
-Windows users can also follow [`RUN-WINDOWS.md`](RUN-WINDOWS.md) or run `START-TYPEITTESTIT.bat`.
-
-## Available commands
-
-| Command | Purpose |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the Astro development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run typecheck` | Run TypeScript checks without emitting files |
-| `npm run security` | Audit dependencies for high-severity vulnerabilities |
-| `npm run security:static` | Run the repository's static security checks |
+| `npm run dev` | Development server |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site |
+| `npm test` | Tests the scoring, the typing engine and the themes |
+| `npm run typecheck` | TypeScript |
+| `npm run security` | Known problems in packages |
+| `npm run security:static` | Checks the code and headers for risky patterns |
 
-## Leaderboard setup
+## Where things are
 
-The repository includes SQL files for setting up and securing the Supabase leaderboard:
+| Folder | What is in it |
+| --- | --- |
+| `src/engine` | Scoring, romaji, text streams and one typing run. No page code, fully tested |
+| `src/scene` | The goat, the mountains and the moon |
+| `src/audio` | Key sounds |
+| `src/components/stage` | The typing test itself |
+| `src/data/packs` | Texts and words to type, one file per language |
+| `src/i18n` | Everything the site says, in thirteen languages |
+| `src/seo` | Titles, descriptions, structured data, sitemap |
+| `src/lib/themes.ts` | Themes |
+| `supabase/migrations` | Database changes, in order |
 
-- [`LEADERBOARD_SETUP.sql`](LEADERBOARD_SETUP.sql)
-- [`SUPABASE_LEADERBOARD_SECURITY.sql`](SUPABASE_LEADERBOARD_SECURITY.sql)
+[`DESIGN.md`](DESIGN.md) explains how the site should look and move.
 
-Apply and review these scripts in your Supabase project before enabling leaderboard functionality. Never commit service-role keys, database credentials, or other secrets. See [`SECURITY.md`](SECURITY.md) for the project's security guidance.
+## Scoring
 
-## Deployment
+The formulas are in [`src/engine/scoring.ts`](src/engine/scoring.ts):
 
-The project is configured for Cloudflare Workers:
+- **WPM**: characters in correctly typed words, with their spaces, divided by five, per minute
+- **Raw**: the same, counting mistakes too
+- **Accuracy**: correct key presses out of all key presses, including ones fixed later
+- **Consistency**: 0 to 100, from how much raw speed varies second by second
 
-```bash
-npm run build
-npx wrangler deploy
-```
+## Database
 
-`wrangler.jsonc` serves the generated `dist/` directory through `_worker.js`. Keep HTTPS enabled and preserve the included production security-header configuration when deploying elsewhere.
-
-## Project structure
-
-```text
-src/components/   React UI components
-src/data/         Application and localized data
-src/layouts/      Astro layouts
-src/lib/          Shared application modules
-src/pages/        Astro routes and localized pages
-src/utils/        Utility functions
-public/           Static assets
-supabase/         Supabase project resources
-scripts/          Maintenance and security scripts
-```
+`LEADERBOARD_SETUP.sql` and `SUPABASE_LEADERBOARD_SECURITY.sql` set up a new Supabase project. After that, run the files in `supabase/migrations` in order.
 
 ## Security
 
-Security checks run on pushes, pull requests, and a weekly schedule. Before opening or merging changes, run:
+Never commit database credentials, service-role keys or tokens. Settings go in environment variables. Headers are in `public/_headers`; see [`SECURITY.md`](SECURITY.md).
 
-```bash
-npm run security
-npm run typecheck
-npm run security:static
-npm run build
-```
+## Licences
 
-Please review [`SECURITY.md`](SECURITY.md) before reporting a vulnerability or changing deployment headers.
+Fonts: Anybody, Onest and Dela Gothic One, all under the SIL Open Font License. Recorded sounds are credited in `public/sounds`.

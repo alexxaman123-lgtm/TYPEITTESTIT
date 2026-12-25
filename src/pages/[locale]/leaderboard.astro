@@ -1,0 +1,7 @@
+---
+import Page from "../../components/page/LeaderboardPage.astro";
+import { LOCALES, type Locale } from "../../lib/i18n";
+export const getStaticPaths = () => LOCALES.filter((l) => l !== "en").map((locale) => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: Locale };
+---
+<Page locale={locale} />

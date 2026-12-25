@@ -1,0 +1,17 @@
+---
+import PageHead from "../../components/page/PageHead.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const path = "/ja/guide/", name = "タイピングガイド", description = "タイピングが速くなりたい人のためのガイド集。全国の平均と順位チェック、印刷できるローマ字表、ホームポジション練習、テスト結果の見方、キーボードの動作確認。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", path]];
+const items = [
+  ["/ja/typing-speed-average/", "タイピング速度の平均", "小・中・高校生の最新データ。自分が上位何％かを調べられます。"],
+  ["/ja/romaji-table/", "ローマ字表", "打つと光る一覧表。「っ」「ん」や記号の打ち方も。印刷できます。"],
+  ["/ja/home-position/", "ホームポジション練習", "どの指でどのキーを押すかを、色分けされたキーボードで練習します。"],
+  ["/ja/typing-test-guide/", "タイピングテストの見方", "打/分・WPM・正確率・安定度は、それぞれ何を表しているのか。"],
+  ["/ja/keyboard-test/", "キーボードテスト", "反応しないキーや、2回入力されるキーがないかを確認します。"],
+];
+---
+<SiteLayout title="タイピングガイド｜平均・ローマ字表・練習方法【GOATTYPE】" description={description} path={path} locale="ja" type="CollectionPage" modified="2026-12-25" crumbs={crumbs}>
+  <PageHead title={name} intro="速くなるために必要なことを、5つのページにまとめました。" />
+  <div class="body"><div class="prose"><ul class="posts">{items.map(([href, title, text]) => <li data-rise><a href={href}><strong>{title}</strong><span>{text}</span></a></li>)}</ul></div></div>
+</SiteLayout>

@@ -1,0 +1,37 @@
+---
+import Drill from "../../components/ja/Drill";
+import PageHead from "../../components/page/PageHead.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { articleNode } from "../../seo/site";
+
+const path = "/ja/home-position/", title = "ホームポジション練習｜指の位置とタイピングの基本", name = "ホームポジション練習";
+const description = "ホームポジションの指の置き方を、画面のキーボードを見ながら練習できます。まんなかの段から上の段、下の段へ。どの指で押すかを色分けで表示。登録不要、無料です。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
+---
+<SiteLayout title={title} description={description} path={path} locale="ja" type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: name, description, locale: "ja", published: "2026-12-25", modified: "2026-12-25" })]}>
+  <PageHead title={name} crumbs={crumbs} intro="光っているキーを、書いてある指で押してください。手元は見ずに、画面だけを見て進めるのがコツです。" />
+  <article class="body"><div class="prose">
+    <Drill client:load />
+    <h2>指の置き方</h2>
+    <p>左手の人差し指をF、右手の人差し指をJに置きます。この2つのキーには小さな出っぱりがあるので、見なくても指でわかります。</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>指</th><th>左手</th><th>右手</th></tr></thead><tbody>
+      <tr><td>人差し指</td><td>F（と G・R・T・V・B）</td><td>J（と H・U・Y・M・N）</td></tr>
+      <tr><td>中指</td><td>D（と E・C）</td><td>K（と I・,）</td></tr>
+      <tr><td>薬指</td><td>S（と W・X）</td><td>L（と O・.）</td></tr>
+      <tr><td>小指</td><td>A（と Q・Z）</td><td>;（と P・/）</td></tr>
+      <tr><td>親指</td><td colspan="2">スペースキー</td></tr>
+    </tbody></table></div>
+    <h2>練習の順番</h2>
+    <ol>
+      <li><strong>まんなかの段。</strong>指を置いたまま押せるキーだけです。ここで「見ないで押す」感覚をつかみます。</li>
+      <li><strong>GとH。</strong>人差し指を内側に伸ばし、押したらFとJに戻します。</li>
+      <li><strong>上の段。</strong>母音の I・U・E・O があるので、ローマ字入力ではいちばんよく使います。</li>
+      <li><strong>下の段。</strong>指を曲げて押します。むずかしいと感じるのがふつうです。</li>
+      <li><strong>ぜんぶ。</strong>ミスが1〜2回におさまるようになったら、文章のテストに進みましょう。</li>
+    </ol>
+    <h2>つい手元を見てしまうときは</h2>
+    <p>手の上に、うすい布やハンカチをかけてみてください。見えなければ、指でさがすしかありません。最初はとても遅くなりますが、数日で追いつきます。</p>
+    <p>姿勢も大切です。足の裏を床につけ、ひじを軽く曲げ、手首をそらさないようにします。</p>
+    <p class="cta"><a class="key key-main" href="/ja/">文章でテストする</a><a class="key" href="/ja/romaji-table/">ローマ字表を見る</a></p>
+  </div></article>
+</SiteLayout>

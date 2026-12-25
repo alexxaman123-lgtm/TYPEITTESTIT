@@ -1,14 +1,35 @@
-import { useEffect, useState } from "react";
-import { supabase } from "../supabaseClient";
+import { useState } from "react";
+import { getSupabase } from "../lib/session";
 import { validateUsername } from "../lib/username";
-import type { Locale } from "../lib/i18n";
-import { tr } from "../lib/i18n";
 
-interface UsernameModalProps { isOpen:boolean; initialUsername?:string; onSaved:(username:string)=>void; locale?:Locale; }
-export default function UsernameModal({isOpen,initialUsername="",onSaved,locale="en"}:UsernameModalProps){
- const[username,setUsername]=useState(initialUsername),[saving,setSaving]=useState(false),[error,setError]=useState<string|null>(null);
- useEffect(()=>{setUsername(initialUsername);setError(null);},[initialUsername,isOpen]);
- if(!isOpen)return null;
- const saveUsername=async(event:React.FormEvent)=>{event.preventDefault();const validation=validateUsername(username);if(validation.error){setError(validation.error);return;}setSaving(true);setError(null);const{data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user){setSaving(false);setError(tr(locale,"tester","signInBeforeUsername"));return;}const{data:savedUsername,error:saveError}=await supabase.rpc("set_username",{requested_username:validation.username});if(saveError){setSaving(false);if(saveError.code==="23505"||/unique|already taken/i.test(saveError.message||""))setError(tr(locale,"tester","usernameTaken"));else if(saveError.code==="42501")setError(tr(locale,"tester","usernamePermissions"));else setError(saveError.message||tr(locale,"tester","couldNotSave"));return;}const finalUsername=(typeof savedUsername==="string"&&savedUsername)||validation.username;const{error:metadataError}=await supabase.auth.updateUser({data:{username:finalUsername}});setSaving(false);if(metadataError)console.warn("Profile username saved, but auth metadata update failed:",metadataError.message);onSaved(finalUsername);};
- return <div className="fixed inset-0 z-[110] flex items-center justify-center p-4"><div className="fixed inset-0 bg-ink/10 backdrop-blur-[2px]"/><div className="relative w-full max-w-md rounded-[24px] border border-hairline bg-canvas p-6 shadow-sm sm:p-8 animate-fade-up"><h2 className="font-heading-4 text-ink">{tr(locale,"tester","chooseUsername")}</h2><p className="mt-2 font-body text-text-muted">{tr(locale,"tester","usernameHelp")}</p><form onSubmit={saveUsername} className="mt-6"><label htmlFor="username" className="font-label text-text-muted">{tr(locale,"tester","username")}</label><input id="username" value={username} onChange={event=>setUsername(event.target.value)} maxLength={24} autoFocus autoComplete="nickname" aria-describedby="username-help username-error" placeholder={tr(locale,"tester","usernamePlaceholder")} className="mt-2 w-full rounded-full border border-hairline bg-canvas px-4 py-3 font-link text-ink outline-none transition-all focus:border-ink"/><p id="username-help" className="mt-2 font-caption text-text-muted">{tr(locale,"tester","usernameRules")}</p>{error&&<p id="username-error" className="mt-2 font-caption text-error" role="alert">{error}</p>}<button type="submit" disabled={saving} className="mt-5 w-full rounded-full bg-primary px-4 py-3 font-link text-on-primary transition-opacity hover:opacity-90 disabled:opacity-50">{saving?tr(locale,"tester","saving"):tr(locale,"tester","continue")}</button></form></div></div>;
+/** Asks a new member for the name shown on the leaderboard. */
+export default function UsernameModal({ t, onSaved }: { t: Record<string, string>; onSaved: (name: string) => void }) {
+  const [name, setName] = useState(""), [saving, setSaving] = useState(false), [error, setError] = useState<string | null>(null);
+  const save = async (event: Event) => {
+    event.preventDefault();
+    const checked = validateUsername(name);
+    if (checked.error) { setError(checked.error); return; }
+    setSaving(true); setError(null);
+    try {
+      const supabase = await getSupabase(), { data } = await supabase.auth.getUser();
+      if (!data.user) { setError(t.signInBeforeUsername); return; }
+      const { data: saved, error: failed } = await supabase.rpc("set_username", { requested_username: checked.username });
+      if (failed) { setError(failed.code === "23505" || /unique|already taken/i.test(failed.message ?? "") ? t.usernameTaken : failed.code === "42501" ? t.usernamePermissions : failed.message || t.couldNotSave); return; }
+      const final = (typeof saved === "string" && saved) || checked.username;
+      await supabase.auth.updateUser({ data: { username: final } });
+      onSaved(final);
+    } catch { setError(t.couldNotSave); } finally { setSaving(false); }
+  };
+  return (
+    <div className="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="username-title">
+      <form className="modal-card" onSubmit={save as unknown as (e: unknown) => void}>
+        <h2 id="username-title" className="display">{t.chooseUsername}</h2><p>{t.usernameHelp}</p>
+        <label htmlFor="username" className="sr-only">{t.username}</label>
+        <input id="username" className="field" value={name} onInput={(e) => setName((e.target as HTMLInputElement).value)} maxLength={24} autoFocus autoComplete="nickname" aria-describedby="username-help" placeholder={t.usernamePlaceholder} />
+        <p id="username-help" style={{ margin: "12px 0 20px", fontSize: 14 }}>{t.usernameRules}</p>
+        {error && <p role="alert" style={{ color: "var(--app-error)" }}>{error}</p>}
+        <button type="submit" className="key key-main" disabled={saving}>{saving ? t.saving : t.continue}</button>
+      </form>
+    </div>
+  );
 }

@@ -1,0 +1,39 @@
+---
+import KanaTable from "../../components/ja/KanaTable";
+import PageHead from "../../components/page/PageHead.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { articleNode } from "../../seo/site";
+
+const path = "/ja/romaji-table/", title = "ローマ字表｜タイピング用ローマ字入力一覧（印刷できます）", name = "ローマ字表";
+const description = "タイピングで使うローマ字入力の一覧表。五十音、「っ」「ゃ」などの小さい文字、伸ばす音「ー」、記号まで。shi・si など複数の打ち方つき。打つと文字が光り、印刷もできます。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
+---
+<SiteLayout title={title} description={description} path={path} locale="ja" type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: name, description, locale: "ja", published: "2026-12-25", modified: "2026-12-25" })]}>
+  <PageHead title={name} crumbs={crumbs} intro="ローマ字入力の打ち方を、五十音から小さい「っ」や記号までまとめました。いちばん上に書いてある打ち方のほかに、下の打ち方でも入力できます。">
+    <p class="cta no-print" style="margin-bottom:0"><button type="button" class="key" id="print">この表を印刷する</button></p>
+  </PageHead>
+  <article class="body"><div class="prose">
+    <KanaTable client:load />
+    <h2>まちがえやすい打ち方</h2>
+    <h3>「ん」は、nを1回？ 2回？</h3>
+    <p>次の文字が「あ行」「な行」「や行」のときと、言葉の最後に来るときは <kbd>nn</kbd> と2回打ちます。それ以外は <kbd>n</kbd> 1回で大丈夫です。</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>ことば</th><th>打ち方</th><th>理由</th></tr></thead><tbody>
+      <tr><td>さんぽ</td><td>sanpo</td><td>次が「ぽ」なので1回でよい</td></tr>
+      <tr><td>ほんや（本屋）</td><td>honnya</td><td>honya だと「ほにゃ」になる</td></tr>
+      <tr><td>おんな</td><td>onnna</td><td>nn で「ん」、na で「な」</td></tr>
+      <tr><td>ほん</td><td>honn</td><td>最後の「ん」は2回</td></tr>
+    </tbody></table></div>
+    <h3>小さい「っ」</h3>
+    <p>次に来る子音を2回打ちます。「がっこう」は <kbd>gakkou</kbd>、「きって」は <kbd>kitte</kbd>、「まっちゃ」は <kbd>maccha</kbd> です。「っ」だけを打ちたいときは <kbd>xtu</kbd> か <kbd>ltu</kbd> を使います。</p>
+    <h3>伸ばす音「ー」</h3>
+    <p>数字の0の右にあるハイフン <kbd>-</kbd> を押します。「ノート」は <kbd>no-to</kbd> です。</p>
+    <h3>「じ」と「ぢ」、「ず」と「づ」</h3>
+    <p>読み方が同じでも、打ち方はちがいます。「じ」は <kbd>ji</kbd> か <kbd>zi</kbd>、「ぢ」は <kbd>di</kbd>。「ず」は <kbd>zu</kbd>、「づ」は <kbd>du</kbd> です。「はなぢ」は <kbd>hanadi</kbd> と打ちます。</p>
+    <h2>shi と si、どちらが正しい？</h2>
+    <p>入力するときは、どちらでも同じ「し」になります。打つ回数が少ないのは <kbd>si</kbd> <kbd>ti</kbd> <kbd>tu</kbd> <kbd>hu</kbd> <kbd>zi</kbd> のほうです。</p>
+    <p>文字として書くときのルールは、2025年12月22日に変わりました。国の「ローマ字のつづり方」が約70年ぶりに改められ、shi・chi・tsu と書くヘボン式がもとになっています（<a href="https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/roma/index.html">文化庁</a>）。駅名やパスポートで見かけるつづりと同じ考え方です。</p>
+    <p>ゴットタイピングでは、どちらの打ち方でも正解になります。画面のローマ字ガイドも、あなたの打ち方にあわせて変わります。</p>
+    <p class="cta"><a class="key key-main" href="/ja/">ローマ字入力でテストする</a><a class="key" href="/ja/home-position/">指の置き場所を練習する</a></p>
+  </div></article>
+</SiteLayout>
+<script>document.getElementById("print")?.addEventListener("click", () => window.print());</script>

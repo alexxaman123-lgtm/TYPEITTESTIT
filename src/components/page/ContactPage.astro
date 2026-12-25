@@ -1,0 +1,16 @@
+---
+import { TEXT } from "../../i18n/pages/contact";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, tr, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { pageMeta } from "../../seo/pages";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, meta = pageMeta("contact", locale), t = TEXT[locale], path = withLocalePrefix(locale, "/contact/"), name = tr(locale, "nav", "contact");
+---
+<SiteLayout title={meta.title} description={meta.description} path={path} locale={locale} translations={LOCALES} type="ContactPage" modified="2026-12-25" crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [name, path]]}>
+  <PageHead title={name} intro={t.intro} />
+  <div class="body"><div class="prose">
+    <p class="cta" style="margin-top:0"><a class="key key-main" href="mailto:hello@typeittestit.com">hello@typeittestit.com</a></p>
+    <h2>{t.topicsHeading}</h2><ul>{t.topics.map((topic) => <li>{topic}</li>)}</ul><p>{t.responseNote}</p>
+  </div></div>
+</SiteLayout>

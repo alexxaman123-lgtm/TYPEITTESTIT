@@ -1,0 +1,15 @@
+---
+import { TEXT } from "../../i18n/pages/leaderboard";
+import { uiText } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { pageMeta } from "../../seo/pages";
+import Leaderboard from "./Leaderboard";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, meta = pageMeta("leaderboard", locale), t = TEXT[locale], path = withLocalePrefix(locale, "/leaderboard/");
+---
+<SiteLayout title={meta.title} description={meta.description} path={path} locale={locale} translations={LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [t.title, path]]}>
+  <PageHead title={t.title} intro={uiText(locale, "rankRule")} />
+  <Leaderboard client:load t={t} />
+</SiteLayout>

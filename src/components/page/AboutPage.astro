@@ -1,0 +1,22 @@
+---
+import { HOME_TEXT } from "../../i18n/home-copy";
+import { TEXT } from "../../i18n/pages/about";
+import { uiText } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, tr, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { pageMeta } from "../../seo/pages";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, meta = pageMeta("about", locale), t = TEXT[locale], path = withLocalePrefix(locale, "/about/"), name = tr(locale, "footer", "about"), scoring = HOME_TEXT[locale];
+---
+<SiteLayout title={meta.title} description={meta.description} path={path} locale={locale} translations={LOCALES} type="AboutPage" modified="2026-12-25" crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [name, path]]}>
+  <PageHead title={name} intro={t.intro} />
+  <div class="body"><div class="prose">
+    <p>{t.free}</p>
+    <h2>{scoring.scoreTitle}</h2>
+    {scoring.score.map(([term, meaning]) => <p><strong>{term}.</strong> {meaning}</p>)}
+    <h2>GOATTYPE</h2>
+    <p>{t.account}</p><p>{t.contact}</p>
+    <p class="cta"><a class="key key-main" href={withLocalePrefix(locale, "/")}>{uiText(locale, "test")}</a><a class="key" href={withLocalePrefix(locale, "/contact/")}>{tr(locale, "nav", "contact")}</a></p>
+  </div></div>
+</SiteLayout>

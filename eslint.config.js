@@ -1,4 +1,4 @@
-// ESLint flat config for TYPEITTESTIT (Astro + React + TypeScript).
+// ESLint flat config for TYPEITTESTIT (Astro + Preact + TypeScript).
 //
 // Version pairing notes (ESLint 10 was just released and the ecosystem is
 // split, so everything is pinned):
@@ -31,7 +31,8 @@ export default [
       ...reactPlugin.configs.flat.recommended.plugins,
       "react-hooks": reactHooks,
     },
-    settings: { react: { version: "detect" } },
+    // Preact runs the React API through preact/compat.
+    settings: { react: { version: "18.3" } },
     languageOptions: {
       globals: { ...globals.browser },
     },
@@ -48,6 +49,10 @@ export default [
       "react/react-in-jsx-scope": "off",
       // TypeScript already validates props
       "react/prop-types": "off",
+      // Preact writes this one the way HTML does.
+      "react/no-unknown-property": ["error", { ignore: ["spellcheck"] }],
+      // French puts a narrow no-break space before ; ! and ?
+      "no-irregular-whitespace": ["error", { skipTemplates: true }],
     },
   },
   {

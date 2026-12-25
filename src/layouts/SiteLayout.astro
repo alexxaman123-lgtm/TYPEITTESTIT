@@ -1,295 +1,97 @@
 ---
-import "../index.css";
-import "../red-moon-theme.css";
-import { THEMES, DEFAULT_THEME } from "../lib/themes";
-import { LOCALES, LOCALE_META, withLocalePrefix, type Locale } from "../lib/i18n";
-
-export type PageKey =
-  | "home"
-  | "about"
-  | "contact"
-  | "leaderboard"
-  | "privacy-policy"
-  | "terms-of-use"
-  | "account";
-
-const PAGE_ROOT_PATH: Record<PageKey, string> = {
-  home: "/",
-  about: "/about/",
-  contact: "/contact/",
-  leaderboard: "/leaderboard/",
-  "privacy-policy": "/privacy-policy/",
-  "terms-of-use": "/terms-of-use/",
-  account: "/account/",
-};
-
-interface AlternateLink {
-  hreflang: string;
-  href: string;
-}
+import "../styles/global.css";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url";
+import dela from "../styles/fonts/dela-gothic-ja.woff2?url";
+import onest from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header";
+import { uiText } from "../i18n/ui";
+import { LOCALE_META, LOCALES, stripLocalePrefix, tr, withLocalePrefix, type Locale } from "../lib/i18n";
+import { DEFAULT_THEME, THEME_KEY, THEMES } from "../lib/themes";
+import { guidesPath } from "../seo/routes";
+import { BRAND, pageNodes, SITE, siteNodes } from "../seo/site";
 
 interface Props {
   title: string;
   description: string;
-  pageKey?: PageKey;
-  canonicalPath?: string;
-  structuredData?: Record<string, unknown>[];
+  /** Path of this page, with its language prefix and a trailing slash. */
+  path: string;
   locale?: Locale;
-  alternates?: AlternateLink[];
+  /** Languages this page exists in. Empty for pages without a translation. */
+  translations?: readonly Locale[];
   noindex?: boolean;
+  type?: string;
+  modified?: string;
+  crumbs?: Array<[string, string]>;
+  /** Extra schema.org nodes. */
+  nodes?: Array<Record<string, unknown>>;
+  /** Pages that begin with a full-screen scene let the header float over it. */
+  floating?: boolean;
 }
-
-const {
-  title,
-  description,
-  pageKey,
-  canonicalPath,
-  structuredData = [],
-  locale = "en",
-  alternates = [],
-  noindex = false,
-} = Astro.props;
-
-const siteUrl = "https://typeittestit.com";
-const meta = LOCALE_META[locale as Locale] ?? LOCALE_META.en;
-const rootPath = pageKey ? PAGE_ROOT_PATH[pageKey] : undefined;
-const resolvedCanonicalPath = canonicalPath ?? (rootPath ? withLocalePrefix(locale as Locale, rootPath) : "/");
-const canonicalUrl = `${siteUrl}${resolvedCanonicalPath}`;
-const localizedBrand = meta.brand;
-const localizedImageAlt = `${meta.brand}, ${meta.imageAltSuffix}`;
-const themeMap = Object.fromEntries(
-  THEMES.map((theme) => [theme.id, { type: theme.type, variables: theme.variables }])
-);
-
-const isPrivatePage = pageKey === "account" || noindex;
-const robotsContent = isPrivatePage
-  ? "noindex, follow"
-  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-
-const SEO_DESCRIPTION_SUFFIX: Record<Locale, string> = {
-  en: "Practice free typing tests and improve WPM and accuracy with GOATTYPE.",
-  es: "Practica gratis con pruebas cronometradas, controla WPM y precisión, y mejora tu mecanografía online con GOATTYPE.",
-  de: "Übe kostenlos mit zeitgesteuerten Tests, verfolge WPM und Genauigkeit und verbessere deine Tippfähigkeiten online mit GOATTYPE.",
-  fr: "Entraînez-vous gratuitement avec des tests chronométrés, suivez le WPM et la précision, et progressez en ligne avec GOATTYPE.",
-  it: "Esercitati gratis con test a tempo, controlla WPM e precisione e migliora la digitazione online con GOATTYPE.",
-  pt: "Pratique grátis com testes cronometrados, acompanhe WPM e precisão e melhore sua digitação online com GOATTYPE.",
-  pl: "Ćwicz bezpłatnie w testach na czas, śledź WPM i dokładność oraz rozwijaj umiejętność pisania online z GOATTYPE.",
-  tr: "Ücretsiz süreli testlerle pratik yapın, WPM ve doğruluğu izleyin ve GOATTYPE ile yazma becerinizi geliştirin.",
-  uk: "Практикуйтеся безкоштовно з тестами на час, відстежуйте WPM і точність та покращуйте навички друку з GOATTYPE.",
-  id: "Berlatih gratis dengan tes berwaktu, pantau WPM dan akurasi, lalu tingkatkan keterampilan mengetik bersama GOATTYPE.",
-  zh: "无需安装或注册，即可在浏览器中免费进行限时练习、查看每分钟字数和准确率，并使用多语言内容持续提升打字速度、键盘熟练度与输入稳定性，并可随时免费使用。",
-  ja: "インストールや登録は不要です。ブラウザで無料の時間制テストに挑戦し、WPMと正確性を確認しながら、GOATTYPEでタイピング速度とキーボード操作を継続的に上達させましょう。",
-  ko: "브라우저에서 무료 테스트를 연습하고 WPM과 정확도를 확인하며 GOATTYPE으로 타이핑 실력을 높이세요.",
-};
-
-function fitMetaDescription(value: string, suffix: string): string {
-  let result = value.trim();
-  if (result.length < 94) result = `${result} ${suffix}`;
-  if (result.length <= 160) return result;
-  const candidate = result.slice(0, 159);
-  const lastSpace = candidate.lastIndexOf(" ");
-  result = candidate.slice(0, lastSpace >= 94 ? lastSpace : 159).replace(/[,:;–—-]+$/u, "").trimEnd();
-  return /[.!?。！？]$/u.test(result) ? result : `${result}.`;
-}
-
-const metaDescription = fitMetaDescription(description, SEO_DESCRIPTION_SUFFIX[locale as Locale] ?? SEO_DESCRIPTION_SUFFIX.en);
-
-const generatedAlternates: AlternateLink[] = rootPath && !isPrivatePage
-  ? [
-      ...LOCALES.map((l) => ({ hreflang: LOCALE_META[l].htmlLang, href: `${siteUrl}${withLocalePrefix(l, rootPath)}` })),
-      { hreflang: "x-default", href: `${siteUrl}${rootPath}` },
-    ]
-  : alternates;
-const hreflangLinks = Array.from(new Map(generatedAlternates.map((alternate) => [alternate.hreflang, alternate])).values());
-
-const breadcrumbData: Record<string, unknown>[] = [];
-if (canonicalPath && canonicalPath.startsWith("/blog/") && canonicalPath !== "/blog/") {
-  breadcrumbData.push({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "GOATTYPE", item: `${siteUrl}/` },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog/` },
-      { "@type": "ListItem", position: 3, name: title, item: canonicalUrl },
-    ],
-  });
-}
-const allStructuredData = [...structuredData, ...breadcrumbData];
-
-const ogLocaleAlternates = rootPath
-  ? LOCALES.filter((l) => l !== locale).map((l) => LOCALE_META[l].bcp47.replace("-", "_"))
-  : [];
+const { title, description, path, locale = "en", translations = [], noindex = false, type, modified, crumbs, nodes = [], floating = false } = Astro.props;
+const meta = LOCALE_META[locale], url = SITE + path, base = stripLocalePrefix(path);
+const alternates = noindex || translations.length < 2 ? [] : [...translations.map((l) => [LOCALE_META[l].htmlLang, SITE + withLocalePrefix(l, base)]), ...(translations.includes("en") ? [["x-default", SITE + base]] : [])];
+const graph = { "@context": "https://schema.org", "@graph": [...siteNodes(), ...pageNodes({ path, title, description, locale, type, modified, crumbs }), ...nodes] };
+const themes = Object.fromEntries(THEMES.map((t) => [t.id, [t.type, t.variables]]));
+const image = `${SITE}/og/${locale}.jpg`;
+// Only show a language if switching to it lands on a page that exists.
+const languages = LOCALES.map((l) => ({ code: LOCALE_META[l].htmlLang, name: LOCALE_META[l].nativeName, href: translations.includes(l) ? withLocalePrefix(l, base) : withLocalePrefix(l, "/"), current: l === locale }));
+const nav = [
+  { label: uiText(locale, "test"), href: withLocalePrefix(locale, "/") },
+  { label: tr(locale, "nav", "leaderboard"), href: withLocalePrefix(locale, "/leaderboard/") },
+  { label: uiText(locale, "keyboardTest"), href: withLocalePrefix(locale, "/keyboard-test/") },
+  { label: uiText(locale, "guides"), href: guidesPath(locale) },
+  { label: tr(locale, "nav", "about"), href: withLocalePrefix(locale, "/about/") },
+].map((l) => ({ ...l, current: l.href === path }));
+const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMenu", "typingHistory", "homeAria", "primaryNav", "theme"].map((k) => [k, tr(locale, "nav", k)])), ...Object.fromEntries(["welcome", "googleOptional", "continueGoogle", "chooseUsername", "usernameHelp", "username", "usernamePlaceholder", "usernameRules", "saving", "continue", "signInBeforeUsername", "usernameTaken", "usernamePermissions", "couldNotSave", "close"].map((k) => [k, tr(locale, "tester", k)])), themesTitle: uiText(locale, "themesTitle") } as Record<string, string>;
 ---
 <!doctype html>
-<html lang={meta.htmlLang}>
+<html lang={meta.htmlLang} class="dark">
   <head>
-    <script is:inline src="/ga-init.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGDYN5GEJT"></script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js?client=ca-pub-9769426845506731" crossorigin="anonymous"></script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
-    <meta name="description" content={metaDescription} />
-    <meta name="robots" content={robotsContent} />
-    <meta name="googlebot" content={robotsContent} />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="author" content={localizedBrand} />
-    <link rel="canonical" href={canonicalUrl} />
-    {hreflangLinks.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={localizedBrand} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={metaDescription} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content={meta.bcp47.replace("-", "_")} />
-    {ogLocaleAlternates.map((code) => <meta property="og:locale:alternate" content={code} />)}
-    <meta property="og:image" content={`${siteUrl}/og-image.png`} />
-    <meta property="og:image:alt" content={localizedImageAlt} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
-    <meta name="twitter:image:alt" content={localizedImageAlt} />
-
-    <meta name="theme-color" content="#080002" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    {allStructuredData.map((data) => (
-      <script type="application/ld+json" set:html={JSON.stringify(data)} />
-    ))}
-
-    <script is:inline define:vars={{ themeMap, defaultTheme: DEFAULT_THEME }}>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <link rel="canonical" href={url} />
+    {alternates.map(([lang, href]) => <link rel="alternate" hreflang={lang} href={href} />)}
+    <script is:inline define:vars={{ themes, first: DEFAULT_THEME, key: THEME_KEY }}>
       (() => {
-        try {
-          const saved = localStorage.getItem('goattype-theme-v7');
-          const themes = themeMap;
-          const themeId = (saved && themes[saved]) ? saved : defaultTheme;
-          const theme = themes[themeId];
-          if (!theme) return;
-          const root = document.documentElement;
-          root.dataset.theme = themeId;
-          if (theme.type === 'dark') {
-            root.classList.add('dark');
-            root.style.colorScheme = 'dark';
-          } else {
-            root.classList.remove('dark');
-            root.style.colorScheme = 'light';
-          }
-          Object.entries(theme.variables).forEach(([name, value]) => root.style.setProperty(name, value));
-        } catch {
-          // Theme loading is cosmetic and must never block page rendering.
-        }
+        let id = first; try { id = localStorage.getItem(key) || first; } catch { /* storage blocked */ }
+        const theme = themes[id] ? id : first, root = document.documentElement, [type, vars] = themes[theme];
+        root.dataset.theme = theme; root.classList.toggle("dark", type === "dark"); root.style.colorScheme = type;
+        for (const name in vars) root.style.setProperty(name, vars[name]);
       })();
     </script>
+    <link rel="preload" as="font" type="font/woff2" href={locale === "ja" ? dela : anybody} crossorigin />
+    {locale !== "ja" && <link rel="preload" as="font" type="font/woff2" href={onest} crossorigin />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#050203" />
+    <meta property="og:type" content={type === "Article" ? "article" : "website"} />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={meta.bcp47.replace("-", "_")} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${BRAND}, ${meta.imageAltSuffix}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, "\\u003c")} />
+    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-SGDYN5GEJT"></script>
+    <script is:inline src="/ga-init.js" defer></script>
+    <script async is:inline src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9769426845506731" crossorigin="anonymous"></script>
   </head>
-  <body>
-    <slot />
-    <script is:inline>
-      // Preserve entrance animation while revealing sections slightly before
-      // they reach the viewport. There is no page-wide stagger index, so later
-      // content never inherits the former multi-second loading delay.
-      (() => {
-        const elements = Array.from(document.querySelectorAll('[data-reveal], [data-reveal-group]'));
-        if (!elements.length) return;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion || !('IntersectionObserver' in window)) {
-          elements.forEach((element) => element.classList.add('reveal-visible'));
-          return;
-        }
-        const revealObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('reveal-visible');
-            revealObserver.unobserve(entry.target);
-          });
-        }, { threshold: 0.02, rootMargin: '0px 0px 18% 0px' });
-        elements.forEach((element) => revealObserver.observe(element));
-      })();
-
-      (() => {
-        const footers = Array.from(document.querySelectorAll('[data-footer-parallax]'));
-        if (!footers.length) return;
-
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const update = () => {
-          const viewport = window.innerHeight || 1;
-          footers.forEach((footer) => {
-            const wordmark = footer.querySelector('[data-footer-wordmark]');
-            if (!wordmark) return;
-
-            const rect = footer.getBoundingClientRect();
-            const progress = Math.max(0, Math.min(1, (viewport - rect.top) / (viewport + rect.height)));
-            const offset = reducedMotion ? 0 : 150 - progress * 300;
-            wordmark.style.transform = `translate3d(-50%, ${offset.toFixed(1)}px, 0)`;
-          });
-        };
-
-        let frame = 0;
-        const onScroll = () => {
-          if (frame) return;
-          frame = window.requestAnimationFrame(() => {
-            frame = 0;
-            update();
-          });
-        };
-
-        update();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll, { passive: true });
-      })();
-
-      (() => {
-        const loadDeferredVideos = () => {
-          const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-deferred-video]'));
-          videos.forEach((video) => {
-            const src = video.dataset.deferredVideo;
-            if (!src || video.currentSrc || video.src) return;
-            video.muted = true;
-            video.defaultMuted = true;
-            video.volume = 0;
-            video.src = src;
-            video.load();
-            const play = () => {
-              video.muted = true;
-              video.volume = 0;
-              void video.play().catch(() => {});
-            };
-            if (video.readyState >= 2) play();
-            else video.addEventListener('loadeddata', play, { once: true });
-          });
-        };
-
-        const schedule = () => {
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadDeferredVideos, { timeout: 1200 });
-          } else {
-            window.setTimeout(loadDeferredVideos, 500);
-          }
-        };
-
-        if (document.readyState === 'complete') schedule();
-        else window.addEventListener('load', schedule, { once: true });
-      })();
-
-      (() => {
-        const motionElements = Array.from(document.querySelectorAll('[data-motion-defer]'));
-        if (!motionElements.length) return;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion || !('IntersectionObserver' in window)) {
-          motionElements.forEach((element) => element.setAttribute('data-motion-defer', 'active'));
-          return;
-        }
-        const motionObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.setAttribute('data-motion-defer', 'active');
-            motionObserver.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px 25% 0px' });
-        motionElements.forEach((element) => motionObserver.observe(element));
-      })();
+  <body class:list={[{ "has-bar": !floating }]}>
+    <Header client:load nav={nav} languages={languages} t={words} home={withLocalePrefix(locale, "/")} account={withLocalePrefix(locale, "/account/")} />
+    <main><slot /></main>
+    <Footer locale={locale} />
+    <script>
+      import "../scripts/motion";
     </script>
   </body>
 </html>

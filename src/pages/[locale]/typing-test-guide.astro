@@ -1,45 +1,23 @@
 ---
+import PageHead from "../../components/page/PageHead.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import Header from "../../components/Header";
-import Footer from "../../components/Footer";
-import { GUIDE_COPY, GUIDE_LOCALES, GUIDE_SLUG, type GuideLocale } from "../../lib/guideLocales";
-import { LOCALE_META, withLocalePrefix } from "../../lib/i18n";
+import { GUIDE_COPY, GUIDE_SLUG, type GuideLocale } from "../../lib/guideLocales";
+import { withLocalePrefix } from "../../lib/i18n";
+import { GUIDE_LOCALES } from "../../seo/routes";
+import { articleNode } from "../../seo/site";
 
-export function getStaticPaths() {
-  return GUIDE_LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
-}
-interface Props { locale: GuideLocale }
-const { locale } = Astro.props;
-const copy = GUIDE_COPY[locale];
-const siteUrl = "https://typeittestit.com";
-const canonicalPath = withLocalePrefix(locale, GUIDE_SLUG);
-const alternates = GUIDE_LOCALES.map((code) => ({ hreflang: LOCALE_META[code].htmlLang, href: siteUrl + withLocalePrefix(code, GUIDE_SLUG) }));
-const structuredData = [
-  { "@context": "https://schema.org", "@type": "Article", headline: copy.h1, description: copy.description, inLanguage: LOCALE_META[locale].htmlLang, datePublished: "2026-12-03", dateModified: "2026-12-03", author: { "@type": "Organization", name: "GOATTYPE" }, publisher: { "@type": "Organization", name: "GOATTYPE" }, mainEntityOfPage: siteUrl + canonicalPath },
-  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: LOCALE_META[locale].htmlLang, mainEntity: copy.faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-];
+export const getStaticPaths = () => GUIDE_LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: GuideLocale };
+const copy = GUIDE_COPY[locale], path = withLocalePrefix(locale, GUIDE_SLUG), home = withLocalePrefix(locale, "/");
+const crumbs: Array<[string, string]> = [["GOATTYPE", home], ...(locale === "ja" ? [["ガイド", "/ja/guide/"] as [string, string]] : []), [copy.crumb, path]];
 ---
-<SiteLayout title={copy.title} description={copy.description} canonicalPath={canonicalPath} locale={locale} alternates={alternates} structuredData={structuredData}>
-  <div class="relative min-h-screen">
-    <Header client:idle locale={locale} />
-    <main>
-      <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <h1 class="font-heading-3 text-ink">{copy.h1}</h1>
-        <p class="mt-6 font-body text-text-muted">{copy.intro}</p>
-        <div class="mt-8 rounded-[24px] border border-hairline bg-canvas p-6 text-center shadow-sm">
-          <a href={withLocalePrefix(locale, "/#tester")} class="inline-block rounded-full bg-accent px-6 py-3 font-link text-canvas">{copy.cta}</a>
-        </div>
-        {copy.sections.map((s) => (<><h2 class="mt-10 font-heading-4 text-ink">{s.title}</h2><p class="mt-3 font-body text-text-muted">{s.body}</p></>))}
-        <h2 class="mt-10 font-heading-4 text-ink">{copy.faqTitle}</h2>
-        <div class="mt-6 flex flex-col gap-5">
-          {copy.faqs.map((f) => (<div class="rounded-[24px] border border-hairline bg-canvas p-5 shadow-sm"><p class="font-heading-6 text-ink">{f.q}</p><p class="mt-2 font-body-sm text-text-muted">{f.a}</p></div>))}
-        </div>
-        <h2 class="mt-10 font-heading-4 text-ink">{copy.moreTitle}</h2>
-        <ul class="mt-3 list-disc pl-6 font-body text-text-muted">
-          <li><a href={withLocalePrefix(locale, "/keyboard-test/")} class="text-accent underline">{copy.moreKeyboard}</a></li>
-        </ul>
-      </article>
-    </main>
-    <Footer locale={locale} />
-  </div>
+<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={GUIDE_LOCALES} type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: copy.h1, description: copy.description, locale, published: "2026-12-03", modified: "2026-12-25" })]}>
+  <PageHead title={copy.h1} intro={copy.intro} crumbs={crumbs} />
+  <article class="body"><div class="prose">
+    {copy.sections.map(([title, paragraphs]) => <><h2>{title}</h2>{paragraphs.map((p) => <p>{p}</p>)}</>)}
+    {locale !== "ja" && <p class="cite">Dhakal, Feit, Kristensson, Oulasvirta: <a href="https://userinterfaces.aalto.fi/136Mkeystrokes/" hreflang="en">Observations on Typing from 136 Million Keystrokes</a>, CHI 2018.</p>}
+    <h2>{copy.faqTitle}</h2>
+    {copy.faqs.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="cta"><a class="key key-main" href={home}>{copy.cta}</a><a class="key" href={withLocalePrefix(locale, "/keyboard-test/")}>{copy.keyboard}</a></p>
+  </div></article>
 </SiteLayout>

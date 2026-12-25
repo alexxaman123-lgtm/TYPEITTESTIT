@@ -1,12 +1,7 @@
 ---
-import LocalizedKeyboardTestPage from "../../components/LocalizedKeyboardTestPage.astro";
-import { LOCALES } from "../../lib/i18n";
-import type { KeyboardPageLocale } from "../../lib/keyboardTestLocales";
-
-export function getStaticPaths() {
-  return LOCALES.filter((locale): locale is KeyboardPageLocale => locale !== "en").map((locale) => ({ params: { locale }, props: { locale } }));
-}
-interface Props { locale: KeyboardPageLocale }
-const { locale } = Astro.props;
+import Page from "../../components/page/KeyboardPage.astro";
+import { LOCALES, type Locale } from "../../lib/i18n";
+export const getStaticPaths = () => LOCALES.filter((l) => l !== "en").map((locale) => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: Locale };
 ---
-<LocalizedKeyboardTestPage locale={locale} />
+<Page locale={locale} />

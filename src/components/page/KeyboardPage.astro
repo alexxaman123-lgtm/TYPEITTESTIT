@@ -1,0 +1,22 @@
+---
+import { KEYBOARD } from "../../i18n/keyboard";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { uiText } from "../../i18n/ui";
+import { appNode } from "../../seo/site";
+import KeyboardLab from "../keyboard/KeyboardLab";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, copy = KEYBOARD[locale], path = withLocalePrefix(locale, "/keyboard-test/"), home = withLocalePrefix(locale, "/");
+const first = locale === "ja" ? "jis" : ["es", "de", "fr", "it", "pt", "tr", "uk"].includes(locale) ? "iso" : "ansi";
+---
+<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", home], [copy.name, path]]} nodes={[appNode({ path, name: copy.name, alternateName: copy.also, description: copy.description, locale, features: copy.sections.map(([h]) => h) })]}>
+  <PageHead title={copy.h1} intro={copy.intro} />
+  <KeyboardLab client:load t={copy.ui} first={first} />
+  <div class="body" style="padding-top:0"><div class="prose">
+    {copy.sections.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
+    <h2>{copy.faqTitle}</h2>
+    {copy.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="cta"><a class="key key-main" href={home}>{uiText(locale, "test")}</a></p>
+  </div></div>
+</SiteLayout>

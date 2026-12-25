@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo TYPEITTESTIT - local development server
+echo GOATTYPE - your website, running on this computer only
 echo.
 if not exist package.json (
   echo ERROR: package.json was not found in this folder.
@@ -18,6 +18,6 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo Starting TYPEITTESTIT...
+echo Starting. Open http://localhost:4321 in your browser. Close this window to stop.
 call npm run dev
 pause

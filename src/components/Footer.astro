@@ -1,0 +1,25 @@
+---
+import { uiText } from "../i18n/ui";
+import { LOCALE_META, LOCALES, tr, withLocalePrefix, type Locale } from "../lib/i18n";
+import { guidesPath } from "../seo/routes";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const at = (path: string) => withLocalePrefix(locale, path);
+const columns: Array<[string, Array<[string, string]>]> = [
+  [tr(locale, "footer", "practiceHeading"), [[uiText(locale, "test"), at("/")], [uiText(locale, "keyboardTest"), at("/keyboard-test/")], [tr(locale, "nav", "leaderboard"), at("/leaderboard/")], [tr(locale, "nav", "typingHistory"), at("/account/")]]],
+  [uiText(locale, "guides"), locale === "ja"
+    ? [["タイピング速度の平均", "/ja/typing-speed-average/"], ["ローマ字表", "/ja/romaji-table/"], ["ホームポジション練習", "/ja/home-position/"], ["タイピングテストの見方", "/ja/typing-test-guide/"]]
+    : [[uiText(locale, "guides"), guidesPath(locale)], ...(guidesPath(locale) === "/blog/" ? [] : [["Blog (English)", "/blog/"] as [string, string]]), [tr(locale, "footer", "faq"), at("/#faq")]]],
+  [LOCALE_META[locale].brand, [[tr(locale, "footer", "about"), at("/about/")], [tr(locale, "footer", "contact"), at("/contact/")], [tr(locale, "footer", "privacy"), at("/privacy-policy/")], [tr(locale, "footer", "terms"), at("/terms-of-use/")]]],
+];
+---
+<footer class="foot">
+  <div class="foot-mark" aria-hidden="true"><div class="foot-walk" data-walk></div><div class="foot-word" data-gallop>{[..."GOATTYPE"].map((c) => <span>{c}</span>)}</div></div>
+  <div class="wrap foot-grid">
+    <p class="foot-about">{tr(locale, "footer", "description")}</p>
+    {columns.map(([name, links]) => <nav aria-label={name}><h2>{name}</h2><ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></nav>)}
+  </div>
+  <div class="wrap foot-langs">{LOCALES.map((l) => <a href={withLocalePrefix(l, "/")} hreflang={LOCALE_META[l].htmlLang} lang={LOCALE_META[l].htmlLang} aria-current={l === locale ? "true" : undefined}>{LOCALE_META[l].nativeName}</a>)}</div>
+  <p class="wrap foot-end"><span>© {new Date().getFullYear()} GOATTYPE</span><span>{tr(locale, "footer", "tagline")}</span></p>
+</footer>

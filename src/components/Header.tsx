@@ -1,236 +1,106 @@
-import GoatMark from "./GoatMark";
-import { useEffect, useState, type MouseEvent } from "react";
-import { cn } from "../utils/cn";
-import { navigateTo } from "../utils/navigation";
-import { supabase } from "../supabaseClient";
-import type { Locale } from "../lib/i18n";
-import { LOCALE_META, localePrefix, tr, withLocalePrefix } from "../lib/i18n";
-import AuthModal from "./AuthModal";
-import UsernameModal from "./UsernameModal";
-import ThemePicker from "./ThemePicker";
-import LanguagePicker from "./LanguagePicker";
+import { useEffect, useRef, useState } from "react";
 import { getCachedAvatarUrl, getCachedUsername, setCachedAvatarUrl, setCachedUsername } from "../lib/accountCache";
+import { getSupabase, hasSession, signInWithGoogle } from "../lib/session";
+import { applyTheme, currentTheme, THEMES } from "../lib/themes";
+import GoatLogo from "./GoatLogo";
+import UsernameModal from "./UsernameModal";
 
+interface Link { label: string; href: string; current: boolean }
+interface Props { nav: Link[]; languages: Array<{ code: string; name: string; href: string; current: boolean }>; t: Record<string, string>; home: string; account: string }
+type Panel = "themes" | "languages" | "menu" | null;
 
-function MenuIcon({ open }: { open: boolean }) {
+/** A theme drawn as the place it is: its own sky, moon and ridge. */
+export function ThemeSwatch({ colors }: { colors: readonly string[] }) {
+  const [sky, moon, accent, ink] = colors;
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      {open ? <path d="M6 6l12 12M18 6l-12 12" strokeLinecap="round" /> : <path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round" />}
-    </svg>
+    <svg viewBox="0 0 128 76" aria-hidden="true"><rect width="128" height="76" fill={sky} /><circle className="t-moon" cx="86" cy="38" r="17" fill={moon} /><path d="M0 60 18 44l12 8 20-19 17 21 12-7 18 13 14-9 17 11v14H0Z" fill={moon} opacity=".34" /><path d="M0 68c22-9 38-2 58-6s36-11 70-3v17H0Z" fill={sky} stroke={accent} strokeWidth="1.6" /><path d="M10 13h34M10 21h22" stroke={ink} strokeWidth="4" strokeLinecap="round" /></svg>
   );
 }
 
-function handleInternalNavigation(event: MouseEvent<HTMLAnchorElement>, href: string): void {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-  if (href.startsWith("/") && !href.startsWith("/#")) return;
-  if (href.startsWith("/#")) return;
-  navigateTo(href);
-}
+const Icon = ({ d }: { d: string }) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
-// Small circular avatar used in the header account pill: the user's Google
-// profile photo when available (from Supabase auth user_metadata), else an
-// initial-letter placeholder in the site's accent color so the pill never
-// looks empty while signed in. Falls back to the initial if the image URL
-// fails to load (blocked, expired, or otherwise broken).
-function HeaderAvatar({ avatarUrl, username, size }: { avatarUrl: string | null; username: string | null; size: number }) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const style = { width: size, height: size };
-  if (avatarUrl && !imgFailed) {
-    return <img src={avatarUrl} alt="" referrerPolicy="no-referrer" onError={() => setImgFailed(true)} style={style} className="shrink-0 rounded-full object-cover ring-1 ring-hairline" />;
-  }
-  const initial = (username || "?").trim().charAt(0).toUpperCase() || "?";
-  return <span style={style} className="flex shrink-0 items-center justify-center rounded-full bg-accent/15 font-semibold text-accent" aria-hidden="true">{initial}</span>;
-}
+export default function Header({ nav, languages, t, home, account }: Props) {
+  const [panel, setPanel] = useState<Panel>(null), [login, setLogin] = useState(false), [failed, setFailed] = useState(""), [naming, setNaming] = useState(false);
+  const [user, setUser] = useState<{ name: string | null; picture: string | null } | null>(null), [theme, setTheme] = useState("");
+  const bar = useRef<HTMLElement>(null), card = useRef<HTMLDivElement>(null);
 
-/**
- * Site header. Locale drives nav labels, hrefs, and copy through LOCALE_META
- * and tr() -- see Footer.tsx, LanguagePicker.tsx, AuthModal.tsx, and
- * UsernameModal.tsx for the same pattern. Adding a new locale means adding
- * one entry to src/lib/i18n.ts, not a new component file, so structural
- * changes (layout, animation, auth flow) only ever need to be made once.
- */
-export default function Header({ locale = "en" as Locale }: { locale?: Locale }) {
-  const meta = LOCALE_META[locale] ?? LOCALE_META.en;
-  const prefix = localePrefix(locale);
-
-  const NAV_LINKS = [
-    { label: tr(locale, "nav", "leaderboard"), href: withLocalePrefix(locale, "/leaderboard/") },
-    { label: tr(locale, "nav", "about"), href: withLocalePrefix(locale, "/about/") },
-    { label: tr(locale, "nav", "contact"), href: withLocalePrefix(locale, "/contact/") },
-  ];
-  const typingHistoryLabel = tr(locale, "nav", "typingHistory");
-  const primaryNavLabel = tr(locale, "nav", "primaryNav");
-  const mobileNavLabel = tr(locale, "nav", "mobileNav");
-  const homeHref = withLocalePrefix(locale, "/");
-
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false);
-  // Seed from the locally cached username/avatar (written the last time we
-  // confirmed a session) so a returning signed-in visitor sees their name
-  // and photo in the same paint as the static Leaderboard/About/Contact
-  // links, instead of it popping in only after the Supabase auth + profile
-  // round trip resolves. The effect below still runs and corrects/clears
-  // this if the cache is stale (e.g. signed out on another tab).
-  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(getCachedUsername()));
-  const [username, setUsername] = useState<string | null>(() => getCachedUsername());
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(() => getCachedAvatarUrl());
-
+  // The bar turns solid once you scroll, and steps aside while you read on.
   useEffect(() => {
-    let frame = 0;
-    let lastScrolled = window.scrollY > 8;
-    setScrolled(lastScrolled);
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const next = window.scrollY > 8;
-        if (next === lastScrolled) return;
-        lastScrolled = next;
-        setScrolled(next);
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
+    let last = window.scrollY, frame = 0;
+    const run = () => { frame = 0; const y = window.scrollY, el = bar.current; if (!el) return; el.classList.toggle("is-solid", y > 30); if (Math.abs(y - last) > 6) { el.classList.toggle("is-away", y > last && y > 320); last = y; } };
+    const onScroll = () => { frame ||= requestAnimationFrame(run); }; run();
+    window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    let mounted = true;
-    const sync = async () => {
-      const { data: { user }, error } = await supabase.auth.getUser();
-      if (!mounted) return;
-      if (error || !user) {
-        setIsAuthenticated(false);
-        setUsername(null);
-        setAvatarUrl(null);
-        setCachedUsername(null);
-        setCachedAvatarUrl(null);
-        setIsUsernameModalOpen(false);
-        return;
-      }
-      setIsAuthenticated(true);
-      const metadataAvatar = typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : typeof user.user_metadata?.picture === "string" ? user.user_metadata.picture : null;
-      setAvatarUrl(metadataAvatar);
-      setCachedAvatarUrl(metadataAvatar);
-      const metadata = typeof user.user_metadata?.username === "string" ? user.user_metadata.username.trim() : null;
-      const { data: profile, error: profileError } = await supabase.from("profiles").select("username").eq("user_id", user.id).maybeSingle();
-      if (!mounted) return;
-      if (profileError) {
-        console.error("Could not load profile:", profileError.message);
-        setUsername(metadata);
-        setCachedUsername(metadata);
-        setIsUsernameModalOpen(!metadata);
-        return;
-      }
-      const current = profile?.username?.trim() || metadata || null;
-      setUsername(current);
-      setCachedUsername(current);
-      setIsUsernameModalOpen(!current);
-    };
-    void sync();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_OUT") {
-        setIsAuthenticated(false);
-        setUsername(null);
-        setAvatarUrl(null);
-        setCachedUsername(null);
-        setCachedAvatarUrl(null);
-        setIsUsernameModalOpen(false);
-        setIsAuthModalOpen(false);
-      } else if (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "USER_UPDATED") {
-        void sync();
-        if (event === "SIGNED_IN") setIsAuthModalOpen(false);
-      }
-    });
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
+    setTheme(currentTheme());
+    const onTheme = (e: Event) => setTheme((e as CustomEvent<string>).detail), onLogin = () => setLogin(true);
+    window.addEventListener("themechange", onTheme); window.addEventListener("goat:login", onLogin);
+    return () => { window.removeEventListener("themechange", onTheme); window.removeEventListener("goat:login", onLogin); };
   }, []);
 
-  const loginLabel = tr(locale, "nav", "login");
-  const signedInLabel = tr(locale, "nav", "signedIn");
-  const accountHref = `${prefix}/account/`;
+  useEffect(() => {
+    if (!hasSession()) { setCachedUsername(null); setCachedAvatarUrl(null); return; }
+    setUser({ name: getCachedUsername(), picture: getCachedAvatarUrl() });
+    let active = true, off = () => undefined as void;
+    void getSupabase().then((supabase) => {
+      const clear = () => { setUser(null); setNaming(false); setCachedUsername(null); setCachedAvatarUrl(null); };
+      const sync = async () => {
+        const { data, error } = await supabase.auth.getUser(); if (!active) return;
+        if (error || !data.user) { clear(); return; }
+        const info = data.user.user_metadata as Record<string, unknown>, text = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null), picture = text(info.avatar_url) ?? text(info.picture);
+        const { data: profile } = await supabase.from("profiles").select("username").eq("user_id", data.user.id).maybeSingle(); if (!active) return;
+        const name = text(profile?.username) ?? text(info.username);
+        setUser({ name, picture }); setCachedUsername(name); setCachedAvatarUrl(picture); setNaming(!name);
+      };
+      void sync();
+      const { data } = supabase.auth.onAuthStateChange((event) => { if (event === "SIGNED_OUT") clear(); else if (event === "SIGNED_IN" || event === "USER_UPDATED") { void sync(); setLogin(false); } });
+      off = () => data.subscription.unsubscribe();
+    }).catch(() => undefined);
+    return () => { active = false; off(); };
+  }, []);
 
-  // Signed-in states are now links to the account page (typing history,
-  // account info, linked email) -- the whole pill is clickable, not just
-  // the separate "Typing History" nav item next to it. The pill also shows
-  // the user's Google profile photo (or an initial-letter placeholder) next
-  // to their name.
-  const accountLabel = username ? (
-    <a href={accountHref} onClick={(event) => handleInternalNavigation(event, accountHref)} className="flex min-w-0 items-center gap-2 font-link text-ink hover:text-text-muted" title={username}>
-      <HeaderAvatar avatarUrl={avatarUrl} username={username} size={20} />
-      <span className="max-w-[100px] truncate">{username}</span>
-    </a>
-  ) : isAuthenticated ? (
-    <a href={accountHref} onClick={(event) => handleInternalNavigation(event, accountHref)} className="flex items-center gap-2 font-link text-ink hover:text-text-muted">
-      <HeaderAvatar avatarUrl={avatarUrl} username={username} size={20} />
-      <span>{signedInLabel}</span>
-    </a>
-  ) : (
-    <button type="button" onClick={() => setIsAuthModalOpen(true)} className="font-link text-ink hover:text-text-muted">{loginLabel}</button>
-  );
+  // Close panels with Escape or a click elsewhere.
+  useEffect(() => {
+    if (!panel && !login) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); setPanel(null); setLogin(false); } };
+    const down = (e: PointerEvent) => { if (panel && !bar.current?.contains(e.target as Node)) setPanel(null); };
+    document.addEventListener("keydown", key, true); document.addEventListener("pointerdown", down);
+    if (panel === "menu") document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", key, true); document.removeEventListener("pointerdown", down); document.body.style.overflow = ""; };
+  }, [panel, login]);
+  useEffect(() => { if (login) card.current?.querySelector<HTMLElement>(".key")?.focus(); }, [login]);
 
-  const mobileAccountLabel = username ? (
-    <a href={accountHref} onClick={(event) => handleInternalNavigation(event, accountHref)} className="flex min-w-0 items-center gap-1.5" title={username}>
-      <HeaderAvatar avatarUrl={avatarUrl} username={username} size={18} />
-      <span className="max-w-[56px] truncate text-[12px] font-semibold leading-none text-ink sm:max-w-[100px] sm:text-base">{username}</span>
-    </a>
-  ) : isAuthenticated ? (
-    <a href={accountHref} onClick={(event) => handleInternalNavigation(event, accountHref)} className="flex items-center gap-1.5">
-      <HeaderAvatar avatarUrl={avatarUrl} username={username} size={18} />
-      <span className="max-w-[64px] truncate whitespace-nowrap text-[12px] font-semibold leading-none text-ink sm:max-w-none sm:text-base">{signedInLabel}</span>
-    </a>
-  ) : (
-    <button type="button" onClick={() => setIsAuthModalOpen(true)} className="max-w-[72px] truncate whitespace-nowrap text-[12px] font-semibold leading-none text-ink hover:text-text-muted">{loginLabel}</button>
-  );
-
+  const toggle = (p: Panel) => setPanel((now) => (now === p ? null : p));
   return (
     <>
-      <header className="sticky top-3 z-50 w-full px-2 sm:top-6 sm:px-6 pointer-events-none">
-        <div className={cn("pointer-events-auto mx-auto flex h-12 min-w-0 max-w-7xl items-center gap-1.5 rounded-full border px-3 sm:h-14 sm:gap-2 sm:px-6", "border-hairline-soft bg-canvas-soft/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.18)]", scrolled && "bg-canvas-soft/55")}>
-          <a href={homeHref} onClick={(event) => handleInternalNavigation(event, homeHref)} className="flex min-w-0 flex-1 items-center select-none" aria-label={meta.brandParts.join("").trim() ? tr(locale, "nav", "homeAria") : meta.brand}>
-            <span className="font-title min-w-0 shrink truncate text-[14px] font-semibold leading-tight tracking-tight sm:text-xl">{meta.brandParts[0]}</span>
-            <span className="font-title hidden shrink-0 text-[14px] font-semibold leading-tight tracking-tight text-primary sm:inline sm:text-xl">{meta.brandParts[1]}</span>
-            <div className="hidden shrink-0 text-primary sm:block"><GoatMark /></div>
-          </a>
-          <nav className="hidden items-center gap-4 lg:gap-6 md:flex" aria-label={primaryNavLabel}>
-            {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} onClick={(event) => handleInternalNavigation(event, link.href)} className="whitespace-nowrap font-link text-ink hover:text-text-muted">{link.label}</a>
-            ))}
-          </nav>
-          <div className="hidden items-center gap-3 lg:gap-4 md:flex">
-            <ThemePicker locale={locale} />
-            <LanguagePicker locale={locale} />
-            {isAuthenticated && <a href={accountHref} onClick={(event) => handleInternalNavigation(event, accountHref)} className="whitespace-nowrap font-link text-ink hover:text-text-muted">{typingHistoryLabel}</a>}
-            <div className="inline-flex max-w-[180px] items-center rounded-full border border-hairline bg-canvas/55 px-4 py-2">{accountLabel}</div>
-          </div>
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:hidden">
-            <LanguagePicker locale={locale} />
-            <ThemePicker locale={locale} />
-            <div className="inline-flex max-w-[112px] items-center rounded-full border border-hairline bg-canvas/55 px-3 py-1.5">{mobileAccountLabel}</div>
-            <button type="button" onClick={() => setOpen((v) => !v)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-canvas/55 text-ink shadow-sm sm:h-9 sm:w-9" aria-label={open ? tr(locale, "nav", "closeMenu") : tr(locale, "nav", "openMenu")} aria-expanded={open}>
-              <MenuIcon open={open} />
-            </button>
+      <header ref={bar} className="top" data-keys={panel ? "" : undefined}>
+        <div className="top-row">
+          <a href={home} className="logo" aria-label={t.homeAria}><GoatLogo /><span aria-hidden="true">{[..."GOATTYPE"].map((c, i) => <b key={i} style={{ "--i": i } as Record<string, number>}>{c}</b>)}</span></a>
+          <nav aria-label={t.primaryNav} className={panel === "menu" ? "is-open" : ""}>{nav.map((l) => <a key={l.href} href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}</nav>
+          <div className="top-tools">
+            <button type="button" className="tool" aria-expanded={panel === "themes"} aria-label={t.themesTitle} onClick={() => toggle("themes")}><Icon d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500Z" /><span className="tool-label">{t.theme}</span></button>
+            <button type="button" className="tool" aria-expanded={panel === "languages"} aria-label={languages.find((l) => l.current)?.name} onClick={() => toggle("languages")}><Icon d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18ZM12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" /><span className="tool-label">{languages.find((l) => l.current)?.code.toUpperCase()}</span></button>
+            {user ? <a className="tool" href={account} title={user.name ?? t.signedIn}>{user.picture ? <img src={user.picture} alt="" referrerPolicy="no-referrer" width="26" height="26" /> : <Icon d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 4-6 8-6s8 2 8 6" />}<span className="name">{user.name ?? t.signedIn}</span></a>
+              : <button type="button" className="tool" aria-label={t.login} onClick={() => setLogin(true)}><Icon d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 4-6 8-6s8 2 8 6" /><span className="tool-label">{t.login}</span></button>}
+            <button type="button" className="tool burger" aria-expanded={panel === "menu"} aria-label={panel === "menu" ? t.closeMenu : t.openMenu} onClick={() => toggle("menu")}><Icon d={panel === "menu" ? "M6 6l12 12M18 6 6 18" : "M3 7h18M3 17h18"} /></button>
           </div>
         </div>
-        {open && (
-          <div className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-2xl border border-hairline-soft bg-canvas-soft/65 p-2 shadow-lg backdrop-blur-xl">
-            <nav className="flex flex-col gap-1" aria-label={mobileNavLabel}>
-              {isAuthenticated && <a href={accountHref} onClick={(event) => { handleInternalNavigation(event, accountHref); setOpen(false); }} className="rounded-xl px-4 py-3 font-link text-ink hover:bg-canvas/60">{typingHistoryLabel}</a>}
-              {NAV_LINKS.map((link) => (
-                <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 font-link text-ink hover:bg-canvas/60">{link.label}</a>
-              ))}
-            </nav>
-          </div>
-        )}
+        {panel === "themes" && <div className="drop"><div className="themes">{THEMES.map((th) => <button key={th.id} type="button" className="theme" aria-pressed={th.id === theme} onClick={(e) => applyTheme(th.id, { x: e.clientX || window.innerWidth / 2, y: e.clientY || 80 })}><ThemeSwatch colors={th.swatch} />{th.name}</button>)}</div></div>}
+        {panel === "languages" && <div className="drop drop-langs">{languages.map((l) => <a key={l.code} href={l.href} hrefLang={l.code} lang={l.code} aria-current={l.current ? "true" : undefined}>{l.name}</a>)}</div>}
       </header>
-      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} locale={locale} />
-      <UsernameModal isOpen={isUsernameModalOpen && isAuthenticated} initialUsername={username || ""} onSaved={(value) => { setUsername(value); setIsUsernameModalOpen(false); }} locale={locale} />
+      {login && (
+        <div className="modal" data-modal role="dialog" aria-modal="true" aria-label={t.welcome} onClick={(e) => { if (e.target === e.currentTarget) setLogin(false); }}>
+          <div className="modal-card" ref={card}>
+            <button type="button" className="tool modal-close" aria-label={t.close} onClick={() => setLogin(false)}><Icon d="M6 6l12 12M18 6 6 18" /></button>
+            <h2 className="display">{t.welcome}</h2><p>{t.googleOptional}</p>
+            <button type="button" className="key" onClick={() => { setFailed(""); void signInWithGoogle().then((e) => e && setFailed(e)).catch(() => setFailed(t.couldNotSave)); }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.560 12.250c0-.780-.070-1.530-.200-2.250H12v4.260h5.920c-.260 1.370-1.040 2.530-2.210 3.310v2.770h3.570c2.080-1.920 3.280-4.740 3.280-8.090z" fill="#4285F4" /><path d="M12 23c2.970 0 5.460-.980 7.280-2.660l-3.570-2.770c-.980.660-2.230 1.060-3.710 1.060-2.860 0-5.290-1.930-6.160-4.530H2.180v2.840C3.990 20.530 7.700 23 12 23z" fill="#34A853" /><path d="M5.840 14.090c-.220-.660-.350-1.360-.350-2.090s.130-1.430.350-2.090V7.070H2.180C1.430 8.550 1 10.220 1 12s.430 3.450 1.180 4.930l3.660-2.840z" fill="#FBBC05" /><path d="M12 5.380c1.620 0 3.060.560 4.210 1.640l3.150-3.150C17.450 2.090 14.970 1 12 1 7.700 1 3.990 3.470 2.180 7.070l3.660 2.840c.870-2.600 3.300-4.530 6.160-4.530z" fill="#EA4335" /></svg>{t.continueGoogle}</button>
+            {failed && <p role="alert" style={{ marginTop: 14 }}>{failed}</p>}
+          </div>
+        </div>
+      )}
+      {naming && <UsernameModal t={t} onSaved={(name) => { setUser((u) => ({ name, picture: u?.picture ?? null })); setCachedUsername(name); setNaming(false); }} />}
     </>
   );
 }

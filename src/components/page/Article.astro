@@ -1,0 +1,22 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { POSTS } from "../../seo/posts";
+import { articleNode } from "../../seo/site";
+import PageHead from "./PageHead.astro";
+
+/** An English guide. Its title, dates and neighbours come from one list, src/seo/posts.ts. */
+interface Props { slug: string; title: string; description: string; published: string; intro: string; modified?: string }
+const { slug, title, description, published, intro, modified = "2026-12-25" } = Astro.props;
+const path = `/blog/${slug}/`, post = POSTS.find((p) => p.slug === slug)!, at = POSTS.indexOf(post);
+const next = [1, 2, 3].map((n) => POSTS[(at + n) % POSTS.length]);
+const date = (iso: string) => new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+---
+<SiteLayout title={post.seoTitle} description={description} path={path} type="Article" modified={modified} crumbs={[["GOATTYPE", "/"], ["Guides", "/blog/"], [title, path]]} nodes={[articleNode({ path, title, description, locale: "en", published, modified })]}>
+  <PageHead title={title} intro={intro} crumbs={[["GOATTYPE", "/"], ["Guides", "/blog/"], [title, path]]} meta={`Updated ${date(modified)} · ${post.minutes} min read`} />
+  <article class="body"><div class="prose">
+    <slot />
+    <p class="cta"><a class="key key-main" href="/">Take a typing test</a><a class="key" href="/blog/">All guides</a></p>
+    <h2>Read next</h2>
+    <ul class="posts">{next.map((p) => <li><a href={`/blog/${p.slug}/`}><strong>{p.title}</strong><small>{p.minutes} min</small><span>{p.excerpt}</span></a></li>)}</ul>
+  </div></article>
+</SiteLayout>

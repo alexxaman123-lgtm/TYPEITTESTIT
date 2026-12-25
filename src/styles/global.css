@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./stage.css";
+@import "./home.css";
+@import "./pages.css";
+
+@theme {
+  --color-primary: var(--app-primary);
+  --color-on-primary: var(--app-on-primary);
+  --color-ink: var(--app-ink);
+  --color-ink-soft: var(--app-ink-soft);
+  --color-text-muted: var(--app-text-muted);
+  --color-text-faint: var(--app-text-faint);
+  --color-canvas: var(--app-canvas);
+  --color-canvas-soft: var(--app-canvas-soft);
+  --color-field: var(--app-field);
+  --color-hairline-soft: var(--app-hairline-soft);
+  --color-hairline: var(--app-hairline);
+  --color-accent: var(--app-accent);
+  --color-danger: var(--app-error);
+  --font-sans: var(--text-face);
+}

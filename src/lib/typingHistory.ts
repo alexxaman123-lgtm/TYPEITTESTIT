@@ -1,5 +1,5 @@
 import { supabase } from "../supabaseClient";
-import type { Difficulty } from "../data/texts";
+import type { Difficulty } from "../data/packs/types";
 
 export interface TypingHistoryInput {
   difficulty: Difficulty;
@@ -11,7 +11,7 @@ export interface TypingHistoryInput {
   correctChars: number;
   incorrectChars: number;
   totalTyped: number;
-  language: "en" | "es";
+  language: string;
   isCustom: boolean;
 }
 
@@ -64,7 +64,7 @@ export async function saveTypingHistory(result: TypingHistoryInput): Promise<boo
 
   if (!user) return false;
 
-  const { data, error } = await supabase.rpc("record_typing_history", {
+  const save = (language: string) => supabase.rpc("record_typing_history", {
     p_difficulty: result.difficulty,
     p_duration_sec: result.durationSec,
     p_target_duration_sec: result.targetDurationSec,
@@ -74,16 +74,19 @@ export async function saveTypingHistory(result: TypingHistoryInput): Promise<boo
     p_correct_chars: result.correctChars,
     p_incorrect_chars: result.incorrectChars,
     p_total_typed: result.totalTyped,
-    p_language: result.language,
+    p_language: language,
     p_is_custom: result.isCustom,
   });
+  let { data, error } = await save(result.language);
+  // Databases without the thirteen-language migration only take "en" and "es", and answer false to the rest.
+  if (!error && data === false && result.language !== "en") ({ data, error } = await save("en"));
 
   if (error) {
     console.error("Could not save typing history:", error.message);
     return false;
   }
 
-  return data !== null && data !== undefined;
+  return data !== null && data !== undefined && data !== false;
 }
 
 export async function fetchTypingHistory(limit = 50): Promise<TypingHistoryEntry[]> {
@@ -114,7 +117,7 @@ export async function fetchTypingHistory(limit = 50): Promise<TypingHistoryEntry
     correctChars: Number(row.correct_chars),
     incorrectChars: Number(row.incorrect_chars),
     totalTyped: Number(row.total_typed),
-    language: row.language === "es" ? "es" : "en",
+    language: String(row.language ?? "en"),
     isCustom: Boolean(row.is_custom),
     completedAt: row.completed_at,
   }));

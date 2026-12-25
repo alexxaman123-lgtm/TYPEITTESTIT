@@ -1,96 +1,64 @@
 export type GuideLocale = "es" | "de" | "pt" | "ja";
-export const GUIDE_LOCALES: GuideLocale[] = ["es", "de", "pt", "ja"];
 export const GUIDE_SLUG = "/typing-test-guide/";
 
-export interface GuideCopy {
-  title: string; description: string; h1: string; intro: string; cta: string; label: string;
-  sections: Array<{ title: string; body: string }>;
-  faqTitle: string; faqs: Array<{ q: string; a: string }>; moreTitle: string; moreKeyboard: string;
-}
+export interface GuideCopy { title: string; description: string; h1: string; intro: string; crumb: string; cta: string; keyboard: string; sections: Array<[string, string[]]>; faqTitle: string; faqs: Array<[string, string]> }
 
+/** What the test measures and how to use it, for languages without a full set of guides. */
 export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
   es: {
-    title: "Test de mecanografía online: cómo medir y mejorar tu velocidad | GOATTYPE",
-    description: "Guía del test de mecanografía online: cómo se calculan las palabras por minuto (WPM), qué es una buena velocidad de escritura y cómo mejorar tu precisión.",
-    h1: "Test de mecanografía online: cómo medir tu velocidad de escritura",
-    intro: "Un test de mecanografía te muestra un texto, cuenta el tiempo desde la primera tecla y calcula tus palabras por minuto (WPM), tu precisión y tus errores. Esta guía explica cómo se obtienen esos números y qué hacer para mejorarlos.",
-    cta: "Empezar el test de mecanografía", label: "Guía del test de mecanografía",
+    title: "Cómo funciona el test de mecanografía: WPM y precisión", crumb: "Guía",
+    description: "Qué miden las WPM, por qué cambian de una web a otra, cuál es una buena velocidad de escritura y cómo mejorarla con diez minutos al día.",
+    h1: "Cómo entender tu test de mecanografía", intro: "Un test de mecanografía te da un número, pero ese número depende de reglas. Aquí tienes cuáles son, qué resultado es bueno y cómo subirlo.",
+    cta: "Hacer el test", keyboard: "Comprobar mi teclado",
     sections: [
-      { title: "Qué son las palabras por minuto (WPM)", body: "En un test de velocidad de escritura una palabra equivale a cinco caracteres, espacios incluidos. Así el resultado no depende de que las palabras sean largas o cortas. Si escribes 250 caracteres en un minuto, tu velocidad es de 50 WPM." },
-      { title: "WPM bruto, WPM neto y precisión", body: "El WPM bruto cuenta todo lo que escribiste. El WPM neto resta los errores sin corregir, por lo que refleja mejor cuánto texto correcto produjiste. La precisión es el porcentaje de caracteres acertados. Para trabajos de oficina suelen importar el WPM neto y una precisión alta." },
-      { title: "Qué velocidad de escritura es buena", body: "Muchos adultos escriben alrededor de 40 WPM. Entre 50 y 70 WPM es una buena velocidad para trabajo de oficina, y por encima de 80 WPM se considera rápida. Son rangos orientativos, no reglas fijas." },
-      { title: "Cómo mejorar en el test", body: "Mira la pantalla y no el teclado, apoya los dedos en la fila base y busca primero precisión por encima del 95 %. Después sube la velocidad poco a poco. Haz sesiones cortas casi todos los días y repasa las letras en las que más fallas." },
-      { title: "Elige la duración adecuada", body: "El test de 1 minuto sirve para seguir tu progreso a diario. Los tests de 2, 3 y 5 minutos muestran cómo mantienes el ritmo cuando te cansas. Compara siempre resultados de la misma duración." },
+      ["Qué cuenta como palabra", ["Las palabras reales tienen distinta longitud, así que los tests usan una estándar: cinco caracteres, contando los espacios. Si escribes 250 caracteres correctos en un minuto, son 50 WPM, da igual que fueran cincuenta palabras cortas o treinta largas."]],
+      ["WPM y velocidad bruta", ["La velocidad bruta incluye todo lo que escribes, errores incluidos. Las WPM solo cuentan las palabras que están bien de principio a fin. Es la misma regla que usa Monkeytype.", "Un ejemplo: escribes 300 caracteres en un minuto y dejas un error en cuatro palabras de cinco letras. La velocidad bruta es de 60 WPM. Esas palabras y sus espacios suman 24 caracteres que no cuentan, así que tu resultado es de unas 55 WPM."]],
+      ["Qué velocidad es buena", ["En un estudio con 168.000 personas, la media fue de 52 WPM y una de cada diez superaba las 78 WPM. Para trabajar con comodidad importa más mantener la precisión por encima del 95 % que ganar las últimas cinco WPM."]],
+      ["Qué duración elegir", ["Un minuto es lo habitual y lo mejor para comparar. Quince o treinta segundos muestran tu velocidad máxima. Con tres o cinco minutos sabrás si puedes mantenerla, que es lo que más se parece a trabajar de verdad."]],
+      ["Cómo mejorar", ["Busca la velocidad a la que casi no fallas y quédate ahí unos días. Mira la pantalla, no las manos. Y después de cada test, practica las teclas que aparecen en «Teclas para practicar»: suelen ser pocas y siempre las mismas."]],
     ],
-    faqTitle: "Preguntas frecuentes",
-    faqs: [
-      { q: "¿El test de mecanografía de GOATTYPE es gratis?", a: "Sí. Es gratuito y no necesitas registrarte. Puedes elegir tests de 1, 2, 3 o 5 minutos." },
-      { q: "¿Cómo se calculan las palabras por minuto?", a: "Se dividen los caracteres escritos entre cinco y luego entre los minutos transcurridos. El WPM neto además descuenta los errores sin corregir." },
-      { q: "¿Puedo practicar en español?", a: "Sí. GOATTYPE ofrece textos de práctica en 13 idiomas, entre ellos el español." },
-    ],
-    moreTitle: "Más herramientas", moreKeyboard: "Prueba de teclado online",
+    faqTitle: "Preguntas", faqs: [["¿Conviene corregir los errores?", "Si lo notas en la misma palabra, sí: dos o tres pulsaciones salvan la palabra entera. Si lo notas cinco palabras después, sigue adelante."], ["¿Cuántas WPM piden en una oferta de trabajo?", "Depende del puesto. Para tareas de oficina suele bastar con 35 o 45; para introducir datos piden más. Manda siempre lo que diga la oferta."]],
   },
   de: {
-    title: "Schreibtest online: Tippgeschwindigkeit messen und verbessern | GOATTYPE",
-    description: "Ratgeber zum Schreibtest und Tipptest online: So werden Wörter pro Minute (WPM) berechnet, was eine gute Tippgeschwindigkeit ist und wie du schneller und genauer schreibst.",
-    h1: "Schreibtest online: So misst du deine Tippgeschwindigkeit",
-    intro: "Ein Schreibtest zeigt dir einen Text, startet die Zeit mit dem ersten Tastendruck und berechnet Wörter pro Minute (WPM), Genauigkeit und Fehler. Dieser Ratgeber erklärt, wie diese Werte entstehen und wie du sie verbesserst.",
-    cta: "Schreibtest starten", label: "Ratgeber Schreibtest",
+    title: "Schreibtest verstehen: WPM, Brutto und Genauigkeit", crumb: "Ratgeber",
+    description: "Was WPM wirklich misst, warum dein Ergebnis je nach Seite schwankt, welche Tippgeschwindigkeit gut ist und wie du sie in zehn Minuten am Tag steigerst.",
+    h1: "Dein Schreibtest, erklärt", intro: "Ein Schreibtest liefert eine Zahl, aber hinter der Zahl stecken Regeln. Hier steht, welche das sind, welches Ergebnis gut ist und wie es besser wird.",
+    cta: "Zum Schreibtest", keyboard: "Tastatur testen",
     sections: [
-      { title: "Was bedeutet Wörter pro Minute (WPM)", body: "Bei einem Tipptest zählt ein Wort fünf Zeichen, Leerzeichen eingeschlossen. So hängt das Ergebnis nicht von langen oder kurzen Wörtern ab. Wer in einer Minute 250 Zeichen tippt, kommt auf 50 WPM." },
-      { title: "Brutto-WPM, Netto-WPM und Genauigkeit", body: "Brutto-WPM zählt alles, was du getippt hast. Netto-WPM zieht unkorrigierte Fehler ab und zeigt, wie viel korrekter Text entstanden ist. Die Genauigkeit ist der Anteil richtiger Zeichen. Bei Bewerbungstests zählen meist Netto-WPM und hohe Genauigkeit." },
-      { title: "Was ist eine gute Tippgeschwindigkeit", body: "Viele Erwachsene schreiben etwa 40 WPM. 50 bis 70 WPM gelten im Büro als gut, über 80 WPM als schnell. Das sind grobe Richtwerte, keine festen Regeln." },
-      { title: "So wirst du besser", body: "Schau auf den Bildschirm statt auf die Tastatur, halte die Finger auf der Grundreihe und strebe zuerst eine Genauigkeit über 95 Prozent an. Erhöhe das Tempo danach schrittweise. Übe kurz, aber fast täglich, und wiederhole die Buchstaben mit den meisten Fehlern." },
-      { title: "Die passende Testdauer", body: "Der 1-Minuten-Test eignet sich für den täglichen Vergleich. Tests mit 2, 3 und 5 Minuten zeigen, wie gut du das Tempo hältst, wenn die Hände müde werden. Vergleiche immer gleich lange Tests." },
+      ["Was als Wort zählt", ["Echte Wörter sind verschieden lang. Deshalb rechnen Schreibtests mit einem Standardwort aus fünf Zeichen, Leerzeichen inbegriffen. 250 richtige Zeichen in einer Minute sind also 50 WPM, egal ob es fünfzig kurze oder dreißig lange Wörter waren. Im Deutschen, mit seinen langen Wörtern, ist das besonders wichtig."]],
+      ["WPM und Brutto", ["Brutto zählt alles, was du tippst, auch die Fehler. WPM zählt nur Wörter, die von vorne bis hinten stimmen. Dieselbe Regel gilt bei Monkeytype.", "Ein Beispiel: Du tippst 300 Zeichen in einer Minute und lässt in vier Wörtern mit je fünf Buchstaben einen Fehler stehen. Brutto sind das 60 WPM. Die vier Wörter samt Leerzeichen, zusammen 24 Zeichen, zählen aber nicht. Es bleiben rund 55 WPM."]],
+      ["Welche Geschwindigkeit gut ist", ["In einer Studie mit 168.000 Personen lag der Durchschnitt bei 52 WPM, jede zehnte schaffte mehr als etwa 78. Im Alltag bringt eine Genauigkeit über 95 % mehr als die letzten fünf WPM."]],
+      ["Welche Dauer passt", ["Eine Minute ist üblich und am besten vergleichbar. 15 oder 30 Sekunden zeigen dein Spitzentempo. Drei oder fünf Minuten zeigen, ob du es halten kannst, und kommen echter Arbeit am nächsten."]],
+      ["So wirst du schneller", ["Finde das Tempo, bei dem du fast keine Fehler machst, und bleib ein paar Tage dabei. Schau auf den Bildschirm, nicht auf die Hände. Und übe nach jedem Test die Tasten, die unter „Tasten zum Üben“ stehen. Meist sind es wenige und immer dieselben."]],
     ],
-    faqTitle: "Häufige Fragen",
-    faqs: [
-      { q: "Ist der GOATTYPE Schreibtest kostenlos?", a: "Ja. Der Test ist kostenlos und ohne Anmeldung nutzbar. Du kannst 1, 2, 3 oder 5 Minuten wählen." },
-      { q: "Wie werden Wörter pro Minute berechnet?", a: "Die getippten Zeichen werden durch fünf und dann durch die Minuten geteilt. Beim Netto-WPM werden zusätzlich unkorrigierte Fehler abgezogen." },
-      { q: "Kann ich auf Deutsch üben?", a: "Ja. GOATTYPE bietet Übungstexte in 13 Sprachen, darunter Deutsch." },
-    ],
-    moreTitle: "Weitere Tools", moreKeyboard: "Tastatur testen online",
+    faqTitle: "Fragen", faqs: [["Soll ich Fehler korrigieren?", "Wenn du sie noch im selben Wort bemerkst, ja: Zwei, drei Anschläge retten das ganze Wort. Fünf Wörter später lohnt es sich nicht mehr."], ["Wie viele Anschläge pro Minute sind das?", "Multipliziere WPM mit fünf. 50 WPM entsprechen 250 Anschlägen pro Minute."]],
   },
   pt: {
-    title: "Teste de digitação online: como medir e melhorar sua velocidade | GOATTYPE",
-    description: "Guia do teste de digitação online: como as palavras por minuto (WPM) são calculadas, qual é uma boa velocidade de digitação e como melhorar sua precisão.",
-    h1: "Teste de digitação online: como medir sua velocidade",
-    intro: "Um teste de digitação mostra um texto, começa a contar o tempo na primeira tecla e calcula suas palavras por minuto (WPM), sua precisão e seus erros. Este guia explica como esses números são obtidos e como melhorá-los.",
-    cta: "Começar o teste de digitação", label: "Guia do teste de digitação",
+    title: "Como funciona o teste de digitação: WPM e precisão", crumb: "Guia",
+    description: "O que os WPM medem, por que mudam de um site para outro, qual é uma boa velocidade de digitação e como melhorar com dez minutos por dia.",
+    h1: "Como entender seu teste de digitação", intro: "Um teste de digitação dá um número, mas por trás dele há regras. Veja quais são, que resultado é bom e como aumentar o seu.",
+    cta: "Fazer o teste", keyboard: "Testar meu teclado",
     sections: [
-      { title: "O que são palavras por minuto (WPM)", body: "Em um teste de velocidade de digitação, uma palavra equivale a cinco caracteres, incluindo espaços. Assim o resultado não depende de palavras longas ou curtas. Se você digita 250 caracteres em um minuto, sua velocidade é de 50 WPM." },
-      { title: "WPM bruto, WPM líquido e precisão", body: "O WPM bruto conta tudo o que você digitou. O WPM líquido desconta os erros não corrigidos e mostra melhor quanto texto correto você produziu. A precisão é a porcentagem de caracteres certos. Em processos seletivos, costumam importar o WPM líquido e uma precisão alta." },
-      { title: "Qual é uma boa velocidade de digitação", body: "Muitos adultos digitam cerca de 40 WPM. Entre 50 e 70 WPM é uma boa velocidade para trabalho de escritório, e acima de 80 WPM é considerada rápida. São faixas aproximadas, não regras fixas." },
-      { title: "Como melhorar no teste", body: "Olhe para a tela, não para o teclado, mantenha os dedos na fileira base e busque primeiro precisão acima de 95%. Depois aumente a velocidade aos poucos. Pratique em sessões curtas quase todo dia e revise as letras em que mais erra." },
-      { title: "Escolha a duração certa", body: "O teste de 1 minuto serve para acompanhar o progresso diariamente. Os testes de 2, 3 e 5 minutos mostram como você mantém o ritmo quando cansa. Compare sempre testes da mesma duração." },
+      ["O que conta como palavra", ["As palavras têm tamanhos diferentes, então os testes usam uma palavra padrão: cinco caracteres, contando os espaços. Digitar 250 caracteres certos em um minuto dá 50 WPM, tanto faz se foram cinquenta palavras curtas ou trinta longas."]],
+      ["WPM e velocidade bruta", ["A velocidade bruta inclui tudo o que você digita, até os erros. Os WPM só contam palavras certas do começo ao fim. É a mesma regra do Monkeytype.", "Um exemplo: você digita 300 caracteres em um minuto e deixa um erro em quatro palavras de cinco letras. A velocidade bruta é de 60 WPM. Essas palavras e seus espaços somam 24 caracteres que não contam, então seu resultado é de uns 55 WPM."]],
+      ["Qual velocidade é boa", ["Em um estudo com 168 mil pessoas, a média foi de 52 WPM, e uma em cada dez passava de cerca de 78. No dia a dia, manter a precisão acima de 95% vale mais do que os últimos cinco WPM."]],
+      ["Que duração escolher", ["Um minuto é o padrão e o melhor para comparar. Quinze ou trinta segundos mostram sua velocidade máxima. Três ou cinco minutos mostram se você consegue mantê-la, o que mais se parece com trabalho de verdade."]],
+      ["Como melhorar", ["Encontre a velocidade em que você quase não erra e fique nela por alguns dias. Olhe para a tela, não para as mãos. E, depois de cada teste, treine as teclas da lista “Teclas para treinar”: costumam ser poucas e sempre as mesmas."]],
     ],
-    faqTitle: "Perguntas frequentes",
-    faqs: [
-      { q: "O teste de digitação do GOATTYPE é grátis?", a: "Sim. É gratuito e não exige cadastro. Você pode escolher testes de 1, 2, 3 ou 5 minutos." },
-      { q: "Como as palavras por minuto são calculadas?", a: "Os caracteres digitados são divididos por cinco e depois pelos minutos decorridos. O WPM líquido também desconta os erros não corrigidos." },
-      { q: "Posso praticar em português?", a: "Sim. O GOATTYPE oferece textos de prática em 13 idiomas, incluindo o português." },
-    ],
-    moreTitle: "Mais ferramentas", moreKeyboard: "Teste de teclado online",
+    faqTitle: "Perguntas", faqs: [["Vale a pena corrigir os erros?", "Se você perceber na mesma palavra, sim: dois ou três toques salvam a palavra inteira. Se perceber cinco palavras depois, siga em frente."], ["Serve como simulador para concurso?", "Serve para treinar. Escolha “Meu texto”, cole um texto do mesmo tipo da prova e use a duração indicada no edital."]],
   },
   ja: {
-    title: "タイピングテストのやり方｜WPMの計算と速度アップのコツ | GOATTYPE（ゴットタイピング）",
-    description: "オンラインのタイピングテストでWPM（1分あたりの単語数）がどう計算されるか、平均的なタイピング速度の目安、正確率を上げて速くなる練習方法を解説します。",
-    h1: "タイピングテストのやり方とWPMの見方",
-    intro: "タイピングテストは、表示された文章を入力し、最初のキーからの時間をもとにWPM（1分あたりの単語数）、正確率、ミス数を表示します。この記事では、それぞれの数値の意味と、上達のコツを説明します。",
-    cta: "タイピングテストを始める", label: "タイピングテストの解説",
+    title: "タイピングテストの見方｜打/分・WPM・正確率の意味", crumb: "テストの見方",
+    description: "タイピングテストの「打/分」「WPM」「正確率」「安定度」は何を表しているのか。計算のしかた、サイトによって数字がちがう理由、テスト時間の選び方を例つきで説明します。",
+    h1: "タイピングテストの見方", intro: "テストのあとに出る数字には、それぞれ意味があります。計算のしかたがわかると、次に何を練習すればよいかも見えてきます。",
+    cta: "テストをはじめる", keyboard: "キーボードテスト",
     sections: [
-      { title: "WPMとは", body: "タイピングテストでは、スペースを含む5文字を1単語として数えます。そのため単語の長さに左右されません。1分間に250文字入力すると50WPMになります。" },
-      { title: "WPM（グロス）、ネットWPM、正確率", body: "グロスWPMは入力したすべての文字を数えた値です。ネットWPMは修正していないミスを差し引いた値で、正しく入力できた量を表します。正確率は正しい文字の割合です。就職試験などでは、ネットWPMと高い正確率が重視されます。" },
-      { title: "平均的なタイピング速度の目安", body: "一般的な大人は約40WPMとされます。事務作業では50〜70WPMが十分な水準で、80WPMを超えると速いといえます。あくまで目安です。" },
-      { title: "速くなる練習のコツ", body: "キーボードではなく画面を見て、ホームポジションに指を置きます。まず正確率95％以上を目指し、そのあと少しずつ速度を上げます。短い練習を毎日続け、よくミスする文字を重点的に練習しましょう。" },
-      { title: "テスト時間の選び方", body: "1分テストは毎日の記録に向いています。2分・3分・5分のテストは、疲れてきたときにペースを保てるかを確認できます。比較するときは同じ時間のテストを使いましょう。" },
+      ["打/分とWPM", ["「打/分」は、1分間に正しく打てたキーの数です。ローマ字で「やま」と打てば、y・a・m・a の4打になります。", "「WPM」は、英語圏で使われてきた単位で、5打鍵を1単語として数えます。1分間に250打なら50WPMです。日本のタイピングサイトには、打/分のことをWPMと呼んでいるところもあるので、ほかのサイトとくらべるときは単位を確かめてください。"]],
+      ["正確率", ["押したキーのうち、正しかったものの割合です。日本語のテストでは、まちがえたキーは入力されず、正しいキーを押すまで先に進みません。それでも、まちがえた1回は正確率に残ります。", "まずは95%以上を目標にしましょう。速さは、そのあとについてきます。"]],
+      ["ミス込みと安定度", ["「ミス込み」は、まちがえたキーも数えた速さです。WPMとの差が大きいほど、ミスで時間を失っています。", "「安定度」は、1秒ごとの速さのばらつきです。速く打てる言葉と、手が止まる言葉の差が大きいと下がります。グラフの谷になっているところが、苦手な部分です。"]],
+      ["テスト時間の選び方", ["毎日の記録には1分が向いています。15秒と30秒は、今出せる一番の速さを知りたいときに。3分と5分は、同じ速さを続けられるかを試すときに使いましょう。くらべるときは、いつも同じ時間・同じ難易度で。"]],
+      ["次に練習すること", ["結果の「練習したいキー」には、ミスの多かったキーが並びます。多くの人は、数個のキーに集中しています。そのキーをふくむ言葉を何回か打ってから、もう一度テストしてみてください。"]],
     ],
-    faqTitle: "よくある質問",
-    faqs: [
-      { q: "GOATTYPEのタイピングテストは無料ですか？", a: "はい。無料で、登録は不要です。1分・2分・3分・5分から選べます。" },
-      { q: "WPMはどう計算しますか？", a: "入力した文字数を5で割り、経過時間（分）で割ります。ネットWPMでは修正していないミスも差し引きます。" },
-      { q: "日本語で練習できますか？", a: "はい。GOATTYPEは日本語を含む13言語の練習テキストに対応しています。ランキングにも参加できます。" },
-    ],
-    moreTitle: "その他のツール", moreKeyboard: "キーボードテスト",
+    faqTitle: "よくある質問", faqs: [["ミスしたら、消して打ち直すのですか？", "日本語のテストでは、消す必要はありません。正しいキーを押せば、そのまま先に進みます。英語などのテストでは、Backspaceで直せます。"], ["ローマ字の打ち方がガイドとちがっても大丈夫ですか？", "大丈夫です。「し」は shi でも si でも正解になり、次からはあなたの打ち方にあわせてガイドが変わります。"]],
   },
 };

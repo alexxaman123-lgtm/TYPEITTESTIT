@@ -1,0 +1,15 @@
+---
+import { TEXT } from "../../i18n/pages/account";
+import { uiStrings } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALE_META, LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { pageMeta } from "../../seo/pages";
+import Account from "./Account";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, meta = pageMeta("account", locale);
+---
+<SiteLayout title={meta.title} description={meta.description} path={withLocalePrefix(locale, "/account/")} locale={locale} translations={LOCALES} noindex>
+  <PageHead title={meta.name} />
+  <Account client:load t={TEXT[locale]} ui={uiStrings(locale)} locale={LOCALE_META[locale].bcp47} home={withLocalePrefix(locale, "/")} />
+</SiteLayout>

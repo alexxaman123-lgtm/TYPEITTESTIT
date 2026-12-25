@@ -1,0 +1,18 @@
+---
+import { uiText } from "../../i18n/ui";
+import { LOCALE_META, LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const GLYPH: Record<Locale, string> = { en: "A", es: "Ñ", de: "ß", fr: "É", it: "È", pt: "Ã", pl: "Ł", tr: "Ğ", uk: "Ї", id: "K", zh: "字", ja: "あ", ko: "한" };
+---
+<section class="langs" aria-labelledby="langs-title">
+  <h2 id="langs-title" class="display wrap" data-rise>{uiText(locale, "langTitle")}</h2>
+  <div class="belt">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy ? "true" : undefined}>
+        {LOCALES.map((l, i) => <li style={`--i:${i}`}><a href={withLocalePrefix(l, "/")} hreflang={LOCALE_META[l].htmlLang} lang={LOCALE_META[l].htmlLang} tabindex={copy ? -1 : undefined} aria-current={l === locale ? "true" : undefined}><b>{GLYPH[l]}</b><span>{LOCALE_META[l].nativeName}</span></a></li>)}
+      </ul>
+    ))}
+  </div>
+</section>

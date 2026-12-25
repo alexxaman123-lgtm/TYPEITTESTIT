@@ -1,0 +1,14 @@
+---
+import { TEXT as PRIVACY } from "../../i18n/pages/privacy";
+import { TEXT as TERMS } from "../../i18n/pages/terms";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { pageMeta } from "../../seo/pages";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale; page: "privacy" | "terms" }
+const { locale, page } = Astro.props, meta = pageMeta(page, locale), t = (page === "privacy" ? PRIVACY : TERMS)[locale], path = withLocalePrefix(locale, page === "privacy" ? "/privacy-policy/" : "/terms-of-use/");
+---
+<SiteLayout title={meta.title} description={`${meta.name}. ${t.sections[0].h}.`} path={path} locale={locale} translations={LOCALES} crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [meta.name, path]]}>
+  <PageHead title={meta.name} meta={t.lastUpdated} />
+  <div class="body"><div class="prose">{t.sections.map((s) => <><h2>{s.h}</h2><p set:html={s.body} /></>)}</div></div>
+</SiteLayout>
