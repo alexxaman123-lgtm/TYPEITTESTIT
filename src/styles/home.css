@@ -8,7 +8,8 @@
 @keyframes type-in { from { opacity: 0; filter: blur(12px); transform: translateY(0.18em); } 55% { opacity: 1; filter: blur(2px); } to { opacity: 1; filter: none; transform: none; } }
 
 /* Thirteen languages on a slim belt that never stops, right to left. */
-.langs { position: relative; padding: clamp(20px, 3.4vh, 36px) 0; background: var(--app-canvas); overflow: clip; }
+/* Not laid out before it comes near: its sample letters alone would fetch three more font files. */
+.langs { content-visibility: auto; contain-intrinsic-size: auto 141px; position: relative; padding: clamp(20px, 3.4vh, 36px) 0; background: var(--app-canvas); overflow: clip; }
 .belt { display: flex; width: max-content; animation: belt 60s linear infinite; }
 .belt:hover, .belt:focus-within { animation-play-state: paused; }
 @keyframes belt { to { transform: translateX(-50%); } }
@@ -77,7 +78,7 @@ html:not(.dark) .r1 { fill: color-mix(in srgb, var(--app-canvas) 86%, var(--app-
 .sound-set { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 34px; padding-top: 20px; border-top: 1px solid var(--app-hairline); }
 
 /* --- footer ------------------------------------------------------------- */
-.foot { position: relative; background: var(--app-canvas); overflow: clip; }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 1010px; position: relative; background: var(--app-canvas); overflow: clip; }
 .foot-mark { position: relative; padding-top: clamp(90px, 15vw, 230px); }
 .foot-word { display: flex; justify-content: center; font-family: "Anybody", "Arial Black", sans-serif; font-weight: 900; font-size: 16.1vw; line-height: 0.74; letter-spacing: -0.035em; color: var(--app-accent); white-space: nowrap; contain: layout paint; padding-bottom: 0.03em; }
 .foot-walk { position: absolute; left: 0; right: 0; bottom: calc(16.1vw * 0.722); height: clamp(90px, 15vw, 230px); }

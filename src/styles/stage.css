@@ -15,7 +15,8 @@
 .setup-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pick { position: relative; }
 .pick::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid var(--app-text-muted); border-width: 0 2px 2px 0; rotate: 45deg; pointer-events: none; }
-.pick select { min-height: 38px; padding: 0 30px 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--app-text-muted); font: 500 15px/1.2 var(--text-face); appearance: none; }
+/* As wide as the chosen language, not as the longest one: measuring them all would fetch a font for each alphabet. */
+.pick select { field-sizing: content; min-height: 38px; padding: 0 30px 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--app-text-muted); font: 500 15px/1.2 var(--text-face); appearance: none; }
 .pick select:hover { color: var(--app-ink); }
 .pick option { background: var(--app-canvas-soft); color: var(--app-ink); }
 

@@ -29,6 +29,7 @@ export class Bust {
   private melt = 1;
   private time = 0;
   private spin = 0;
+  private asked = false;
   private stop: () => void = () => undefined;
   private part: { vao: WebGLVertexArrayObject; count: number; reach: number } | null = null;
   private onMove = (e: PointerEvent) => { const r = this.canvas.getBoundingClientRect(); if (e.pointerType === "touch") return; this.look.tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (window.innerWidth * 0.5))); this.look.ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (window.innerHeight * 0.6))); };
@@ -38,10 +39,14 @@ export class Bust {
   private constructor(private canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext, private program: Program) {
     studio(gl);
     window.addEventListener("pointermove", this.onMove, { passive: true }); canvas.addEventListener("pointerdown", this.onTap);
+    if (!reducedMotion()) this.stop = animate(canvas, (dt) => this.frame(dt));
+  }
+  /** Fetches the goat himself. The rest can be prepared long before, but he is heavy, so he comes only when someone is about to see him. */
+  load() {
+    const { gl } = this; if (this.asked) return; this.asked = true;
     void loadMesh("/3d/goat.mesh").then((m) => { if (gl.isContextLost()) return; const vao = gl.createVertexArray()!; gl.bindVertexArray(vao); const put = (i: number, data: BufferSource, n: number, type: number) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, true, 0, 0); };
       put(0, m.position as BufferSource, 3, gl.SHORT); put(1, m.normal as BufferSource, 2, gl.BYTE); put(2, m.shade as BufferSource, 1, gl.UNSIGNED_BYTE); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.index as BufferSource, gl.STATIC_DRAW); gl.bindVertexArray(null); this.part = { vao, count: m.count, reach: m.reach };
       if (reducedMotion()) { this.alpha = 1; this.melt = 0; this.frame(0.016); } }).catch(() => undefined);
-    if (!reducedMotion()) this.stop = animate(canvas, (dt) => this.frame(dt));
   }
   destroy() { this.stop(); window.removeEventListener("pointermove", this.onMove); this.canvas.removeEventListener("pointerdown", this.onTap); this.gl.getExtension("WEBGL_lose_context")?.loseContext(); }
   /** Turns him with the scroll: -1 to 1. */

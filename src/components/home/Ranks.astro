@@ -27,10 +27,10 @@ const tiers = TIERS.map((t) => ({ name: uiText(locale, TIER_NAME[t.id]), range: 
   import { animate, reducedMotion } from "../../scene/ticker";
   const box = document.querySelector<HTMLElement>("[data-goat]");
   if (box) {
-    let asked = false; const start = () => {
-      if (asked) return; asked = true; near.disconnect();
-      void import("../../chrome/bust").then(async ({ Bust }) => { const canvas = box.querySelector("canvas")!, bust = await Bust.create(canvas); if (!bust) { canvas.remove(); box.classList.add("is-flat"); return; } box.classList.add("is-live"); if (!reducedMotion()) animate(box, () => { const r = box.getBoundingClientRect(); bust.setSpin(Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight))); }); }).catch(() => undefined);
+    let asked = false, wanted = false, goat: import("../../chrome/bust").Bust | null = null; const start = () => {
+      if (asked) return; asked = true;
+      void import("../../chrome/bust").then(async ({ Bust }) => { const canvas = box.querySelector("canvas")!, bust = await Bust.create(canvas); if (!bust) { canvas.remove(); box.classList.add("is-flat"); return; } goat = bust; if (wanted) bust.load(); box.classList.add("is-live"); if (!reducedMotion()) animate(box, () => { const r = box.getBoundingClientRect(); bust.setSpin(Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight))); }); }).catch(() => undefined);
     };
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); }, { rootMargin: "600px" }); near.observe(box); if (canPrepare()) whenQuiet(2600, start);
+    const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); wanted = true; start(); goat?.load(); }, { rootMargin: "900px" }); near.observe(box); if (canPrepare()) whenQuiet(2600, start);
   }
 </script>
