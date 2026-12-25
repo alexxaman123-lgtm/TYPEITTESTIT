@@ -7,9 +7,9 @@ import { sounds } from "../../audio/engine";
 import type { UiStrings } from "../../i18n/ui";
 import type { Locale } from "../../lib/i18n";
 import { bestFor, rememberRun, saveRun, type Best, type RunSetup } from "../../lib/runs";
-import { RidgeScene } from "../../scene/ridge";
+import { Night } from "../../scene/night";
 import { animate } from "../../scene/ticker";
-import Results from "./Results";
+import type { default as ResultsView } from "./Results";
 import { Hud } from "./hud";
 import SoundMenu from "./SoundMenu";
 import { TextView } from "./view";
@@ -56,10 +56,10 @@ function restore(locale: Locale, languages: Props["languages"], durations: Props
 
 export default function Tester({ locale, t, soundNames, languages, durations, leaderboardHref, leaderboardLabel, initial, preset }: Props) {
   const [settings, setSettings] = useState<Settings>({ language: locale, kind: "text", difficulty: "easy", seconds: preset ?? 60, ...CALM });
-  const [status, setStatus] = useState<Status>("idle"), [outcome, setOutcome] = useState<Outcome | null>(null), [custom, setCustom] = useState(false), [draft, setDraft] = useState(""), [focused, setFocused] = useState(false), [touch, setTouch] = useState(false), [live, setLive] = useState(false);
+  const [status, setStatus] = useState<Status>("idle"), [outcome, setOutcome] = useState<Outcome | null>(null), [custom, setCustom] = useState(false), [draft, setDraft] = useState(""), [focused, setFocused] = useState(false), [touch, setTouch] = useState(false), [live, setLive] = useState(false), [Results, setResults] = useState<typeof ResultsView | null>(null);
   const shell = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), area = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
   const clock = useRef<HTMLElement>(null), speed = useRef<HTMLElement>(null), right = useRef<HTMLElement>(null), bar = useRef<HTMLElement>(null), desk = useRef<HTMLDivElement>(null), board = useRef<HTMLCanvasElement>(null), hud = useRef<Hud | null>(null);
-  const session = useRef<Session | null>(null), view = useRef<TextView | null>(null), scene = useRef<RidgeScene | null>(null), state = useRef<Status>("idle"), conf = useRef(settings), text = useRef(""), best = useRef<Best | null>(null), used = useRef(0), pushed = useRef(0), job = useRef(0), composing = useRef(false), calm = useRef(0);
+  const session = useRef<Session | null>(null), view = useRef<TextView | null>(null), scene = useRef<Night | null>(null), state = useRef<Status>("idle"), conf = useRef(settings), text = useRef(""), best = useRef<Best | null>(null), used = useRef(0), pushed = useRef(0), job = useRef(0), composing = useRef(false), calm = useRef(0);
 
   /** While someone types, the line of text sits a little below the middle and everything above it belongs to the keyboard. */
   const arrange = useCallback(() => {
@@ -80,7 +80,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     const source: { take: (n: number) => Token[] } = pack ? new TextStream(pack, { difficulty: s.difficulty, kind: s.kind as "text" | "words", script: s.language === "ja" ? "japanese" : s.language === "zh" ? "clauses" : "spaced" }) : asian ? { take: (n) => Array.from({ length: Math.ceil(n / 8) }, () => splitClauses(text.current.trim()).map((c) => ({ text: c }))).flat() } : new LoopStream(text.current);
     session.current = new Session({ mode, seconds: s.seconds, weigh: s.language === "ko" ? koreanStrokes : undefined, more: (n) => (before?.length ? before.splice(0, n) : source.take(n)) });
     used.current = pushed.current = 0; composing.current = false; best.current = bestFor(s);
-    setOutcome(null); go("idle"); arrange(); hud.current?.speak(s.language); if (s.board) hud.current?.prepare(); scene.current?.run(false); if (scene.current) scene.current.cruise = HERO_PACE;
+    setOutcome(null); go("idle"); arrange(); hud.current?.speak(s.language); if (s.board) hud.current?.prepare(); scene.current?.run(false); scene.current?.setRank(0); if (scene.current) scene.current.cruise = HERO_PACE;
     if (input.current) input.current.value = SENTINEL;
     if (!view.current || view.current.flow !== s.flow) { view.current?.destroy(); view.current = new TextView(area.current!, s.flow); }
     area.current!.classList.toggle("no-guide", !s.guide);
@@ -97,23 +97,26 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
     void reset();
   }, [reset]);
 
+  /** The results screen arrives while the test is running; if that failed, it is asked for again at the end. */
+  const results = useCallback(() => { void import("./Results").then((m) => setResults(() => m.default)).catch(() => undefined); }, []);
+
   const finish = useCallback(() => {
     const s = session.current; if (!s) return;
     const score = s.score(), setup: RunSetup = { language: conf.current.language, kind: conf.current.kind, difficulty: conf.current.difficulty, seconds: conf.current.seconds };
     // Two keys and Escape is not a test: just start over.
     if (!score.complete && score.correctKeys + score.wrongKeys < 12) { void reset(true); return; }
-    const { previous, isBest } = rememberRun(setup, score);
-    go("done"); arrange(); input.current?.blur(); if (scene.current) scene.current.cruise = 0; scene.current?.run(false); if (isBest) scene.current?.celebrate();
+    const { previous, isBest } = rememberRun(setup, score); window.dispatchEvent(new Event("goat:run"));
+    results(); go("done"); arrange(); input.current?.blur(); if (scene.current) scene.current.cruise = 0; scene.current?.setRank(score.wpm); scene.current?.run(false); if (isBest) scene.current?.celebrate();
     sounds.result(TIERS.indexOf(tierFor(score.wpm)));
     setOutcome({ score, setup, previous, isBest, saved: null });
     void saveRun(setup, score).then((saved) => setOutcome((o) => (o && o.score === score ? { ...o, saved } : o)));
     shell.current?.closest("[data-stage]")?.scrollIntoView({ block: "start", behavior: "auto" });
-  }, [arrange, go, reset]);
+  }, [arrange, go, reset, results]);
 
   const began = useCallback(() => {
     if (state.current !== "idle" || session.current?.status !== "running") return;
-    go("running"); arrange(); scene.current?.run(true); scene.current?.setGhost(conf.current.ghost && best.current ? 0 : null);
-  }, [arrange, go]);
+    results(); go("running"); arrange(); scene.current?.run(true); scene.current?.setGhost(conf.current.ghost && best.current ? 0 : null);
+  }, [arrange, go, results]);
 
   const react = useCallback((verdict: "ok" | "wrong" | "word" | "same", char: string) => {
     began(); view.current?.update(verdict);
@@ -172,7 +175,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
   // --- start up -------------------------------------------------------------
   useEffect(() => {
     conf.current = restore(locale, languages, durations, preset); setSettings(conf.current); setTouch(onlyTouch());
-    const stage = shell.current!.closest<HTMLElement>("[data-stage]")!, ridge = (scene.current = new RidgeScene(canvas.current!, { cruise: HERO_PACE, veil: () => {
+    const stage = shell.current!.closest<HTMLElement>("[data-stage]")!, night = (scene.current = new Night(canvas.current!, { cruise: HERO_PACE, veil: () => {
       const el = area.current, box = canvas.current; if (!el || !box || state.current === "done" || !el.offsetParent) return null;
       const r = el.getBoundingClientRect(), flow = conf.current.flow; return { y: r.top - box.getBoundingClientRect().top + r.height * (flow ? 0.42 : 0.5), h: r.height * (flow ? 0.7 : 0.9), bottom: ((flow && el.querySelector(".caret")?.getBoundingClientRect().bottom) || r.bottom + 24) - box.getBoundingClientRect().top };
     } }));
@@ -187,21 +190,23 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
       if (now - shown > 0.25) {
         shown = now; const wpm = s.speed();
         if (speed.current) speed.current.textContent = s.elapsed > 1.2 ? String(Math.round(wpm)) : "0";
+        // The goat turns to chrome and gold with the number on screen, once it has settled.
+        if (s.elapsed > 2) night.setRank(wpm);
         if (right.current) right.current.textContent = `${Math.round(accuracy(s.correctKeys, s.wrongKeys))}%`;
-        if (conf.current.ghost && best.current) ridge.setGhost(((best.current.wpm - wpm) / 60) * s.elapsed);
+        if (conf.current.ghost && best.current) night.setGhost(((best.current.wpm - wpm) / 60) * s.elapsed);
       }
     });
     // Mouse resting: get it and the buttons out of the way.
     const stir = (e: PointerEvent) => { const el = shell.current; if (e.pointerType === "touch" || state.current !== "running" || !el) return; el.toggleAttribute("data-stir", true); window.clearTimeout(calm.current); calm.current = window.setTimeout(() => el.removeAttribute("data-stir"), 1400); };
     stage.addEventListener("pointermove", stir, { passive: true });
     const onScroll = () => {
-      const r = stage.getBoundingClientRect(); if (r.bottom > 0) ridge.setScroll(Math.min(1, Math.max(0, -r.top / Math.max(1, r.height))));
+      const r = stage.getBoundingClientRect(); if (r.bottom > 0) night.setScroll(Math.min(1, Math.max(0, -r.top / Math.max(1, r.height))));
       // Read on below, and the keys belong to the page again. Back up here, the next letter returns to the test.
       if (state.current === "idle" && r.bottom < window.innerHeight * 0.45 && document.activeElement === input.current) input.current?.blur();
     };
     const onResize = () => { if (state.current === "running") arrange(); };
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onResize);
-    return () => { stop(); window.clearTimeout(calm.current); stage.removeEventListener("pointermove", stir); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); ridge.destroy(); scene.current = null; hud.current?.destroy(); hud.current = null; view.current?.destroy(); view.current = null; document.documentElement.removeAttribute("data-run"); };
+    return () => { stop(); window.clearTimeout(calm.current); stage.removeEventListener("pointermove", stir); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); night.destroy(); scene.current = null; hud.current?.destroy(); hud.current = null; view.current?.destroy(); view.current = null; document.documentElement.removeAttribute("data-run"); };
     // Runs once: everything it touches lives in refs.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -267,7 +272,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
 
       {status === "idle" && !custom && <p className="hint">{touch ? <button type="button" className="key key-main" onClick={focusText}>{t.tapToStart}</button> : <><kbd className="cap">⌨</kbd>{t.typeToStart}<small>{t.exit}<span aria-hidden="true"> · </span>{t.restartHint}</small></>}</p>}
       {status === "running" && <div className="run-actions" onPointerDown={(e) => e.preventDefault()}><button type="button" className="key" onClick={() => void reset()}>{t.restart}</button><button type="button" className="key" onClick={() => { session.current?.stop(); finish(); }}>{t.stop}</button></div>}
-      {status === "done" && outcome && <Results {...outcome} t={t} leaderboardHref={leaderboardHref} leaderboardLabel={leaderboardLabel} onNext={() => void reset().then(focusText)} onRetry={() => void reset(true).then(focusText)} onLogin={() => window.dispatchEvent(new Event("goat:login"))} />}
+      {status === "done" && outcome && Results && <Results {...outcome} t={t} leaderboardHref={leaderboardHref} leaderboardLabel={leaderboardLabel} onNext={() => void reset().then(focusText)} onRetry={() => void reset(true).then(focusText)} onLogin={() => window.dispatchEvent(new Event("goat:login"))} />}
     </div>
   );
 }

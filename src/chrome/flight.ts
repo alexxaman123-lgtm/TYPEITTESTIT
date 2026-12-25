@@ -1,7 +1,7 @@
-import gsap from "gsap";
 import { animate, reducedMotion } from "../scene/ticker";
 import { context, light, LIGHT, mix, multiply, perspective, program, studio, type Program, type Vec3 } from "./gl";
 import { Liquid } from "./liquid";
+import { elastic, expo, Moves, quart } from "./tween";
 
 /**
  * Chrome keys that spiral up out of a pool of molten metal and hang around the headline.
@@ -26,6 +26,7 @@ const PLACES: Array<[string, number, number, number, number, boolean?, number?]>
 export class Flight {
   private keys: Flyer[] = PLACES.map(([letter, x, y, size, tilt, wide, low = y], i) => ({ letter, x, y, high: y, low, size, tilt: (tilt * Math.PI) / 180, wide, pos: [0, 0, -900], spin: [0, 0, 0], grow: 0, off: { x: 0, y: 0, vx: 0, vy: 0 }, lit: 0, seed: i * 1.7 }));
   private liquid: Liquid;
+  private moves = new Moves();
   private program: Program;
   private vao: WebGLVertexArrayObject;
   private count: number;
@@ -51,12 +52,15 @@ export class Flight {
     if (reducedMotion()) { this.alpha = 1; this.keys.forEach((k) => { k.grow = 1; k.pos[2] = 0; }); this.frame(0.016); return; }
     this.stop = animate(canvas, (dt) => this.frame(dt)); this.watch = new IntersectionObserver(([e]) => { if (e.intersectionRatio > 0.42) this.rise(); }, { threshold: [0, 0.2, 0.42, 0.6] }); this.watch.observe(canvas);
   }
-  destroy() { this.stop(); this.watch?.disconnect(); gsap.killTweensOf(this.keys.flatMap((k) => [k, k.pos, k.spin])); window.removeEventListener("pointermove", this.onMove); window.removeEventListener("themechange", this.onTheme); this.canvas.removeEventListener("pointerdown", this.onDown); this.gl.getExtension("WEBGL_lose_context")?.loseContext(); }
+  destroy() { this.stop(); this.watch?.disconnect(); window.removeEventListener("pointermove", this.onMove); window.removeEventListener("themechange", this.onTheme); this.canvas.removeEventListener("pointerdown", this.onDown); this.gl.getExtension("WEBGL_lose_context")?.loseContext(); }
 
   /** The pop-up: out of the middle, spinning, one after the other. */
   private rise() {
     if (this.risen) return; this.risen = true; this.watch?.disconnect();
-    this.keys.forEach((k, i) => { const at = 0.05 + i * 0.055; k.spin = [-1.6, 2.4 * (i % 2 ? 1 : -1), -5.2]; gsap.to(k, { grow: 1, duration: 1.25, delay: at, ease: "elastic.out(1, 0.62)" }); gsap.to(k.pos, { 2: 0, duration: 1.05, delay: at, ease: "expo.out" }); gsap.to(k.spin, { 0: 0, 1: 0, 2: 0, duration: 1.35, delay: at, ease: "expo.out" }); gsap.delayedCall(at + 0.06, () => this.liquid.push(0.5 + k.x * 0.16, 0.5 + k.y * 0.16, k.x * 1.9, k.y * 1.9, 0.006)); });
+    this.keys.forEach((k, i) => {
+      const at = 0.05 + i * 0.055, m = this.moves; k.spin = [-1.6, 2.4 * (i % 2 ? 1 : -1), -5.2]; m.add(k, 0, 1, 1.25, elastic(0.62), (v) => { k.grow = v; }, at); m.add(k, k.pos[2], 0, 1.05, expo, (v) => { k.pos[2] = v; }, at);
+      k.spin.forEach((from, n) => m.add(k, from, 0, 1.35, expo, (v) => { k.spin[n] = v; }, at)); m.add(null, 0, 1, 0.01, quart, (v) => { if (v === 1) this.liquid.push(0.5 + k.x * 0.16, 0.5 + k.y * 0.16, k.x * 1.9, k.y * 1.9, 0.006); }, at + 0.06);
+    });
   }
 
   /** A key was pressed: one of the caps jumps, showing it. */
@@ -64,7 +68,8 @@ export class Flight {
   /** Lets a click make a sound outside. */
   onPop: (letter: string) => void = () => undefined;
   private pop(k: Flyer) {
-    if (!this.risen) return; const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.onPop(k.letter); k.lit = 1; gsap.killTweensOf([k.pos, k.spin]); gsap.timeline().to(k.pos, { 2: Math.min(w, 900) * 0.24, duration: 0.16, ease: "power3.out" }).to(k.pos, { 2: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" }); gsap.fromTo(k.spin, { 1: 0 }, { 1: Math.PI * 2 * (k.x < 0 ? 1 : -1), duration: 0.85, ease: "power3.out", onComplete: () => { k.spin[1] = 0; } });
+    if (!this.risen) return; const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.onPop(k.letter); k.lit = 1; const m = this.moves, up = Math.min(w, 900) * 0.24, round = Math.PI * 2 * (k.x < 0 ? 1 : -1); m.drop(k); k.grow = 1; k.spin = [0, 0, 0];
+    m.add(k, k.pos[2], up, 0.16, quart, (v) => { k.pos[2] = v; }); m.add(k, up, 0, 0.9, elastic(0.45), (v) => { k.pos[2] = v; }, 0.16); m.add(k, 0, round, 0.85, quart, (v) => { k.spin[1] = v === round ? 0 : v; });
     for (let i = 0; i < 5; i++) { const a = (i / 5) * 6.283; this.liquid.push(0.5 + (k.x * this.reach()[0]) / w, 0.5 + (k.y * this.reach()[1]) / h, Math.cos(a) * 1.5, Math.sin(a) * 1.5, 0.0035); }
   }
   private nearest(cx: number, cy: number) { const r = this.canvas.getBoundingClientRect(), x = cx - r.left - r.width / 2, y = r.height / 2 - (cy - r.top); return this.keys.find((k) => this.fits(k) && Math.hypot(k.pos[0] - x, k.pos[1] - y) < k.size * this.unit() * 0.62) ?? null; }
@@ -74,7 +79,7 @@ export class Flight {
   private fits(k: Flyer) { return !k.wide || this.canvas.clientWidth > 820; }
 
   private frame(dt: number) {
-    const { gl, canvas, program: p } = this; this.time += dt; this.alpha = mix(this.alpha, 1, 1 - Math.exp(-dt * 3)); this.slow = mix(this.slow, dt > 0.03 ? 1 : 0, 0.02); if (this.slow > 0.6 && this.scale > 0.45) { this.scale *= 0.75; this.slow = 0; }
+    const { gl, canvas, program: p } = this; this.time += dt; this.moves.step(dt); this.alpha = mix(this.alpha, 1, 1 - Math.exp(-dt * 3)); this.slow = mix(this.slow, dt > 0.03 ? 1 : 0, 0.02); if (this.slow > 0.6 && this.scale > 0.45) { this.scale *= 0.75; this.slow = 0; }
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, ratio = Math.min(window.devicePixelRatio || 1, 1.6) * this.scale, W = Math.round(w * ratio), H = Math.round(h * ratio); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     // Left alone, the metal still moves a little.
     if (!this.pointer.live) { const a = this.time * 0.6; this.liquid.push(0.5 + Math.cos(a) * 0.36, 0.5 + Math.sin(a * 1.31) * 0.34, -Math.sin(a) * 0.05, Math.cos(a * 1.31) * 0.05, 0.008); }

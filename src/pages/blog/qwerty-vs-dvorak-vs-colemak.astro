@@ -1,0 +1,41 @@
+---
+import "../../styles/tools.css";
+import Article from "../../components/page/Article.astro";
+import LayoutLab from "../../components/tools/LayoutLab";
+import { effort } from "../../data/layouts";
+import { loadPack } from "../../data/packs/types";
+const pack = await loadPack("en"), all = [...pack.passages.easy, ...pack.passages.medium, ...pack.passages.hard].flat().join(" "), words = all.split(/\s+/).length, q = effort(all, "QWERTY"), d = effort(all, "Dvorak"), c = effort(all, "Colemak"), metres = (e: typeof q) => Math.round((e.travel * e.letters) / 1000);
+const sample = pack.passages.medium.slice(0, 4).flat().join(" ");
+---
+<Article slug="qwerty-vs-dvorak-vs-colemak" title="QWERTY vs Dvorak vs Colemak" description="We measured finger travel, home row use and awkward pairs for QWERTY, Dvorak and Colemak on 2,000 words of English. Try it with your own text." published="2026-12-25" intro="Dvorak and Colemak promise less finger movement. We measured how much less, on real English text, and you can repeat the test with your own.">
+<h2>The short answer</h2>
+<p>On Dvorak and Colemak your fingers travel about half as far as on QWERTY. That is a real difference in comfort. Whether it makes you faster is another question, and the evidence for that is thin. If you type happily on QWERTY, there is no urgent reason to switch.</p>
+<h2>What we measured</h2>
+<p>We pressed every letter of our own English typing test on three layouts: {words.toLocaleString("en-US")} words, {q.letters.toLocaleString("en-US")} letters.</p>
+<div class="scroll-x"><table class="table"><thead><tr><th></th><th>QWERTY</th><th>Dvorak</th><th>Colemak</th></tr></thead><tbody>
+<tr><td>Letters on the home row</td><td>{q.home.toFixed(0)}%</td><td>{d.home.toFixed(0)}%</td><td>{c.home.toFixed(0)}%</td></tr>
+<tr><td>Finger travel per letter</td><td>{q.travel.toFixed(1)} mm</td><td>{d.travel.toFixed(1)} mm</td><td>{c.travel.toFixed(1)} mm</td></tr>
+<tr><td>Travel for the whole text</td><td>{metres(q)} m</td><td>{metres(d)} m</td><td>{metres(c)} m</td></tr>
+<tr><td>Same finger twice in a row</td><td>{q.same.toFixed(1)}%</td><td>{d.same.toFixed(1)}%</td><td>{c.same.toFixed(1)}%</td></tr>
+<tr><td>Work for the left hand</td><td>{q.left.toFixed(0)}%</td><td>{d.left.toFixed(0)}%</td><td>{c.left.toFixed(0)}%</td></tr>
+</tbody></table></div>
+<p>The most telling row is the fourth. When one finger has to press two different keys in a row, as in <em>ed</em> or <em>un</em> on QWERTY, the hand can't prepare the second key while it presses the first. Colemak almost removes that.</p>
+<h2>Try it with your own text</h2>
+<p>Paste an email, an essay or anything else you type often. The colours show which keys do the work.</p>
+<LayoutLab client:visible sample={sample} />
+<h2>Does less travel make you faster?</h2>
+<p>Not necessarily. In 1944 the US Navy reported large gains after training typists on Dvorak. In 1956 the General Services Administration ran its own study and found QWERTY <a href="https://itotd.com/articles/3528/the-dvorak-keyboard-controversy/">at least as efficient</a>. Both have been attacked ever since: Dvorak himself seems to have been involved in the Navy study, and the man behind the 1956 one had spoken out against new layouts before he began. So the honest answer is that nobody has settled it.</p>
+<p>A newer clue comes from Aalto University. When researchers there compared self-taught and trained typists, the best predictors of speed were <a href="https://userinterfaces.aalto.fi/how-we-type/">pressing each letter with the same finger every time, preparing the next key early, and keeping the hands still</a>. All of that works on any layout.</p>
+<h2>What switching costs</h2>
+<ul>
+<li><strong>Your old speed, for a while.</strong> You start from zero, and most people need weeks before the new layout feels normal.</li>
+<li><strong>Shortcuts.</strong> Dvorak moves Z, X, C and V away from the left corner, where undo, cut, copy and paste live. Colemak leaves them where they are.</li>
+<li><strong>Other people's computers.</strong> Offices, schools, libraries and phones use QWERTY. You will need both.</li>
+</ul>
+<h2>Who should switch?</h2>
+<p>Try Colemak if you type for hours every day, use your own computer and enjoy learning something new. Only <a href="https://colemak.com/FAQ">17 keys move</a>, so the change is smaller, and Windows 11 (since version 24H2), macOS and Linux already include it. Choose Dvorak if you like its strict split between the hands: vowels on the left, the most common consonants on the right. If you have pain in your hands, look at <a href="/blog/typing-ergonomics/">how you sit</a> first, and talk to a doctor. A layout won't fix a bad posture.</p>
+<p>If speed is the goal, you will get further by <a href="/typing-practice/">learning to type without looking</a> on the layout you already have.</p>
+<h2>How we counted</h2>
+<p>Only letters count. Travel is the distance from the key where a finger rests to the key it presses, on an ordinary keyboard with 19 mm between keys and rows shifted sideways. Each finger looks after the columns you learn in a typing course. Real hands take shortcuts, so treat the numbers as a comparison between layouts, not as the exact distance your own fingers move.</p>
+<p class="cite">Sources: Joe Kissell, <a href="https://itotd.com/articles/3528/the-dvorak-keyboard-controversy/">The Dvorak Keyboard Controversy</a>, 2018. Anna Maria Feit, Daryl Weir and Antti Oulasvirta, <a href="https://userinterfaces.aalto.fi/how-we-type/">How We Type</a>, CHI 2016. <a href="https://colemak.com/FAQ">Colemak FAQ</a>. Our own count covers the texts of the GOATTYPE typing test.</p>
+</Article>

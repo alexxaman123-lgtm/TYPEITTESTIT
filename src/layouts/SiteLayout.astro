@@ -1,14 +1,18 @@
 ---
-import "../styles/global.css";
-import anybody from "@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url";
+import "../styles/base.css";
+import "../styles/stage.css";
+import "../styles/home.css";
+import "../styles/pages.css";
+import anybody from "../styles/fonts/anybody-latin.woff2?url";
 import dela from "../styles/fonts/dela-gothic-ja.woff2?url";
-import onest from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+import onest from "../styles/fonts/onest-latin.woff2?url";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header";
+import { PRACTICE } from "../i18n/pages/practice";
 import { SOUNDS } from "../i18n/pages/sounds";
 import { uiText } from "../i18n/ui";
 import { LOCALE_META, LOCALES, stripLocalePrefix, tr, withLocalePrefix, type Locale } from "../lib/i18n";
-import { DEFAULT_THEME, THEME_KEY, THEMES } from "../lib/themes";
+import { DEFAULT_THEME, LOOK_KEY, THEME_KEY } from "../lib/themes";
 import { guidesPath } from "../seo/routes";
 import { BRAND, pageNodes, SITE, siteNodes } from "../seo/site";
 
@@ -35,16 +39,15 @@ const { title, description, path, locale = "en", translations = [], noindex = fa
 const meta = LOCALE_META[locale], url = SITE + path, base = stripLocalePrefix(path);
 const alternates = noindex || translations.length < 2 ? [] : [...translations.map((l) => [LOCALE_META[l].htmlLang, SITE + withLocalePrefix(l, base)]), ...(translations.includes("en") ? [["x-default", SITE + base]] : [])];
 const graph = { "@context": "https://schema.org", "@graph": [...siteNodes(), ...pageNodes({ path, title, description, locale, type, modified, crumbs }), ...nodes] };
-const themes = Object.fromEntries(THEMES.map((t) => [t.id, [t.type, t.variables]]));
 const image = `${SITE}/og/${locale}.jpg`;
 // Only show a language if switching to it lands on a page that exists.
 const languages = LOCALES.map((l) => ({ code: LOCALE_META[l].htmlLang, name: LOCALE_META[l].nativeName, href: translations.includes(l) ? withLocalePrefix(l, base) : withLocalePrefix(l, "/"), current: l === locale }));
 const nav = [
   { label: uiText(locale, "test"), href: withLocalePrefix(locale, "/") },
+  { label: PRACTICE[locale].nav, href: withLocalePrefix(locale, "/typing-practice/") },
   { label: tr(locale, "nav", "leaderboard"), href: withLocalePrefix(locale, "/leaderboard/") },
   { label: SOUNDS[locale].nav, href: withLocalePrefix(locale, "/keyboard-sounds/") },
   { label: uiText(locale, "guides"), href: guidesPath(locale) },
-  { label: tr(locale, "nav", "about"), href: withLocalePrefix(locale, "/about/") },
 ].map((l) => ({ ...l, current: l.href === path }));
 const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMenu", "typingHistory", "homeAria", "primaryNav", "theme"].map((k) => [k, tr(locale, "nav", k)])), ...Object.fromEntries(["welcome", "googleOptional", "continueGoogle", "chooseUsername", "usernameHelp", "username", "usernamePlaceholder", "usernameRules", "saving", "continue", "signInBeforeUsername", "usernameTaken", "usernamePermissions", "couldNotSave", "close"].map((k) => [k, tr(locale, "tester", k)])), themesTitle: uiText(locale, "themesTitle") } as Record<string, string>;
 ---
@@ -58,12 +61,11 @@ const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMe
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
     <link rel="canonical" href={url} />
     {alternates.map(([lang, href]) => <link rel="alternate" hreflang={lang} href={href} />)}
-    <script is:inline define:vars={{ themes, first: DEFAULT_THEME, key: THEME_KEY }}>
+    <script is:inline define:vars={{ first: DEFAULT_THEME, key: THEME_KEY, look: LOOK_KEY }}>
       (() => {
-        let id = first; try { id = localStorage.getItem(key) || first; } catch { /* storage blocked */ }
-        const theme = themes[id] ? id : first, root = document.documentElement, [type, vars] = themes[theme];
-        root.dataset.theme = theme; root.classList.toggle("dark", type === "dark"); root.style.colorScheme = type;
-        for (const name in vars) root.style.setProperty(name, vars[name]);
+        const root = document.documentElement; let id = first, saved = null; try { id = localStorage.getItem(key) || first; saved = JSON.parse(localStorage.getItem(look) || "null"); } catch { /* storage blocked */ }
+        root.dataset.theme = id; if (id === first || !saved) return;
+        root.classList.toggle("dark", saved[0] === "dark"); root.style.colorScheme = saved[0]; for (const name in saved[1]) root.style.setProperty(name, saved[1][name]);
       })();
     </script>
     {boot && <script is:inline>try { const c = navigator.connection; if (!sessionStorage.getItem("goattype:boot") && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(c && (c.saveData || /2g|3g/.test(c.effectiveType)))) { document.documentElement.dataset.boot = ""; sessionStorage.setItem("goattype:boot", "1"); } } catch { /* storage blocked */ }</script>}
@@ -86,9 +88,7 @@ const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMe
     <meta property="og:image:alt" content={`${BRAND}, ${meta.imageAltSuffix}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, "\\u003c")} />
-    <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-SGDYN5GEJT"></script>
-    <script is:inline src="/ga-init.js" defer></script>
-    <script async is:inline src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9769426845506731" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-9769426845506731" />
   </head>
   <body class:list={[{ "has-bar": !floating }]}>
     {boot && <div id="boot" aria-hidden="true"><canvas></canvas></div>}
@@ -102,6 +102,7 @@ const words = { ...Object.fromEntries(["login", "signedIn", "openMenu", "closeMe
     </script>
     <script>
       import "../scripts/motion";
+      import "../scripts/google";
     </script>
   </body>
 </html>

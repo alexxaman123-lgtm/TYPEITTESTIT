@@ -1,0 +1,32 @@
+---
+import "../../styles/tools.css";
+import { CODE, type CodeLanguage } from "../../data/code";
+import { loadPack } from "../../data/packs/types";
+import { CODE_COPY, CODE_LOCALES } from "../../i18n/pages/code";
+import { uiText } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { withLocalePrefix } from "../../lib/i18n";
+import { appNode, faqNode } from "../../seo/site";
+import CodeTest from "../tools/CodeTest";
+import PageHead from "./PageHead.astro";
+interface Props { locale: (typeof CODE_LOCALES)[number] }
+const { locale } = Astro.props, c = CODE_COPY[locale], path = withLocalePrefix(locale, "/code-typing-test/"), home = withLocalePrefix(locale, "/"), ja = locale === "ja";
+// Counted from the texts, so the figures on the page are always the real ones.
+const typed = (code: string) => code.split("\n").map((l) => l.trimStart()).join(""), signs = (text: string) => [...text].filter((ch) => !/[\p{L}\p{N}\s]/u.test(ch)), share = (text: string) => Math.round((1000 * signs(text).length) / text.length) / 10;
+const all = typed(Object.values(CODE).flat().join("\n")), prose = (await loadPack("en")).passages, english = [...prose.easy, ...prose.medium, ...prose.hard].flat().join(" ");
+const rows = (Object.keys(CODE) as CodeLanguage[]).map((l) => { const text = typed(CODE[l].join("\n")), count = new Map<string, number>(); for (const s of signs(text)) count.set(s, (count.get(s) ?? 0) + 1); return { l, share: share(text), top: [...count].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s) }; });
+const slower = c.slower[1].replace("{n}", String(Object.values(CODE).flat().length)).replace("{code}", String(share(all))).replace("{prose}", String(share(english)));
+---
+<SiteLayout title={c.title} description={c.description} path={path} locale={locale} translations={CODE_LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", home], [c.h1, path]]} nodes={[appNode({ path, name: c.h1, description: c.description, locale, features: Object.keys(CODE) }), faqNode(path, c.faq)]}>
+  <PageHead title={c.h1} intro={c.intro} compact />
+  <CodeTest client:load t={c.ui} />
+  <div class="body"><div class="prose">
+    <h2>{c.works[0]}</h2><p>{c.works[1]}</p>
+    <h2>{c.slower[0]}</h2><p>{slower}</p>
+    <div class="scroll-x"><table class="table"><thead><tr>{c.table.map((h) => <th>{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr><td>{r.l}</td><td>{r.share}%</td><td>{r.top.map((s) => <><code>{s}</code>{" "}</>)}</td></tr>)}</tbody></table></div>
+    <h2>{c.matter[0]}</h2><p>{c.matter[1]}</p>
+    <h2>{c.faster[0]}</h2><ul>{c.faster[1].map((l) => <li>{l}</li>)}</ul>
+    <h2 id="faq">{c.faqTitle}</h2>{c.faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="cta"><a class="key key-main" href={home}>{uiText(locale, "test")}</a><a class="key" href={withLocalePrefix(locale, "/typing-practice/")}>{ja ? "タイピング練習" : "Learn touch typing"}</a></p>
+  </div></div>
+</SiteLayout>

@@ -2,17 +2,18 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { POSTS } from "../../seo/posts";
 import { articleNode } from "../../seo/site";
+import Stage from "../home/Stage.astro";
 import PageHead from "./PageHead.astro";
 
 /** An English guide. Its title, dates and neighbours come from one list, src/seo/posts.ts. */
-interface Props { slug: string; title: string; description: string; published: string; intro: string; modified?: string }
-const { slug, title, description, published, intro, modified = "2026-12-25" } = Astro.props;
+interface Props { slug: string; title: string; description: string; published: string; intro: string; modified?: string; /** Opens with the typing test itself, set to this many seconds. */ test?: { seconds: number; heading: string } }
+const { slug, title, description, published, intro, modified = "2026-12-25", test } = Astro.props;
 const path = `/blog/${slug}/`, post = POSTS.find((p) => p.slug === slug)!, at = POSTS.indexOf(post);
 const next = [1, 2, 3].map((n) => POSTS[(at + n) % POSTS.length]);
 const date = (iso: string) => new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
 ---
-<SiteLayout title={post.seoTitle} description={description} path={path} type="Article" modified={modified} crumbs={[["GOATTYPE", "/"], ["Guides", "/blog/"], [title, path]]} nodes={[articleNode({ path, title, description, locale: "en", published, modified })]}>
-  <PageHead title={title} intro={intro} crumbs={[["GOATTYPE", "/"], ["Guides", "/blog/"], [title, path]]} meta={`Updated ${date(modified)} · ${post.minutes} min read`} />
+<SiteLayout title={post.seoTitle} description={description} path={path} type="Article" modified={modified} crumbs={[["GOATTYPE", "/"], ["Guides", "/blog/"], [title, path]]} nodes={[articleNode({ path, title, description, locale: "en", published, modified })]} floating={!!test}>
+  {test ? <Stage locale="en" h1={test.heading} lede={intro} preset={test.seconds} /> : <PageHead title={title} intro={intro} crumbs={[["GOATTYPE", "/"], ["Guides", "/blog/"], [title, path]]} meta={`Updated ${date(modified)} · ${post.minutes} min read`} />}
   <article class="body"><div class="prose">
     <slot />
     <p class="cta"><a class="key key-main" href="/">Take a typing test</a><a class="key" href="/blog/">All guides</a></p>

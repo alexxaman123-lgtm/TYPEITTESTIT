@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getCachedAvatarUrl, getCachedUsername, setCachedAvatarUrl, setCachedUsername } from "../lib/accountCache";
 import { getSupabase, hasSession, signInWithGoogle } from "../lib/session";
-import { applyTheme, currentTheme, THEMES } from "../lib/themes";
+import { applyTheme, currentTheme, refreshTheme, THEMES } from "../lib/themes";
 import GoatLogo from "./GoatLogo";
 import UsernameModal from "./UsernameModal";
 
@@ -33,7 +33,7 @@ export default function Header({ nav, languages, t, home, account }: Props) {
   }, []);
 
   useEffect(() => {
-    setTheme(currentTheme());
+    refreshTheme(); setTheme(currentTheme());
     const onTheme = (e: Event) => setTheme((e as CustomEvent<string>).detail), onLogin = () => setLogin(true);
     window.addEventListener("themechange", onTheme); window.addEventListener("goat:login", onLogin);
     return () => { window.removeEventListener("themechange", onTheme); window.removeEventListener("goat:login", onLogin); };

@@ -1,17 +1,25 @@
 ---
 import PageHead from "../../components/page/PageHead.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-const path = "/ja/guide/", name = "タイピングガイド", description = "タイピングが速くなりたい人のためのガイド集。全国の平均と順位チェック、印刷できるローマ字表、ホームポジション練習、テスト結果の見方、キーボードの動作確認。";
+const path = "/ja/guide/", name = "タイピングガイド", description = "タイピングの練習と測定に役立つページの一覧。五十音から始める練習、テンキー、検定の合格ライン、全国の平均、印刷できるローマ字表、単位の換算など。";
 const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", path]];
+const practice = [
+  ["/ja/typing-practice/", "タイピング練習", "ホームポジションから五十音、文章まで14レッスン。どの指で押すかを、画面の手が教えます。"],
+  ["/ja/home-position/", "ホームポジション練習", "どの指でどのキーを押すかを、色分けされたキーボードで練習します。"],
+  ["/ja/ten-key-test/", "テンキー練習", "金額を入力して、1時間あたりの打鍵数と正確率を測ります。"],
+  ["/ja/code-typing-test/", "コードのタイピング練習", "JavaScriptやPythonのコードを、記号もふくめて打ちます。"],
+];
 const items = [
+  ["/ja/typing-exam/", "タイピング検定の級と合格ライン", "何文字打てれば何級か。主催団体のページで確認した一覧です。"],
   ["/ja/typing-speed-average/", "タイピング速度の平均", "小・中・高校生の最新データ。自分が上位何％かを調べられます。"],
   ["/ja/romaji-table/", "ローマ字表", "打つと光る一覧表。「っ」「ん」や記号の打ち方も。印刷できます。"],
-  ["/ja/home-position/", "ホームポジション練習", "どの指でどのキーを押すかを、色分けされたキーボードで練習します。"],
+  ["/ja/wpm-calculator/", "タイピング速度の計算", "WPM、打/分、KPH、文字/分を換算します。"],
   ["/ja/typing-test-guide/", "タイピングテストの見方", "打/分・WPM・正確率・安定度は、それぞれ何を表しているのか。"],
   ["/ja/keyboard-test/", "キーボードテスト", "反応しないキーや、2回入力されるキーがないかを確認します。"],
 ];
 ---
 <SiteLayout title="タイピングガイド｜平均・ローマ字表・練習方法【GOATTYPE】" description={description} path={path} locale="ja" type="CollectionPage" modified="2026-12-25" crumbs={crumbs}>
-  <PageHead title={name} intro="速くなるために必要なことを、5つのページにまとめました。" />
-  <div class="body"><div class="prose"><ul class="posts">{items.map(([href, title, text]) => <li data-rise><a href={href}><strong>{title}</strong><span>{text}</span></a></li>)}</ul></div></div>
+  <PageHead title={name} intro="練習するページと、測ったり調べたりするページをまとめました。" />
+  <div class="body"><div class="prose"><h2>練習する</h2><ul class="posts">{practice.map(([href, title, text]) => <li data-rise><a href={href}><strong>{title}</strong><span>{text}</span></a></li>)}</ul>
+  <h2>測る・調べる</h2><ul class="posts">{items.map(([href, title, text]) => <li data-rise><a href={href}><strong>{title}</strong><span>{text}</span></a></li>)}</ul></div></div>
 </SiteLayout>

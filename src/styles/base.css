@@ -1,10 +1,22 @@
 /* Type, colour and the pieces every page shares. */
 
-@font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url("@fontsource-variable/anybody/files/anybody-latin-ext-standard-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url("@fontsource-variable/onest/files/onest-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url("@fontsource-variable/onest/files/onest-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url("@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* A clean slate: browsers bring their own margins, borders and button looks. */
+@layer reset {
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  html { line-height: 1.5; tab-size: 4; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; } b, strong { font-weight: bolder; } small { font-size: 80%; }
+  a { color: inherit; text-decoration: inherit; } ol, ul { list-style: none; } table { border-collapse: collapse; } summary { display: list-item; }
+  code, kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1em; }
+  img, svg, video, canvas, iframe { display: block; vertical-align: middle; } img, video { height: auto; }
+  button, input, select, textarea { border-radius: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; } textarea { resize: vertical; } ::placeholder { opacity: 1; color: color-mix(in oklab, currentcolor 50%, transparent); }
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+}
+
+@font-face { font-family: "Anybody"; font-weight: 900; font-stretch: 50% 150%; font-display: swap; src: url("./fonts/anybody-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Anybody"; font-weight: 900; font-stretch: 50% 150%; font-display: swap; src: url("./fonts/anybody-more.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; font-weight: 400 800; font-display: swap; src: url("./fonts/onest-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-weight: 400 800; font-display: swap; src: url("./fonts/onest-more.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; font-weight: 400 800; font-display: swap; src: url("./fonts/onest-cyrillic.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Dela Gothic JA"; font-weight: 900; font-display: swap; src: url("./fonts/dela-gothic-ja.woff2") format("woff2"); }
 @font-face { font-family: "Dela Gothic UK"; font-weight: 900; font-display: swap; src: url("./fonts/dela-gothic-uk.woff2") format("woff2"); }
 
@@ -24,6 +36,7 @@ html[lang="ja"] { --display-face: "Dela Gothic JA", "Anybody", "Hiragino Sans", 
 html[lang="uk"] { --display-face: "Dela Gothic UK", "Anybody", "Onest", sans-serif; }
 
 *, ::before, ::after { box-sizing: border-box; }
+html.dark { color-scheme: dark; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--app-canvas); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--app-canvas); color: var(--app-ink); font-family: var(--text-face); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 html[lang="ja"] body, html[lang="zh"] body { line-height: 1.8; }
@@ -122,11 +135,14 @@ html:is([lang="ja"], [lang="uk"], [lang="zh"], [lang="ko"]) .display { line-heig
   .tool { padding: 0 7px; }
 }
 
+/* Liquid metal that follows the scrolling, over everything and in nobody's way. */
+.wake { position: fixed; z-index: 40; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wake[hidden] { display: none; }
+
 /* The loader. If its script never comes, it leaves by itself. */
 #boot { display: none; } [data-boot] #boot { display: block; position: fixed; z-index: 200; inset: 0; background: var(--app-canvas); animation: leave 300ms 4.5s both; } #boot.is-live { background: none !important; } #boot canvas { display: block; width: 100%; height: 100%; }
 /* The first drop hangs there before any script has arrived. */
-#boot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: radial-gradient(circle at 50% 24%, #fff 0 9%, transparent 24%), radial-gradient(ellipse 80% 46% at 50% 27%, #f4f1f4, #8d8790 74%, transparent 78%), radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--app-moon) 60%, #000), #0d090c 62%); animation: drop 260ms var(--ease) both; } #boot.is-live::before { display: none; }
-@keyframes drop { from { transform: scale(0); } }
+#boot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: radial-gradient(circle at 50% 24%, #fff 0 9%, transparent 24%), radial-gradient(ellipse 80% 46% at 50% 27%, #f4f1f4, #8d8790 74%, transparent 78%), radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--app-moon) 60%, #000), #0d090c 62%); animation: bead 260ms var(--ease) both; } #boot.is-live::before { display: none; }
+@keyframes bead { from { transform: scale(0); } }
 
 /* --- dialogs ------------------------------------------------------------ */
 .modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--app-canvas) 72%, transparent); backdrop-filter: blur(6px); animation: fade 200ms; }

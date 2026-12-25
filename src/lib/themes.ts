@@ -55,6 +55,9 @@ export const THEMES: ThemeDefinition[] = ROWS.map(([id, name, type, canvas, soft
 
 export const DEFAULT_THEME: ThemeId = "red-moon";
 export const THEME_KEY = "goattype-theme-v7";
+/** The colours of the chosen theme, so the next page has them before its first picture. */
+export const LOOK_KEY = `${THEME_KEY}:look`;
+const keep = (theme: ThemeDefinition) => { try { localStorage.setItem(THEME_KEY, theme.id); localStorage.setItem(LOOK_KEY, JSON.stringify([theme.type, theme.variables])); } catch { /* storage blocked */ } };
 
 function paint(theme: ThemeDefinition) {
   const root = document.documentElement, dark = theme.type === "dark";
@@ -67,11 +70,18 @@ function paint(theme: ThemeDefinition) {
 /** Switches theme. With a click position, the new sky opens from there like a rising moon. */
 export function applyTheme(id: ThemeId, from?: { x: number; y: number }): void {
   const theme = THEMES.find((t) => t.id === id) ?? THEMES[0], root = document.documentElement;
-  try { localStorage.setItem(THEME_KEY, theme.id); } catch { /* storage blocked */ }
+  keep(theme);
   const start = (document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } }).startViewTransition;
   if (!from || !start || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { paint(theme); return; }
   root.style.setProperty("--reveal-x", `${from.x}px`); root.style.setProperty("--reveal-y", `${from.y}px`); root.dataset.reveal = "";
   start.call(document, () => paint(theme)).finished.finally(() => { delete root.dataset.reveal; });
+}
+
+/** The saved colours can be older than the theme: bring them up to date. */
+export function refreshTheme(): void {
+  const theme = THEMES.find((t) => t.id === document.documentElement.dataset.theme); if (!theme || theme.id === DEFAULT_THEME) return;
+  let saved = ""; try { saved = localStorage.getItem(LOOK_KEY) ?? ""; } catch { /* storage blocked */ }
+  if (saved !== JSON.stringify([theme.type, theme.variables])) { keep(theme); paint(theme); }
 }
 
 export function currentTheme(): ThemeId {

@@ -1,6 +1,6 @@
 import { Goat } from "../scene/goat";
 import { readPalette } from "../scene/palette";
-import { RidgeScene } from "../scene/ridge";
+import { Night } from "../scene/night";
 import { animate, fitCanvas, reducedMotion } from "../scene/ticker";
 
 /**
@@ -12,7 +12,8 @@ import { animate, fitCanvas, reducedMotion } from "../scene/ticker";
  *   data-parallax="0.2"  drifts against the scroll
  *   data-gallop          letters stretch in a wave, like an animal running
  *   data-walk            a goat walks along the top edge of this element
- *   data-ridge           the night scene, on a canvas; the goat trots along and gallops while the page scrolls
+ *   data-ridge           the night scene, on a canvas; the goat trots along and gallops while the page scrolls.
+ *                        data-ridge="sky" leaves out the goat and its moon
  */
 const still = reducedMotion();
 
@@ -51,8 +52,17 @@ if (!still) {
   }
 }
 
+// The wake is fetched with the first scroll, never while someone types.
+if (!still) {
+  let at = window.scrollY, wake: import("../chrome/wake").Wake | null = null, asked = false;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY, moved = y - at; at = y; if (!moved || Math.abs(moved) > window.innerHeight * 2 || document.documentElement.hasAttribute("data-run")) return;
+    if (wake) wake.scroll(moved); else if (!asked) { asked = true; void import("../chrome/wake").then(({ Wake }) => { wake = Wake.create(); }).catch(() => undefined); }
+  }, { passive: true });
+}
+
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-ridge]")) {
-  const small = canvas.clientWidth < 760, scene = new RidgeScene(canvas, small ? { stay: true, cruise: 36, anchor: 0.76, zoom: 0.86 } : { stay: true, cruise: 36, anchor: 0.82, level: 0.84, zoom: 1.12, moon: 1.1 });
+  const small = canvas.clientWidth < 760, scene = new Night(canvas, canvas.dataset.ridge === "sky" ? { stay: true, sky: true, cruise: 30, level: 0.98 } : small ? { stay: true, cruise: 36, anchor: 0.76, zoom: 0.86 } : { stay: true, cruise: 36, anchor: 0.82, level: 0.84, zoom: 1.12, moon: 1.1 });
   let y = window.scrollY, at = performance.now(), rest = 0;
   window.addEventListener("scroll", () => {
     const now = performance.now(), speed = Math.abs(window.scrollY - y) / Math.max(16, now - at); y = window.scrollY; at = now;

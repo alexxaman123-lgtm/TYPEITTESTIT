@@ -47,7 +47,8 @@ export class Print {
   /** Character on each key. */
   readonly face = new Map<string, string>();
   private where = new Map<string, string>();
-  constructor(readonly locale: Locale) { const rows = PRINT[locale] ?? US; rows.forEach((row, r) => [...row].forEach((c, i) => this.learn(CODES[r][i], c))); }
+  readonly locale: Locale;
+  constructor(locale: Locale) { this.locale = locale; const rows = PRINT[locale] ?? US; rows.forEach((row, r) => [...row].forEach((c, i) => this.learn(CODES[r][i], c))); }
   /** The real keyboard says something else is printed here: believe it. */
   learn(code: string, char: string) { const was = this.face.get(code); if (!code || was === char) return false; if (was && this.where.get(was) === code) this.where.delete(was); this.face.set(code, char); this.where.set(char, code); return true; }
 

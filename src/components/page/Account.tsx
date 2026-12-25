@@ -5,7 +5,7 @@ import { tierFor } from "../../engine/scoring";
 import { localRuns } from "../../lib/runs";
 import { getSupabase, hasSession } from "../../lib/session";
 import type { AccountStats } from "../../lib/typingHistory";
-import { TIER_NAME } from "../stage/Results";
+import { TIER_NAME } from "../stage/tiers";
 
 interface Run { at: number; wpm: number; accuracy: number; errors: number | null; seconds: number; difficulty: string; custom: boolean }
 interface Person { name: string | null; email: string | null; picture: string | null; since: string | null }

@@ -35,6 +35,9 @@ export function appNode(o: { path: string; name: string; alternateName?: readonl
   };
 }
 
+/** Questions and answers, as they stand on the page. */
+export const faqNode = (path: string, faq: Array<[string, string]>): Node => ({ "@type": "FAQPage", "@id": `${SITE}${path}#faq`, mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
+
 export function articleNode(o: { path: string; title: string; description: string; locale: Locale; published: string; modified: string; type?: string }): Node {
   return {
     "@type": o.type ?? "Article", "@id": `${SITE + o.path}#article`, headline: o.title, description: o.description, inLanguage: LOCALE_META[o.locale].htmlLang, datePublished: o.published, dateModified: o.modified,

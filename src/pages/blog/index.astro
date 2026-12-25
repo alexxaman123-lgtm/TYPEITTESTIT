@@ -2,10 +2,12 @@
 import PageHead from "../../components/page/PageHead.astro";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { POSTS } from "../../seo/posts";
-const description = "Short, sourced guides to typing: what WPM means, how fast the average person types, how to learn touch typing and how to get faster.";
+const tools: Array<[string, string, string]> = [["/typing-practice/", "Typing practice", "Twelve lessons from the home row to whole sentences, with hands that show you the right finger."], ["/ten-key-test/", "10 key test", "Amounts, a paper tape and your keystrokes per hour."], ["/code-typing-test/", "Code typing test", "Real snippets in six languages, brackets and all."], ["/typing-certificate/", "Typing certificate", "A five minute test with a sheet you can print."], ["/wpm-calculator/", "WPM calculator", "Words per minute, characters and KPH, converted."], ["/keyboard-test/", "Keyboard test", "Find dead keys and keys that type twice."]];
+const description = "Typing guides with sources, and tools to go with them: what WPM means, how fast people type, how to learn touch typing, and how to sit while you do it.";
 const crumbs: Array<[string, string]> = [["GOATTYPE", "/"], ["Guides", "/blog/"]];
 ---
 <SiteLayout title="Typing Guides: WPM, Touch Typing and Speed | GOATTYPE" description={description} path="/blog/" type="CollectionPage" modified="2026-12-25" crumbs={crumbs}>
   <PageHead title="Typing guides" intro="What the numbers mean, how you compare, and how to get faster. With sources wherever we quote a figure." />
-  <div class="body"><div class="prose"><ul class="posts">{POSTS.map((p) => <li data-rise><a href={`/blog/${p.slug}/`}><strong>{p.title}</strong><small>{p.minutes} min</small><span>{p.excerpt}</span></a></li>)}</ul></div></div>
+  <div class="body"><div class="prose"><h2>Tools</h2><ul class="posts">{tools.map(([href, name, text]) => <li data-rise><a href={href}><strong>{name}</strong><span>{text}</span></a></li>)}</ul>
+  <h2>Guides</h2><ul class="posts">{POSTS.map((p) => <li data-rise><a href={`/blog/${p.slug}/`}><strong>{p.title}</strong><small>{p.minutes} min</small><span>{p.excerpt}</span></a></li>)}</ul></div></div>
 </SiteLayout>

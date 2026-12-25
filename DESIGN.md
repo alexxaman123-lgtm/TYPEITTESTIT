@@ -27,7 +27,7 @@ Components only use the variables (`--app-canvas`, `--app-ink`, `--app-accent`, 
 
 - **Anybody** (variable width) for headlines and big numbers, always heavy and wide. Its width axis is what makes the letters "run" in the logo and the footer.
 - **Onest** for everything you read.
-- **Dela Gothic One** for Japanese and Ukrainian headlines, cut down to the characters in use. After changing a Japanese headline, run `scripts/subset-ja-font.mjs`.
+- **Dela Gothic One** for Japanese and Ukrainian headlines, cut down to the characters in use. After changing a Japanese headline, build and run `scripts/fonts.mjs headings`.
 
 Sentence case. No all-caps labels, no small grey line above every headline. Headlines further down the page type themselves into focus, letter by letter (`data-type`).
 

@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { TestScore } from "../../engine/session";
-import { tierFor, type Tier } from "../../engine/scoring";
-import type { UiKey, UiStrings } from "../../i18n/ui";
+import { tierFor } from "../../engine/scoring";
+import type { UiStrings } from "../../i18n/ui";
 import type { Best, RunSetup } from "../../lib/runs";
 import { isRanked } from "../../lib/runs";
 import { reducedMotion } from "../../scene/ticker";
 import { shareResult } from "../../lib/share";
 import SpeedChart from "./SpeedChart";
-
-export const TIER_NAME: Record<Tier["id"], UiKey> = { slow: "tierSlow", average: "tierAverage", talked: "tierTalked", ace: "tierAce", honorable: "tierHonorable", mythical: "tierMythical" };
+import { TIER_NAME } from "./tiers";
 
 function useCount(to: number, ms = 1100): number {
   const [value, set] = useState(reducedMotion() ? to : 0);

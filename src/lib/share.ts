@@ -1,7 +1,7 @@
 import type { TestScore } from "../engine/session";
 import { Goat } from "../scene/goat";
 import { readPalette } from "../scene/palette";
-import { skyline } from "../scene/ridge";
+import { skyline } from "../scene/skyline";
 
 const LINK = "https://typeittestit.com";
 

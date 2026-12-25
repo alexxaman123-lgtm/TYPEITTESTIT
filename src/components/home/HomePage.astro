@@ -1,11 +1,12 @@
 ---
 import { HOME_TEXT } from "../../i18n/home-copy";
+import { PRACTICE } from "../../i18n/pages/practice";
 import { uiText } from "../../i18n/ui";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
 import { HOME } from "../../seo/home";
 import { guidesPath } from "../../seo/routes";
-import { appNode } from "../../seo/site";
+import { appNode, faqNode } from "../../seo/site";
 import GoatBand from "./GoatBand.astro";
 import Keys from "./Keys.astro";
 import Languages from "./Languages.astro";
@@ -16,14 +17,14 @@ import Stage from "./Stage.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = HOME[locale], text = HOME_TEXT[locale], path = withLocalePrefix(locale, "/");
-const plain = (html: string) => html.replace(/<[^>]+>/g, "");
 const nodes = [
   appNode({ path, name: copy.appName, alternateName: copy.also, description: copy.description, locale, features: copy.features }),
-  { "@type": "FAQPage", "@id": `https://typeittestit.com${path}#faq`, mainEntity: text.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
+  faqNode(path, text.faq),
 ];
+const practice: [string, string] = [PRACTICE[locale].h1, withLocalePrefix(locale, "/typing-practice/")];
 const guides: Array<[string, string]> = locale === "ja"
-  ? [["タイピング速度の平均", "/ja/typing-speed-average/"], ["ローマ字表", "/ja/romaji-table/"], ["ホームポジション練習", "/ja/home-position/"]]
-  : [[uiText(locale, "guides"), guidesPath(locale)]];
+  ? [practice, ["タイピング速度の平均", "/ja/typing-speed-average/"], ["検定の級と合格ライン", "/ja/typing-exam/"], ["ローマ字表", "/ja/romaji-table/"], ["テンキー練習", "/ja/ten-key-test/"]]
+  : [practice, [uiText(locale, "guides"), guidesPath(locale)]];
 ---
 <SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} nodes={nodes} modified="2026-12-25" floating boot>
   <Stage locale={locale} h1={copy.h1} lede={copy.lede} />
@@ -40,7 +41,7 @@ const guides: Array<[string, string]> = locale === "ja"
       <section id="typing-practice" aria-labelledby="faster-title">
         <h2 id="faster-title" class="display" data-type>{text.fasterTitle}</h2>
         <ol class="steps">{text.faster.map((step) => <li data-rise><p>{step}</p></li>)}</ol>
-        <ul class="more">{guides.map(([label, href]) => <li><a class="key" href={href}>{label}</a></li>)}</ul>
+        <ul class="more">{guides.map(([label, href]) => <li><a class={href === practice[1] ? "key key-main" : "key"} href={href}>{label}</a></li>)}</ul>
       </section>
     </div>
     <section class="wrap read-faq" id="faq" aria-labelledby="faq-title">

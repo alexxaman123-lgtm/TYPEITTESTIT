@@ -1,8 +1,7 @@
 ---
 import Article from "../../components/page/Article.astro";
 ---
-<Article slug="1-minute-typing-test" title="1 minute typing test: what's a good score?" description="What a good 1 minute typing test score is, why one minute is the standard length, and a simple weekly routine that raises your WPM." published="2026-12-03" intro="One minute is what most people mean by “a typing test”: short enough to repeat, long enough to be fair. Here is how your score compares and how to raise it.">
-<p class="cta"><a class="key key-main" href="/">Start a 1 minute test</a></p>
+<Article slug="1-minute-typing-test" title="1 minute typing test: what's a good score?" description="What a good 1 minute typing test score is, why one minute is the standard length, and a simple weekly routine that raises your WPM." published="2026-12-03" test={{ seconds: 60, heading: "1 minute typing test" }} intro="One minute is what most people mean by a typing test: short enough to repeat, long enough to be fair. Take it here, then see how your score compares.">
 <h2>What is a good one-minute score?</h2>
 <p>The average in a study of 168,000 people was 52 WPM, and one in ten typed faster than about 78 WPM. On GOATTYPE every result also has a rank:</p>
 <div class="scroll-x"><table class="table"><thead><tr><th>Your WPM</th><th>Rank</th></tr></thead><tbody><tr><td>0 to 31</td><td>Slow goat</td></tr><tr><td>32 to 47</td><td>Average goat</td></tr><tr><td>48 to 59</td><td>The goat everybody talks about</td></tr><tr><td>60 to 79</td><td>Ace goat</td></tr><tr><td>80 to 99</td><td>Honorable goat</td></tr><tr><td>100 and up</td><td>Mythical goat</td></tr></tbody></table></div>
@@ -23,6 +22,6 @@ import Article from "../../components/page/Article.astro";
 <h3>When does the clock start?</h3>
 <p>With your first key press. You can read the text for as long as you like before that.</p>
 <h3>Can I take a shorter or longer test?</h3>
-<p>Yes: 15 and 30 seconds, and 2, 3 and 5 minutes. Tests of 1, 2, 3 and 5 minutes count for the <a href="/leaderboard/">leaderboard</a> if your accuracy is 95% or better.</p>
+<p>Yes: 15 and 30 seconds, and 2, 3 and 5 minutes. The five minute test also comes <a href="/typing-certificate/">with a certificate</a>. Tests of 1, 2, 3 and 5 minutes count for the <a href="/leaderboard/">leaderboard</a> if your accuracy is 95% or better.</p>
 <p class="cite">Source: Vivek Dhakal, Anna Maria Feit, Per Ola Kristensson and Antti Oulasvirta, <a href="https://userinterfaces.aalto.fi/136Mkeystrokes/">“Observations on Typing from 136 Million Keystrokes”</a>, CHI 2018. Volunteers copied fifteen sentences on their own keyboards.</p>
 </Article>

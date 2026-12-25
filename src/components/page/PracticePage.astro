@@ -1,0 +1,42 @@
+---
+import "../../styles/tools.css";
+import { fingerFor, Print } from "../../chrome/keys";
+import { practiceCopy } from "../../i18n/pages/practice";
+import { uiText } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALES, withLocalePrefix, type Locale } from "../../lib/i18n";
+import { openCourse } from "../../practice/load";
+import { appNode, faqNode } from "../../seo/site";
+import KeyMap from "../practice/KeyMap";
+import Practice from "../practice/Practice";
+import PageHead from "./PageHead.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props, print = new Print(locale), course = await openCourse(locale, print), show = (c: string) => (c === "ß" ? c : c.toLocaleUpperCase(locale === "tr" ? "tr" : undefined));
+const copy = practiceCopy(locale, course.lessons.length, show(print.face.get("KeyF")!), show(print.face.get("KeyJ")!)), path = withLocalePrefix(locale, "/typing-practice/"), home = withLocalePrefix(locale, "/");
+const { names, fingers } = copy.ui, test = { href: home, label: uiText(locale, "test") };
+const plan = course.lessons.map((lesson, i) => {
+  const words = [...new Set(course.round(i, 3, 150).filter((w) => (lesson.id === "sentences" || lesson.id === "numbers" || i === 0 ? true : course.words(i).some((x) => x.text === w.text))).map((w) => w.text))];
+  return { name: copy.ui.lesson.replace("{n}", String(i + 1)), keys: lesson.id === "accents" || lesson.id === "sentences" || lesson.id === "numbers" ? names[lesson.id] : lesson.letters.map(show).join(" "), words: (lesson.id === "sentences" ? words.slice(0, words.findIndex((w) => /[.?!。]$/.test(w)) + 1) : words.slice(0, 8)).join(locale === "ja" || locale === "zh" ? "　" : " ") };
+});
+// Which keys each finger looks after, in the order of the hands: left little finger to right little finger.
+const order = [4, 3, 2, 1, 5, 6, 7, 8], own = (n: number) => [...print.face].filter(([code]) => { const [hand, finger] = fingerFor(code); return finger && hand * 4 + finger === n && !/^(Digit|Backquote)/.test(code); }).map(([, c]) => show(c)).join(" ");
+const nodes = [
+  appNode({ path, name: copy.h1, description: copy.description, locale, features: plan.map((p) => `${p.name}: ${p.keys}`) }),
+  faqNode(path, copy.faq),
+];
+---
+<SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", home], [copy.h1, path]]} nodes={nodes}>
+  <PageHead title={copy.h1} intro={copy.intro} compact sky />
+  <Practice client:load locale={locale} t={copy.ui} lessons={course.lessons} first={course.round(0)} test={test} />
+  <div class="body"><div class="prose">
+    <h2>{copy.works[0]}</h2><p>{copy.works[1]}</p>
+    <h2>{copy.hands[0]}</h2><p set:html={copy.hands[1]} />
+    <KeyMap print={print} label={copy.hands[0]} />
+    <dl class="finger-list">{order.map((n) => <div><dt>{fingers[n]}</dt><dd>{own(n)}</dd></div>)}</dl>
+    <h2>{copy.rules[0]}</h2><ol>{copy.rules[1].map((rule) => <li>{rule}</li>)}</ol>
+    <h2>{copy.plan[0]}</h2>
+    <div class="scroll-x"><table class="table plan"><thead><tr>{copy.plan.slice(1).map((h) => <th>{h}</th>)}</tr></thead><tbody>{plan.map((p, i) => <tr><td>{i + 1}</td><td>{p.keys}</td><td>{p.words}</td></tr>)}</tbody></table></div>
+    <h2 id="faq">{copy.faqTitle}</h2>{copy.faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href={test.href}>{test.label}</a><a class="key" href={withLocalePrefix(locale, "/keyboard-test/")}>{uiText(locale, "keyboardTest")}</a></p>
+  </div></div>
+</SiteLayout>

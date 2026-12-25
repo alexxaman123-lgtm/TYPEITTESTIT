@@ -1,0 +1,56 @@
+---
+import "../../styles/tools.css";
+import ExamTool from "../../components/ja/ExamTool";
+import PageHead from "../../components/page/PageHead.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { articleNode, faqNode } from "../../seo/site";
+
+const path = "/ja/typing-exam/", title = "タイピング検定の級と合格ライン一覧｜何文字で何級？【GOATTYPE】", name = "タイピング検定の級と合格ライン";
+const description = "タイピング検定の級は、10分間に入力できる文字数で決まります。主催団体の公式サイトで確認した合格ラインを一覧にしました。自分の速さを入れると、どの級に届くかわかります。";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ja/"], ["ガイド", "/ja/guide/"], [name, path]];
+const SPEED = "https://www.goukaku.ne.jp/test_pcspeed.html", ENGLISH = "https://www.goukaku.ne.jp/test_pcspeed_eg.html", WORD = "https://www.goukaku.ne.jp/test_wordpro.html", SHOGYO = "https://zensho.or.jp/examination/wp/", RULE = "https://zensho.or.jp/puf/download/exam/rule/wp.pdf", TOUCH = "https://www.kentei.ne.jp/keytouch", MAIPASO = "https://pasoken.or.jp/maipaso/grade/";
+const faq: Array<[string, string]> = [
+  ["タイピング検定の1級は、何文字打てれば合格ですか？", "検定によってちがいます。どれも10分間で、文章入力スピード認定試験（日本語）は1,000文字以上、日本語ワープロ検定の速度は700文字以上、全商のビジネス文書実務検定（速度部門）は700字以上です。"],
+  ["ミスをすると、どうなりますか？", "多くの検定では、ミスの数だけ文字数から引かれます。文章入力スピード認定試験（日本語）は、1ミスにつき1文字減。日本語ワープロ検定では、4級は1文字、初段は5文字が、1ミスごとに引かれます。速く打つよりも、まちがえないほうが得です。"],
+  ["ゴットタイピングの結果から級がわかりますか？", "目安ならわかります。上の欄で「打/分」を選んでください。このサイトのテストには漢字変換がないので、実際の検定では少し低くなると考えてください。"],
+  ["検定は就職の役に立ちますか？", "事務やデータ入力では、入力の速さを数字で示せると話が早くなります。ただし、どの検定をどう評価するかは会社ごとにちがいます。応募先の条件を先に確かめてください。"],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="ja" type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: name, description, locale: "ja", published: "2026-12-25", modified: "2026-12-25" }), faqNode(path, faq)]}>
+  <PageHead title={name} crumbs={crumbs} compact intro="日本語入力の検定は、どれも「10分間で何文字」を基準にしています。自分の速さを入れて、届く級を調べてみてください。" />
+  <article class="body" style="padding-top:20px">
+    <div class="wide"><ExamTool client:load /></div>
+    <div class="prose">
+      <h2>級ごとの合格ライン（日本語・10分間）</h2>
+      <p>どちらも、変換したあとの文字数で数えます。キーを押した回数ではありません。</p>
+      <div class="scroll-x"><table class="table"><thead><tr><th>段・級</th><th>文章入力スピード認定試験</th><th>日本語ワープロ検定（速度）</th><th>ビジネス文書実務検定（速度部門）</th></tr></thead><tbody>
+        {[["特段", "2,000文字", "", ""], ["初段", "1,500文字", "800文字", ""], ["1級", "1,000文字", "700文字", "700字"], ["準1級", "800文字", "600文字", ""], ["2級", "600文字", "500文字", "450字"], ["準2級", "450文字", "400文字", ""], ["3級", "350文字", "300文字", "300字"], ["4級", "250文字", "200文字", ""], ["5級", "100文字", "", ""], ["6級", "50文字", "", ""]].map((row) => <tr>{row.map((cell) => <td>{cell || "―"}</td>)}</tr>)}
+      </tbody></table></div>
+      <p class="cite">数字はすべて「以上」。2026年12月に、主催団体のページで確認しました：<a href={SPEED}>文章入力スピード認定試験（日本語）</a>、<a href={WORD}>日本語ワープロ検定試験</a>、<a href={RULE}>ビジネス文書実務検定の検定規則（PDF）</a>。受験の前に、最新の要項を必ず確かめてください。</p>
+
+      <h2>それぞれの検定のちがい</h2>
+      <h3>文章入力スピード認定試験（日本情報処理検定協会）</h3>
+      <p>文章を入力する速さだけを測る検定です。6級から特段まで10段階あるので、始めたばかりの人も受けられます。1ミスにつき1文字減。受験料は1科目1,500円です。<a href={ENGLISH}>英語の試験</a>もあり、1級は10分間で2,000ストローク以上。1分間に200打、つまり40WPMです。</p>
+      <h3>日本語ワープロ検定試験（日本情報処理検定協会）</h3>
+      <p>速さのほかに、文書の作成も試験に入ります。合格には両方が必要です。速度の基準は、スピード認定試験より低めです。</p>
+      <h3>ビジネス文書実務検定試験（全国商業高等学校協会）</h3>
+      <p>商業高校の生徒が多く受ける検定ですが、<a href={SHOGYO}>受験資格に制限はありません</a>。速度部門だけを受けることもできます。受験料は各級1,100円です。</p>
+      <h3>キータッチ2000テスト（日本商工会議所）</h3>
+      <p>合格や不合格はありません。10分間で入力できた文字数が、<a href={TOUCH}>証明書</a>に記載されます。用意された2,000字を最後まで入力できると「ゴールドホルダー」に認定されます。受験料は2,200円です。</p>
+      <h3>毎日パソコン入力コンクール（毎日新聞社ほか）</h3>
+      <p>自宅や学校から参加する大会で、ホームポジションからローマ字、和文、英文、数字まで部門が分かれています。正しく打てた文字数からミスを引き、ミスが少ないと点が加わります。得点に応じて<a href={MAIPASO}>級位</a>が認定されます。</p>
+
+      <h2>合格に近づく練習</h2>
+      <ol>
+        <li><strong>いまの速さを測る。</strong>まずは<a href="/ja/">5分のテスト</a>で、打/分と正確率を確かめます。</li>
+        <li><strong>手元を見ないで打つ。</strong>見ながらでは、10分間もちません。<a href="/ja/typing-practice/">タイピング練習</a>で指の位置を覚えましょう。</li>
+        <li><strong>変換の練習もする。</strong>検定では、漢字の選び直しに時間がかかります。短く区切って変換すると、まちがいが減ります。</li>
+        <li><strong>長い時間に慣れる。</strong>1分のテストで速くても、10分続けると落ちます。本番と同じ長さで練習してください。</li>
+      </ol>
+
+      <h2 id="faq">よくある質問</h2>
+      {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+      <p class="cta"><a class="key key-main" href="/ja/">いまの速さを測る</a><a class="key" href="/ja/typing-speed-average/">全国の平均を見る</a><a class="key" href="/ja/wpm-calculator/">単位を換算する</a></p>
+    </div>
+  </article>
+</SiteLayout>

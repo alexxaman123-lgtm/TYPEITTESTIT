@@ -18,6 +18,7 @@ export interface GoatPalette {
 }
 
 type Pt = [number, number];
+interface Shape { far: Path2D; near: Path2D; hoofFar: Path2D; hoofNear: Path2D; torso: Path2D; neck: Path2D; head: Path2D; ear: Path2D; hornFar: Path2D; hornNear: Path2D; face: Path2D; coat: Path2D; eye: Pt; gaze: number }
 interface LegSpec {
   hip: Pt;
   upper: number;
@@ -121,7 +122,7 @@ export class Goat {
   get velocity() { return this.v; }
 
   update(dt: number, ground: (dx: number) => number = () => 0) {
-    dt = Math.min(dt, 0.05);
+    dt = Math.min(dt, 0.05); this.made = null;
     this.time += dt;
     const was = this.v; this.v = mix(this.v, this.speed, 1 - Math.exp(-dt * 7)); if (this.speed === 0 && this.v < 3) this.v = 0;
     const v = this.v; this.push = mix(this.push, clamp((v - was) / Math.max(dt, 0.001) / 700, -1, 1), 1 - Math.exp(-dt * 9));
@@ -188,7 +189,13 @@ export class Goat {
     this.tail.step(wind * 0.45 + Math.sin(this.wag * 26) * this.wag * 0.5 - this.bodyY.velocity * 0.006, dt);
   }
 
-  draw(ctx: CanvasRenderingContext2D, x: number, y: number, scale: number, pal: GoatPalette) {
+  private made: Shape | null = null;
+  /** Where the eye is, in local units. */
+  get eye(): Pt { return this.shape().eye; }
+
+  /** All parts of the body in this moment, built once per frame. */
+  private shape(): Shape {
+    if (this.made) return this.made;
     const by = this.bodyY.value - this.leap, pitch = this.pitch.value;
     const flex = this.flex, body = (p: Pt): Pt => {
       const hump = flex * 5.5 * (1 - Math.min(1, (p[0] / 58) ** 2)) * clamp((-p[1] - 40) / 45, 0, 1);
@@ -269,7 +276,21 @@ export class Goat {
       return path;
     };
     const hornFar = horn(6, 1.5, 0.95), hornNear = horn(0, 0, 1);
+    // Face: brow, nostril and mouth. And a few strokes of coat on the chest, shoulder and haunch.
+    const face = new Path2D(), coat = new Path2D();
+    spline(face, ([[35, 17], [29, 17.4], [23.5, 15.4]] as Pt[]).map(H), false); spline(face, ([[32.6, 11.6], [31.4, 10.6], [30, 11.4]] as Pt[]).map(H), false); spline(face, ([[8, -3.4], [13, -4.4], [18.4, -1.2]] as Pt[]).map(H), false);
+    spline(coat, ([[36, -96], [41, -84], [38, -70]] as Pt[]).map(body), false); spline(coat, ([[16, -78], [20, -64], [17, -52]] as Pt[]).map(body), false); spline(coat, ([[-26, -84], [-20, -70], [-26, -57]] as Pt[]).map(body), false);
+    return (this.made = { far, near, hoofFar, hoofNear, torso, neck, head, ear, hornFar, hornNear, face, coat, eye: H([13.6, 0.6]), gaze: ha + 0.45 });
+  }
 
+  /** For metal: every part in its own colour channel. Left half: far legs, trunk, near legs. Right half: horn, head, ear. */
+  relief(ctx: CanvasRenderingContext2D, x: number, y: number, half: number) {
+    const s = this.shape(), fill = (dx: number, color: string, ...parts: Path2D[]) => { ctx.setTransform(1, 0, 0, 1, x + dx, y); ctx.fillStyle = color; for (const p of parts) ctx.fill(p); };
+    ctx.globalCompositeOperation = "lighter"; fill(0, "#f00", s.far, s.hoofFar, s.hornFar); fill(0, "#0f0", s.torso, s.neck); ctx.setTransform(1, 0, 0, 1, x, y); const hip = this.bodyY.value - this.leap - 60, grow = ctx.createLinearGradient(0, hip - 16, 0, hip + 15); grow.addColorStop(0, "rgb(0 0 0)"); grow.addColorStop(1, "rgb(0 0 255)"); ctx.fillStyle = grow; ctx.fill(s.near); fill(0, "#00f", s.hoofNear); fill(half, "#f00", s.hornNear); fill(half, "#0f0", s.head); fill(half, "#00f", s.ear); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over";
+  }
+
+  draw(ctx: CanvasRenderingContext2D, x: number, y: number, scale: number, pal: GoatPalette) {
+    const { far, near, hoofFar, hoofNear, torso, neck, head, ear, hornFar, hornNear, face, coat, eye, gaze } = this.shape();
     ctx.save();
     ctx.translate(x, y); ctx.scale(scale, scale);
     ctx.lineJoin = "round";
@@ -286,18 +307,11 @@ export class Goat {
     ctx.fillStyle = fill;
     parts.slice(0, 5).forEach((p) => ctx.fill(p)); ctx.fill(head);
     ctx.lineWidth = 1.5; ctx.globalAlpha = 0.6; ctx.stroke(ear); ctx.globalAlpha = 1; ctx.fill(ear);
-    // Face: brow, nostril, mouth, then an amber eye with the slit pupil goats have.
-    ctx.strokeStyle = pal.rim; ctx.lineWidth = 0.9; ctx.lineCap = "round"; ctx.globalAlpha = 0.42;
-    const face = new Path2D();
-    spline(face, ([[35, 17], [29, 17.4], [23.5, 15.4]] as Pt[]).map(H), false); spline(face, ([[32.6, 11.6], [31.4, 10.6], [30, 11.4]] as Pt[]).map(H), false); spline(face, ([[8, -3.4], [13, -4.4], [18.4, -1.2]] as Pt[]).map(H), false);
-    ctx.stroke(face);
-    // A few strokes of coat on the chest, shoulder and haunch.
-    const coat = new Path2D(); ctx.globalAlpha = 0.2;
-    spline(coat, ([[36, -96], [41, -84], [38, -70]] as Pt[]).map(body), false); spline(coat, ([[16, -78], [20, -64], [17, -52]] as Pt[]).map(body), false); spline(coat, ([[-26, -84], [-20, -70], [-26, -57]] as Pt[]).map(body), false);
-    ctx.stroke(coat); ctx.globalAlpha = 1;
-    const eye = H([13.6, 0.6]), open = 1 - Math.sin(this.blink * Math.PI);
-    ctx.fillStyle = pal.eye; ctx.beginPath(); ctx.ellipse(eye[0], eye[1], 2.3, 1.75 * open + 0.12, ha + 0.45, 0, TAU); ctx.fill();
-    if (scale > 0.9 && open > 0.4) { ctx.fillStyle = pal.bodyLow; ctx.beginPath(); ctx.ellipse(eye[0] + 0.2, eye[1], 1.35, 0.5, ha + 0.45, 0, TAU); ctx.fill(); }
+    ctx.strokeStyle = pal.rim; ctx.lineWidth = 0.9; ctx.lineCap = "round"; ctx.globalAlpha = 0.42; ctx.stroke(face); ctx.globalAlpha = 0.2; ctx.stroke(coat); ctx.globalAlpha = 1;
+    // An amber eye with the slit pupil goats have.
+    const open = 1 - Math.sin(this.blink * Math.PI);
+    ctx.fillStyle = pal.eye; ctx.beginPath(); ctx.ellipse(eye[0], eye[1], 2.3, 1.75 * open + 0.12, gaze, 0, TAU); ctx.fill();
+    if (scale > 0.9 && open > 0.4) { ctx.fillStyle = pal.bodyLow; ctx.beginPath(); ctx.ellipse(eye[0] + 0.2, eye[1], 1.35, 0.5, gaze, 0, TAU); ctx.fill(); }
     ctx.restore();
   }
 }
