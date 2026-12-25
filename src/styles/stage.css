@@ -145,6 +145,8 @@ html:not(.dark) .lens { --low: color-mix(in srgb, var(--app-ink) 66%, var(--app-
 .lens[aria-checked="true"]::before { box-shadow: 0 12px 22px -8px rgb(0 0 0 / 0.75), 0 0 0 2.5px var(--app-canvas), 0 0 0 4.5px var(--app-accent); }
 .lens[aria-busy="true"]::before { animation: lens-turn 900ms linear infinite; }
 @keyframes lens-turn { to { rotate: 1turn; } }
+/* A low window has no free corner on its first screen. */
+@media (max-height: 640px) { .lenses { top: auto; bottom: 40px; } }
 /* While someone types they are gone; moving the mouse brings them back, like the two buttons. */
 [data-run] .lenses { opacity: 0; visibility: hidden; } [data-run] :is([data-stir] .lenses, .lenses:focus-within) { opacity: 1; visibility: visible; }
 [data-kbd] .lenses { display: none; }
@@ -203,15 +205,26 @@ html:not(.dark) .lens { --low: color-mix(in srgb, var(--app-ink) 66%, var(--app-
   .setup-strip::-webkit-scrollbar { display: none; }
   .setup-strip .seg { flex: none; flex-wrap: nowrap; } .setup-strip .seg + .seg { padding-left: 12px; border-left: 1px solid var(--app-hairline); }
   .menu-icon { display: block; } .menu-name { display: none; }
-  .seg button, .pick select, .menu > summary { padding-inline: 9px; font-size: 14.5px; } .pick select { padding-right: 27px; }
+  .seg button, .menu > summary { padding-inline: 9px; font-size: 14.5px; } .pick select { padding: 0 27px 0 9px; font-size: 16px; }
   .menu { position: static; } .setup { position: relative; z-index: 4; } .menu-body { left: var(--gutter); right: var(--gutter); width: auto !important; }
   .is-lines { height: calc(4 * 1.72em); }
   .hint small, .hud.is-slim .meter-acc span { display: none; } .hud.is-slim .meter-bar { width: 84px; }
   .actions .key { flex: 1 1 100%; }
   .lenses { left: 0; right: 0; top: auto; bottom: 34px; justify-content: center; gap: 12px; } .lens { width: 52px; height: 52px; font-size: 13px; }
 }
+/* A phone on its side: the test itself has to fit into the first screen, so the introduction makes room. */
+@media (max-height: 480px) and (min-width: 560px) {
+  .stage { padding: 66px 0 22svh; }
+  .stage-head h1 { font-size: 25px; } .stage-head p { display: none; }
+  .setup { flex-wrap: nowrap; gap: 12px; margin-top: 4px; overflow-x: auto; scrollbar-width: none; } .setup::-webkit-scrollbar { display: none; } .setup:has(details[open]) { overflow: visible; } .setup > *, .setup .seg { flex: none; flex-wrap: nowrap; }
+  .menu-body { max-height: 56svh; overflow: auto; }
+  .typing { margin-top: 12px; } .is-flow { font-size: 34px; height: 2.3em; } .is-japanese.is-flow { font-size: 26px; height: 3.5em; }
+  .hint { margin-top: 0; } .hint .key { min-height: 44px; }
+}
 /* Phone keyboard open: keep the text and the goat inside what is left of the screen. */
 [data-kbd] .stage { min-height: var(--vvh, 60vh); padding-top: 14px; padding-bottom: 26vh; }
 [data-kbd] :is(.stage-head, .setup) { display: none; } [data-kbd] .run-actions .key { min-height: 40px; padding: 0 16px; font-size: 14.5px; }
 [data-kbd] .top { transform: translateY(-102%); }
 [data-kbd] .typing { margin-top: 66px; }
+/* On its side there is no room under the text either: the two buttons go left and right of the clock. */
+@media (max-height: 480px) and (min-width: 560px) { [data-kbd] .run-actions { position: absolute; z-index: 2; top: 27px; left: 50%; margin: 0; gap: 170px; transform: translateX(-50%); } }

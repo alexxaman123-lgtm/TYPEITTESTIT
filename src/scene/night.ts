@@ -33,6 +33,12 @@ const rgba = (color: string) => { const [r, g, b, a = 1] = color.match(/[\d.]+/g
 const rgb = (color: string) => rgba(color).slice(0, 3);
 const GOLDEN = [1, 0.62, 0.16];
 
+/**
+ * Who paints the goat's outline: the processor on computers, whose graphics chip may be busy with
+ * something else; the graphics chip on phones, where it is twenty times faster.
+ */
+const byHand = typeof window !== "undefined" && !window.matchMedia("(pointer: coarse)").matches;
+
 interface Mote { x: number; y: number; z: number; r: number; s: number }
 interface Puff { x: number; y: number; vx: number; vy: number; r: number; life: number }
 interface Plate { texture: WebGLTexture; frame: WebGLFramebuffer; w: number; h: number }
@@ -111,7 +117,7 @@ export class Night {
   private onBack = () => void this.begin();
 
   constructor(private canvas: HTMLCanvasElement, private opt: NightOptions = {}) {
-    this.pen = this.skin.getContext("2d", { willReadFrequently: true })!;
+    this.pen = this.skin.getContext("2d", { willReadFrequently: byHand })!;
     this.cruise = this.pace = opt.cruise ?? 0; if (this.cruise && !this.still) for (let i = 0; i < 40; i++) { this.goat.speed = this.cruise * PER_WPM; this.goat.update(1 / 60); }
     if (this.still) for (let i = 0; i < 90; i++) this.goat.update(1 / 60);
     const rnd = random(7); this.motes = Array.from({ length: 44 }, () => ({ x: rnd(), y: rnd(), z: 0.25 + rnd() * 0.75, r: 0.6 + rnd() * 1.7, s: rnd() * 6.28 }));
@@ -269,7 +275,7 @@ export class Night {
 
     gl.disable(gl.BLEND); gl.bindVertexArray(kit.quad); const draw = (to: Plate | null) => { gl.bindFramebuffer(gl.FRAMEBUFFER, to?.frame ?? null); gl.viewport(0, 0, to?.w ?? W, to?.h ?? H); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
     if (relief) {
-      this.parts ??= Object.assign(document.createElement("canvas"), { width: 480, height: 240 }).getContext("2d", { willReadFrequently: true })!; this.parts.clearRect(0, 0, 480, 240); this.goat.relief(this.parts, -TILE[0], -TILE[1], 240);
+      this.parts ??= Object.assign(document.createElement("canvas"), { width: 480, height: 240 }).getContext("2d", { willReadFrequently: byHand })!; this.parts.clearRect(0, 0, 480, 240); this.goat.relief(this.parts, -TILE[0], -TILE[1], 240);
       gl.activeTexture(gl.TEXTURE6); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, this.parts.canvas); p.blur.use();
       const blur = (from: WebGLTexture | null, x: number, y: number, to: Plate) => { if (from) { gl.activeTexture(gl.TEXTURE10); gl.bindTexture(gl.TEXTURE_2D, from); } gl.uniform1i(p.blur.at("uA"), from ? 10 : 6); gl.uniform2f(p.blur.at("uStep"), x / 480, y / 240); draw(to); };
       blur(null, 1.2, 0, kit.tmp); blur(kit.tmp.texture, 0, 1.2, kit.soft); if (metal.chrome > 0) { blur(kit.soft.texture, 6.8, 0, kit.tmpWide); blur(kit.tmpWide.texture, 0, 6.8, kit.wide); }

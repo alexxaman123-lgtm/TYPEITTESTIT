@@ -290,7 +290,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
       </div>
 
       {status !== "done" && !custom && <Lenses t={t} scene={scene} />}
-      {status === "idle" && !custom && <p className="hint">{touch ? <button type="button" className="key key-main" onClick={focusText}>{t.tapToStart}</button> : <><kbd className="cap">⌨</kbd>{t.typeToStart}<small>{t.exit}<span aria-hidden="true"> · </span>{t.restartHint}</small></>}</p>}
+      {status === "idle" && !custom && <p className="hint">{touch && !focused ? <button type="button" className="key key-main" onClick={focusText}>{t.tapToStart}</button> : touch ? t.typeToStart : <><kbd className="cap">⌨</kbd>{t.typeToStart}<small>{t.exit}<span aria-hidden="true"> · </span>{t.restartHint}</small></>}</p>}
       {status === "running" && <div className="run-actions" onPointerDown={(e) => e.preventDefault()}><button type="button" className="key" onClick={() => void reset()}>{t.restart}</button><button type="button" className="key" onClick={() => { session.current?.stop(); finish(); }}>{t.stop}</button></div>}
       {status === "done" && outcome && Results && <Results {...outcome} t={t} leaderboardHref={leaderboardHref} leaderboardLabel={leaderboardLabel} onNext={() => void reset().then(focusText)} onRetry={() => void reset(true).then(focusText)} onLogin={() => window.dispatchEvent(new Event("goat:login"))} />}
     </div>
