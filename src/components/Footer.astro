@@ -4,14 +4,13 @@ import { SOUNDS } from "../i18n/pages/sounds";
 import { uiText } from "../i18n/ui";
 import { LOCALE_META, LOCALES, tr, withLocalePrefix, type Locale } from "../lib/i18n";
 import { guidesPath } from "../seo/routes";
+import { TOOLS } from "../seo/tools";
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const at = (path: string) => withLocalePrefix(locale, path);
-// Tools that exist in this language only.
-const more: Array<[string, string]> = locale === "en" ? [["10 key test", "/ten-key-test/"], ["Code typing test", "/code-typing-test/"], ["Typing certificate", "/typing-certificate/"]] : locale === "ja" ? [["長文タイピング（変換あり）", "/ja/long-typing/"], ["英文タイピング練習", "/ja/english-typing/"], ["テンキー練習", "/ja/ten-key-test/"], ["コードのタイピング練習", "/ja/code-typing-test/"]] : locale === "tr" ? [["F klavye dersleri", "/tr/f-klavye/"], ["Zabıt kâtipliği klavye testi", "/tr/zabit-katipligi-klavye-testi/"]] : [];
 const columns: Array<[string, Array<[string, string]>]> = [
-  [tr(locale, "footer", "practiceHeading"), [[uiText(locale, "test"), at("/")], [PRACTICE[locale].h1, at("/typing-practice/")], ...more, [uiText(locale, "keyboardTest"), at("/keyboard-test/")], [SOUNDS[locale].h1, at("/keyboard-sounds/")], [tr(locale, "nav", "leaderboard"), at("/leaderboard/")], [tr(locale, "nav", "typingHistory"), at("/account/")]]],
+  [tr(locale, "footer", "practiceHeading"), [[uiText(locale, "test"), at("/")], [PRACTICE[locale].h1, at("/typing-practice/")], ...TOOLS[locale], [uiText(locale, "keyboardTest"), at("/keyboard-test/")], [SOUNDS[locale].h1, at("/keyboard-sounds/")], [tr(locale, "nav", "leaderboard"), at("/leaderboard/")], [tr(locale, "nav", "typingHistory"), at("/account/")]]],
   [uiText(locale, "guides"), locale === "ja"
     ? [["タイピング速度測定と平均", "/ja/typing-speed-average/"], ["検定の級と合格ライン", "/ja/typing-exam/"], ["記号の読み方と打ち方", "/ja/keyboard-symbols/"], ["速度の計算と換算", "/ja/wpm-calculator/"], ["ローマ字表", "/ja/romaji-table/"], ["ホームポジション練習", "/ja/home-position/"], ["タイピングテストの見方", "/ja/typing-test-guide/"]]
     : [[uiText(locale, "guides"), guidesPath(locale)], ...(locale === "en" ? [["WPM calculator", "/wpm-calculator/"], ["Average typing speed", "/blog/good-typing-speed-benchmarks/"], ["Touch typing for beginners", "/blog/touch-typing-for-beginners/"]] as Array<[string, string]> : []), ...(guidesPath(locale) === "/blog/" ? [] : [["Blog (English)", "/blog/"] as [string, string]]), [tr(locale, "footer", "faq"), at("/#faq")]]],

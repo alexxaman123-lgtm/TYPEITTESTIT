@@ -1,0 +1,8 @@
+---
+import TenKeyPage from "../../components/page/TenKeyPage.astro";
+import { TEN_KEY_LOCALES } from "../../i18n/pages/ten-key";
+// English and Japanese have a page file of their own.
+export const getStaticPaths = () => TEN_KEY_LOCALES.filter((l) => l !== "en" && l !== "ja").map((locale) => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: (typeof TEN_KEY_LOCALES)[number] };
+---
+<TenKeyPage locale={locale} />

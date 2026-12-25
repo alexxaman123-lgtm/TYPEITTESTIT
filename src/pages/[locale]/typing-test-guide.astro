@@ -15,7 +15,8 @@ const crumbs: Array<[string, string]> = [["GOATTYPE", home], ...(locale === "ja"
 <SiteLayout title={copy.title} description={copy.description} path={path} locale={locale} translations={GUIDE_LOCALES} type="Article" modified="2026-12-25" crumbs={crumbs} nodes={[articleNode({ path, title: copy.h1, description: copy.description, locale, published: "2026-12-03", modified: "2026-12-25" }), faqNode(path, copy.faqs)]}>
   <PageHead title={copy.h1} intro={copy.intro} crumbs={crumbs} />
   <article class="body"><div class="prose">
-    {copy.sections.map(([title, paragraphs]) => <><h2>{title}</h2>{paragraphs.map((p) => <p set:html={p} />)}</>)}
+    {copy.sections.map(([title, paragraphs], i) => <><h2>{title}</h2>{paragraphs.map((p) => <p set:html={p} />)}
+      {i === 2 && copy.levels && <div class="scroll-x"><table class="table"><thead><tr>{copy.levels.slice(0, 3).map((h) => <th>{h}</th>)}</tr></thead><tbody>{[26, 52, 78, 120].map((wpm, n) => <tr><td>{wpm}</td><td>{wpm * 5}</td><td>{copy.levels![3 + n]}</td></tr>)}</tbody></table></div>}</>)}
     {locale !== "ja" && <p class="cite">Dhakal, Feit, Kristensson, Oulasvirta: <a href="https://userinterfaces.aalto.fi/136Mkeystrokes/" hreflang="en">Observations on Typing from 136 Million Keystrokes</a>, CHI 2018.</p>}
     <h2>{copy.faqTitle}</h2>
     {copy.faqs.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}

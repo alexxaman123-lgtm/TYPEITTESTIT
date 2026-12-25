@@ -2,12 +2,17 @@
 import "../../styles/tools.css";
 import { TEN_KEY, TEN_KEY_LOCALES } from "../../i18n/pages/ten-key";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { PRACTICE } from "../../i18n/pages/practice";
+import { GUIDE_COPY } from "../../lib/guideLocales";
 import { withLocalePrefix } from "../../lib/i18n";
+import { guidesPath } from "../../seo/routes";
 import { appNode, faqNode } from "../../seo/site";
 import TenKey from "../tools/TenKey";
 import PageHead from "./PageHead.astro";
 interface Props { locale: (typeof TEN_KEY_LOCALES)[number] }
-const { locale } = Astro.props, c = TEN_KEY[locale], path = withLocalePrefix(locale, "/ten-key-test/"), home = withLocalePrefix(locale, "/"), n = (v: number) => v.toLocaleString(c.ui.format), ja = locale === "ja";
+const { locale } = Astro.props, c = TEN_KEY[locale], path = withLocalePrefix(locale, "/ten-key-test/"), home = withLocalePrefix(locale, "/"), n = (v: number) => v.toLocaleString(c.ui.format);
+// Where to go next: the calculator exists in two languages, the guide in the others.
+const next: [string, string] = locale === "en" ? ["Convert KPH to WPM", "/wpm-calculator/"] : locale === "ja" ? ["速さを換算する", "/ja/wpm-calculator/"] : [GUIDE_COPY[locale].h1, guidesPath(locale)];
 const crumbs: Array<[string, string]> = [["GOATTYPE", home], [c.h1, path]];
 ---
 <SiteLayout title={c.title} description={c.description} path={path} locale={locale} translations={TEN_KEY_LOCALES} modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name: c.h1, description: c.description, locale, features: ["KPH", c.ui.accuracy, c.ui.missed, ...Object.values(c.ui.kinds)] }), faqNode(path, c.faq)]}>
@@ -20,6 +25,6 @@ const crumbs: Array<[string, string]> = [["GOATTYPE", home], [c.h1, path]];
     <h2>{c.good[0]}</h2>{c.good[1].map((p) => <p set:html={p} />)}
     <h2>{c.faster[0]}</h2><ul>{c.faster[1].map((l) => <li>{l}</li>)}</ul>
     <h2 id="faq">{c.faqTitle}</h2>{c.faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
-    <p class="cta"><a class="key key-main" href={withLocalePrefix(locale, "/wpm-calculator/")}>{ja ? "速さを換算する" : "Convert KPH to WPM"}</a><a class="key" href={withLocalePrefix(locale, "/typing-practice/")}>{ja ? "タイピング練習" : "Learn touch typing"}</a></p>
+    <p class="cta"><a class="key key-main" href={next[1]}>{next[0]}</a><a class="key" href={withLocalePrefix(locale, "/typing-practice/")}>{PRACTICE[locale].h1}</a></p>
   </div></div>
 </SiteLayout>

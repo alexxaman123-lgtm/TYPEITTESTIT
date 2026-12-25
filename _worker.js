@@ -24,7 +24,12 @@ export default {
     // Astro generates dedicated HTML documents for the site's routes.
     // Do not rewrite unknown URLs to the homepage; real 404s should remain 404s.
     if (response.status === 404) {
-      return response;
+      // Addresses of pages get the 404 page, files a short answer. Neither may be remembered: while a new
+      // version spreads, a file can be missing for a few seconds, and the rule for built files ("keep this
+      // for a year") would make a browser believe that for a whole year.
+      const isFile = /\.\w+$/.test(new URL(request.url).pathname), page = isFile ? null : await env.ASSETS.fetch(new Request(new URL("/404", request.url)));
+      const headers = new Headers(page && page.ok ? page.headers : { "Content-Type": "text/plain; charset=utf-8", "X-Content-Type-Options": "nosniff" }); headers.set("Cache-Control", "no-store");
+      return new Response(request.method === "HEAD" ? null : page && page.ok ? page.body : "Not found", { status: 404, headers });
     }
 
     // For HTML pages, add our security headers.

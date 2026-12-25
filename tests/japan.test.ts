@@ -71,6 +71,12 @@ test("the course on the F keyboard: every lesson can be typed, whatever the comp
     assert.equal(run.slips, 0);
   }
 });
+test("no capitals, no punctuation: words keep their apostrophes and hyphens", async () => {
+  const { BARE } = await import("../src/engine/plain.ts"), one = (locale: "en" | "fr" | "es" | "ko", text: string) => barePack({ words: [text], passages: { easy: [[text]], medium: [], hard: [] } }, locale).words[0];
+  assert.equal(one("en", "Don't stop! It's a well-known 'trick'."), "don't stop it's a well-known trick"); assert.equal(one("fr", "L'été, peut-être ?"), "l'été peut-être"); assert.equal(one("es", "¿Qué tal? ¡Bien!"), "qué tal bien"); assert.equal(one("ko", "집에 가자. 정말?"), "집에 가자 정말"); assert.equal(one("en", "It takes 10 minutes."), "");
+  for (const locale of BARE) { const pack = ((await import(`../src/data/packs/${locale}.ts`)) as { default: TextPack }).default, bare = barePack(pack, locale); for (const level of ["easy", "medium", "hard"] as const) { const all = bare.passages[level].flat(); assert.ok(all.length > 5, `${locale} ${level}`); assert.ok(all.every((s) => s && s === s.trim() && !/[.,!?¿¡:;"«»„“”()]|\s\s/.test(s)), `${locale} ${level}`); } }
+});
+test("our texts use straight quotes, so curly ones from a phone can be read as the same key", async () => { for (const locale of ["en", "es", "de", "fr", "it", "pt", "pl", "tr", "uk", "id", "ko"]) { const pack = ((await import(`../src/data/packs/${locale}.ts`)) as { default: TextPack }).default; assert.doesNotMatch(JSON.stringify(pack), /[‘’ʼ“”]/, locale); } });
 test("the Turkish F keyboard: right letters in the right places, and judged by place", () => {
   const f = new Print("tr", "f"); assert.ok(f.byPlace); assert.ok(!new Print("tr").byPlace);
   for (const [code, char] of [["KeyF", "a"], ["KeyJ", "k"], ["KeyA", "u"], ["KeyS", "i"], ["KeyD", "e"], ["KeyQ", "f"], ["KeyK", "m"], ["KeyL", "l"], ["Semicolon", "y"], ["Quote", "ş"], ["KeyZ", "j"], ["BracketRight", "w"], ["Backslash", "x"], ["KeyO", "h"], ["Comma", "b"], ["Period", "."], ["Slash", ","]]) assert.equal(f.face.get(code), char, code);

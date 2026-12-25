@@ -22,5 +22,15 @@ function changed(pack: TextPack, name: string, change: (text: string) => string)
   all.set(name, out); kept.set(pack, all); return out;
 }
 export const plainPack = (pack: TextPack, locale: Locale) => changed(pack, "plain", (s) => plainLetters(s, locale));
-/** Small letters and no punctuation, as in the exam for court clerks in Turkey. Sentences with a number are left out: without it they would say something else. */
-export const barePack = (pack: TextPack, locale: Locale) => changed(pack, "bare", (s) => /\d/.test(s) ? "" : s.toLocaleLowerCase(locale === "tr" ? "tr" : undefined).replace(/['’]/g, "").replace(/[^\p{L}\s]+/gu, " ").replace(/\s+/g, " ").trim());
+/** Languages with capitals or punctuation that can be left out. Chinese and Japanese texts are cut at their punctuation, so they keep it. */
+export const BARE: ReadonlySet<Locale> = new Set<Locale>(["en", "es", "de", "fr", "it", "pt", "pl", "tr", "uk", "id", "ko"]);
+/**
+ * Small letters and no punctuation. Sentences with a number are left out: without it they would say
+ * something else. Apostrophes and hyphens inside a word stay (l'été, don't), except in Turkish, where
+ * the exam for court clerks leaves them out as well.
+ */
+export const barePack = (pack: TextPack, locale: Locale) => changed(pack, "bare", (s) => {
+  if (/\d/.test(s)) return "";
+  const small = s.toLocaleLowerCase(locale === "tr" ? "tr" : undefined), text = locale === "tr" ? small.replace(/['’]/g, "").replace(/[^\p{L}\s]+/gu, " ") : small.replace(/[^\p{L}\p{M}\s'’-]+/gu, " ").replace(/(^|\s)['’-]+|['’-]+(?=\s|$)/g, "$1");
+  return text.replace(/\s+/g, " ").trim();
+});

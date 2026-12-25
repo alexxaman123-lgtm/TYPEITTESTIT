@@ -7,6 +7,7 @@ import { howTo } from "../../data/signs";
 import { toRomaji } from "../../engine/romaji";
 import { parsePhrase } from "../../engine/stream";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import { ENGLISH_ROUTE } from "../../seo/routes";
 import { appNode, faqNode } from "../../seo/site";
 
 const path = "/ja/english-typing/", title = "英文タイピング練習｜無料で速度測定・長文と単語【GOATTYPE】", name = "英文タイピング練習";
@@ -37,7 +38,7 @@ const faq: Array<[string, string]> = [
   ["英語の長文でも練習できますか？", "できます。時間を5分にして、難易度を上げてください。教科書やニュースの文章を打ちたいときは、「自分の文章」に貼りつけます。"],
 ];
 ---
-<SiteLayout title={title} description={description} path={path} locale="ja" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name, description, locale: "ja", features: ["英語の文章でWPMを測定", "15秒〜5分", "苦手キーの集中練習", "英語検定の級の目安"] }), faqNode(path, faq)]} floating>
+<SiteLayout title={title} description={description} path={path} locale="ja" translations={ENGLISH_ROUTE} modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name, description, locale: "ja", features: ["英語の文章でWPMを測定", "15秒〜5分", "苦手キーの集中練習", "英語検定の級の目安"] }), faqNode(path, faq)]} floating>
   <Stage locale="ja" language="en" preset={60} h1={name} lede="英語の文章を打って、WPMと正確率を測ります。日本語入力をオフにして、そのまま打ちはじめてください。" />
   <article class="body"><div class="prose">
     <h2>ローマ字で慣れた指が、英語で止まるところ</h2>

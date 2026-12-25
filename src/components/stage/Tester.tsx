@@ -3,7 +3,7 @@ import { DIFFICULTIES, loadPack, type Difficulty } from "../../data/packs/types"
 import { Session, type InputMode, type TestScore } from "../../engine/session";
 import { koreanStrokes, TIERS, tierFor, accuracy } from "../../engine/scoring";
 import { LoopStream, splitClauses, TextStream, type Token } from "../../engine/stream";
-import { ACCENTED, barePack, plainPack } from "../../engine/plain";
+import { ACCENTED, BARE, barePack, plainPack } from "../../engine/plain";
 import { sounds } from "../../audio/engine";
 import type { UiStrings } from "../../i18n/ui";
 import type { Locale } from "../../lib/i18n";
@@ -31,8 +31,10 @@ interface Props {
   language?: Locale;
   /** Small letters and no punctuation, as in some official exams. */
   bare?: boolean;
+  /** A text to start with instead of one of ours. */
+  own?: string;
 }
-interface Settings extends RunSetup { flow: boolean; ghost: boolean; guide: boolean; board: boolean; /** Type without accents. */ plain: boolean }
+interface Settings extends RunSetup { flow: boolean; ghost: boolean; guide: boolean; board: boolean; /** Type without accents. */ plain: boolean; /** No capitals, no punctuation. */ lower: boolean }
 type Status = "idle" | "running" | "done";
 interface Outcome { score: TestScore; setup: RunSetup; previous: Best | null; isBest: boolean; saved: "saved" | "guest" | "failed" | "skipped" | null }
 
@@ -40,11 +42,13 @@ const STORE = "goattype:setup:v1";
 const SENTINEL = " ";
 /** Before a test the goat gallops by itself; from the first key on, you are the one who makes it run. */
 const HERO_PACE = 76;
-const CALM = { flow: true, ghost: false, guide: true, board: true, plain: false };
+const CALM = { flow: true, ghost: false, guide: true, board: true, plain: false, lower: false };
 const CODES: Record<string, string> = { Minus: "-", Comma: ",", Period: ".", Slash: "/", BracketLeft: "[", BracketRight: "]", Space: " " };
 const typeable = (e: KeyboardEvent) => (e.key.length === 1 ? e.key : /^Key[A-Z]$/.test(e.code) ? e.code[3].toLowerCase() : /^Digit\d$/.test(e.code) ? e.code[5] : CODES[e.code] ?? "");
 const onlyTouch = () => window.matchMedia("(pointer: coarse)").matches && !window.matchMedia("(any-pointer: fine)").matches;
 const cjk = /[\u3040-\u30ff\u4e00-\u9fff]/;
+/** Phones like to write curly quotes. Our texts have straight ones, and it is the same key. */
+const straight = (text: string) => text.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, "\"");
 
 function restore(locale: Locale, languages: Props["languages"], durations: Props["durations"], preset?: number): Settings {
   const base: Settings = { language: locale, kind: "text", difficulty: "easy", seconds: preset ?? 60, ...CALM };
@@ -54,12 +58,12 @@ function restore(locale: Locale, languages: Props["languages"], durations: Props
     const from = saved ?? (old ? { difficulty: old.difficulty, seconds: old.duration } : {});
     if (DIFFICULTIES.includes(from.difficulty as Difficulty)) base.difficulty = from.difficulty!;
     if (!preset && durations.some((d) => d.seconds === from.seconds)) base.seconds = from.seconds!;
-    if (saved) { base.flow = saved.flow !== false; base.ghost = saved.ghost === true; base.board = saved.board !== false; base.guide = saved.guide !== false; base.plain = saved.plain === true; if (saved.kind === "words") base.kind = "words"; }
+    if (saved) { base.flow = saved.flow !== false; base.ghost = saved.ghost === true; base.board = saved.board !== false; base.guide = saved.guide !== false; base.plain = saved.plain === true; base.lower = saved.lower === true; if (saved.kind === "words") base.kind = "words"; }
   } catch { /* storage blocked */ }
   return languages.some((l) => l.code === base.language) ? base : { ...base, language: "en" };
 }
 
-export default function Tester({ locale, t, soundNames, languages, durations, leaderboardHref, leaderboardLabel, initial, preset, language, bare }: Props) {
+export default function Tester({ locale, t, soundNames, languages, durations, leaderboardHref, leaderboardLabel, initial, preset, language, bare, own }: Props) {
   const [settings, setSettings] = useState<Settings>({ language: language ?? locale, kind: "text", difficulty: "easy", seconds: preset ?? 60, ...CALM });
   const [status, setStatus] = useState<Status>("idle"), [outcome, setOutcome] = useState<Outcome | null>(null), [custom, setCustom] = useState(false), [draft, setDraft] = useState(""), [focused, setFocused] = useState(false), [touch, setTouch] = useState(false), [live, setLive] = useState(false), [Results, setResults] = useState<typeof ResultsView | null>(null);
   const shell = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), area = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
@@ -78,7 +82,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
   /** Prepare a new run. `again` repeats the text just typed. */
   const reset = useCallback(async (again = false) => {
     const ticket = ++job.current, s = conf.current, before = again ? session.current?.tokens.slice() : undefined;
-    const own = s.kind === "text" || s.kind === "words" ? await loadPack(s.language) : null, pack = own && bare ? barePack(own, s.language) : own && s.plain && ACCENTED.has(s.language) ? plainPack(own, s.language) : own;
+    const loaded = s.kind === "text" || s.kind === "words" ? await loadPack(s.language) : null, letters = loaded && s.plain && !bare && ACCENTED.has(s.language) ? plainPack(loaded, s.language) : loaded, pack = letters && (bare || s.lower) && BARE.has(s.language) ? barePack(letters, s.language) : letters;
     if (ticket !== job.current) return;
     const asian = s.kind === "custom" && cjk.test(text.current) && !/\s/.test(text.current.trim().slice(0, 40));
     const mode: InputMode = s.kind === "free" ? "free" : s.kind === "custom" ? (asian ? "joined" : "spaced") : s.language === "ja" ? (onlyTouch() ? "kana" : "romaji") : s.language === "zh" ? "joined" : "spaced";
@@ -138,7 +142,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
   // --- typing with the browser's own text input -----------------------------
   const onInput = () => {
     const s = session.current, el = input.current; if (!s || !el || state.current === "done") return;
-    let raw = el.value; const busy = composing.current, held = SENTINEL + s.value;
+    let raw = straight(el.value); const busy = composing.current, held = SENTINEL + s.value;
     // Typed in front of the text instead of behind it: read it as if the caret had been where it belongs.
     if (!busy && !raw.startsWith(SENTINEL) && raw.length > held.length && raw.endsWith(held)) raw = held + raw.slice(0, raw.length - held.length);
     if (!raw.length) { if (s.value.length) { s.setValue(""); view.current?.update("same"); } else if (s.back()) view.current?.update("same"); el.value = SENTINEL + s.value; hud.current?.update(s, s.value); return; }
@@ -184,7 +188,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
 
   // --- start up -------------------------------------------------------------
   useEffect(() => {
-    conf.current = restore(language ?? locale, languages, durations, preset); setSettings(conf.current); setTouch(onlyTouch());
+    conf.current = restore(language ?? locale, languages, durations, preset); if (own) { text.current = own; conf.current.kind = "custom"; } setSettings(conf.current); setTouch(onlyTouch());
     const stage = shell.current!.closest<HTMLElement>("[data-stage]")!, night = (scene.current = new Night(canvas.current!, { cruise: HERO_PACE, veil: () => {
       const el = area.current, box = canvas.current; if (!el || !box || state.current === "done" || !el.offsetParent) return null;
       const r = el.getBoundingClientRect(), flow = conf.current.flow; return { y: r.top - box.getBoundingClientRect().top + r.height * (flow ? 0.42 : 0.5), h: r.height * (flow ? 0.7 : 0.9), bottom: ((flow && el.querySelector(".caret")?.getBoundingClientRect().bottom) || r.bottom + 24) - box.getBoundingClientRect().top };
@@ -255,6 +259,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
             {!touch && <label className="check"><input type="checkbox" checked={settings.board} onChange={(e) => change({ board: e.currentTarget.checked })} />{t.board3d}</label>}
             <label className="check"><input type="checkbox" checked={settings.ghost} onChange={(e) => change({ ghost: e.currentTarget.checked })} />{t.ghost}</label>
             {ACCENTED.has(settings.language) && <label className="check"><input type="checkbox" checked={settings.plain} onChange={(e) => change({ plain: e.currentTarget.checked })} />{t.plain}</label>}
+            {!bare && BARE.has(settings.language) && <label className="check"><input type="checkbox" checked={settings.lower} onChange={(e) => change({ lower: e.currentTarget.checked })} />{settings.language === "ko" && locale === "ko" ? t.bareKo : t.bare}</label>}
             {settings.language === "ja" && <label className="check"><input type="checkbox" checked={settings.guide} onChange={(e) => change({ guide: e.currentTarget.checked })} />{t.romajiGuide}</label>}
           </div></details>
         </div>

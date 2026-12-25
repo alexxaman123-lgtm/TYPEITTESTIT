@@ -1,0 +1,22 @@
+---
+import "../../styles/tools.css";
+import { CERTIFICATE, CERTIFICATE_LOCALES, type CertificateLocale } from "../../i18n/pages/certificate";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { withLocalePrefix } from "../../lib/i18n";
+import { appNode, faqNode } from "../../seo/site";
+import Stage from "../home/Stage.astro";
+import Certificate from "../tools/Certificate";
+interface Props { locale: CertificateLocale }
+const { locale } = Astro.props, c = CERTIFICATE[locale], path = withLocalePrefix(locale, "/typing-certificate/");
+---
+<SiteLayout title={c.title} description={c.description} path={path} locale={locale} translations={CERTIFICATE_LOCALES} modified="2026-12-25" crumbs={[["GOATTYPE", withLocalePrefix(locale, "/")], [c.h1, path]]} nodes={[appNode({ path, name: c.h1, alternateName: c.also, description: c.description, locale, features: c.features }), faqNode(path, c.faq)]} floating>
+  <Stage locale={locale} h1={c.h1} lede={c.lede} preset={300} />
+  <section class="certificate wide" id="certificate"><Certificate client:visible locale={locale} t={c.ui} /></section>
+  <div class="body"><div class="prose">
+    <h2>{c.says[0]}</h2><p>{c.says[1]}</p>
+    <h2>{c.worth[0]}</h2>{c.worth[1].map((p) => <p set:html={p} />)}
+    <h2>{c.tips[0]}</h2><ul>{c.tips[1].map((t) => <li>{t}</li>)}</ul>
+    <h2 id="faq">{c.faqTitle}</h2>{c.faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta">{c.cta.map(([label, href], i) => <a class={i ? "key" : "key key-main"} href={href}>{label}</a>)}</p>
+  </div></div>
+</SiteLayout>

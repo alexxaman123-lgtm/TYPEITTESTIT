@@ -1,4 +1,3 @@
-import { whenQuiet } from "../lib/quiet";
 import { Goat } from "../scene/goat";
 import { readPalette } from "../scene/palette";
 import { Night } from "../scene/night";
@@ -51,17 +50,6 @@ if (!still) {
       letters.forEach((l, i) => { l.style.fontStretch = `${(98 + Math.sin(t * 2 + i * 0.82) * 44).toFixed(1)}%`; });
     });
   }
-}
-
-// The wake is fetched once the page has settled, or with the first scroll if that comes earlier. Never while someone types.
-if (!still) {
-  let at = window.scrollY, wake: import("../chrome/wake").Wake | null = null, asked = false;
-  const prepare = () => { if (asked) return; asked = true; void import("../chrome/wake").then(({ Wake }) => Wake.create()).then((w) => { wake = w; }).catch(() => undefined); };
-  whenQuiet(700, prepare);
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY, moved = y - at; at = y; if (!moved || Math.abs(moved) > window.innerHeight * 2 || document.documentElement.hasAttribute("data-run")) return;
-    if (wake) wake.scroll(moved); else prepare();
-  }, { passive: true });
 }
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>("canvas[data-ridge]")) {

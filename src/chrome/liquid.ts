@@ -1,8 +1,8 @@
 import { Fluid, QUAD, SOLVER } from "./fluid";
 import { LIGHT, type Program, type Source, type Vec3 } from "./gl";
 
-/** The folded surface of molten metal, without a fluid in it yet. Shared by the pool and the wake. */
-export const SURFACE = `float surface(vec2 p) { for (float i = 1.0; i < 4.0; i++) { p.x += 0.62 / i * sin(i * 1.55 * p.y + uTime * 0.23 + 0.3 * i); p.y += 0.58 / i * sin(i * 1.7 * p.x - uTime * 0.19 + 1.7 * i); } return sin(p.x * 1.3 + p.y) + 0.35 * sin(p.y * 2.1 - p.x); }`;
+/** The folded surface of molten metal, without a fluid in it yet. */
+const SURFACE = `float surface(vec2 p) { for (float i = 1.0; i < 4.0; i++) { p.x += 0.62 / i * sin(i * 1.55 * p.y + uTime * 0.23 + 0.3 * i); p.y += 0.58 / i * sin(i * 1.7 * p.x - uTime * 0.19 + 1.7 * i); } return sin(p.x * 1.3 + p.y) + 0.35 * sin(p.y * 2.1 - p.x); }`;
 
 /**
  * Molten metal you can stir. The fluid does not carry colour but the shape of the surface: the

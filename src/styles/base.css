@@ -138,7 +138,6 @@ html:is([lang="ja"], [lang="uk"], [lang="zh"], [lang="ko"]) .display { line-heig
 }
 
 /* Liquid metal that follows the scrolling, over everything and in nobody's way. */
-.wake { position: fixed; z-index: 40; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wake[hidden] { display: none; }
 
 /* The loader. If its script never comes, it leaves by itself. */
 #boot { display: none; } [data-boot] #boot { display: block; position: fixed; z-index: 200; inset: 0; background: var(--app-canvas); animation: leave 300ms 4.5s both; } #boot.is-live { background: none !important; } #boot canvas { display: block; width: 100%; height: 100%; }

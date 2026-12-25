@@ -1,0 +1,52 @@
+---
+import "../../styles/tools.css";
+import Stage from "../../components/home/Stage.astro";
+import { KOREAN_TEXTS, textOf, timeFor as time } from "../../data/korean-texts";
+import { koreanStrokes } from "../../engine/scoring";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { appNode, faqNode } from "../../seo/site";
+
+/** The long texts Korean typists grew up with, in the normal typing test. */
+const path = "/ko/long-typing/", title = "긴 글 타자 연습: 애국가, 별 헤는 밤, 속담 | GOATTYPE", h1 = "긴 글 타자 연습";
+const description = "애국가 1절부터 4절, 윤동주의 별 헤는 밤, 메밀꽃 필 무렵, 속담으로 하는 긴 글 타자 연습. 1분에서 10분까지 분당 타수와 정확도를 재고, 가입 없이 무료로 쓸 수 있습니다.";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/ko/"], [h1, path]];
+const n = (v: number) => v.toLocaleString("ko-KR");
+const list = KOREAN_TEXTS.map((t) => { const text = textOf(t); return { ...t, text, chars: text.replace(/\s/g, "").length, strokes: [...text].reduce((a, c) => a + koreanStrokes(c), 0) }; }), anthem = list[0];
+const one = [...KOREAN_TEXTS[0].lines.slice(0, 2).join(" ")].reduce((a, c) => a + koreanStrokes(c), 0);
+const faq: Array<[string, string]> = [
+  ["애국가는 몇 타인가요?", `띄어쓰기까지 세면 1절은 ${n(one)}타, 4절까지 모두 치면 ${n(anthem.strokes)}타입니다. 분당 300타로 치면 1절은 ${time(one, 300)}, 전체는 ${time(anthem.strokes, 300)} 걸립니다.`],
+  ["쉼표와 따옴표는 왜 없나요?", "글의 흐름을 끊지 않으려고 뺐습니다. 이 사이트의 모든 연습 글이 그렇습니다. 문장 부호까지 연습하려면 테스트 위의 ‘내 글’에 원하는 글을 붙여 넣으세요."],
+  ["글이 끝나면 어떻게 되나요?", "시간이 남아 있으면 같은 글이 처음부터 다시 나옵니다. 그래서 짧은 글로도 5분이나 10분을 연습할 수 있습니다."],
+  ["결과가 순위표에 올라가나요?", "아니요. 순위표에는 모두가 같은 조건에서 치는 기본 글만 올라갑니다. 긴 글 연습의 최고 기록은 이 브라우저에만 저장됩니다."],
+  ["노래 가사로도 연습할 수 있나요?", "저작권 때문에 요즘 노래 가사는 싣지 않습니다. 가지고 있는 가사를 ‘내 글’에 붙여 넣으면 혼자 연습할 수 있습니다. 붙여 넣은 글은 저장되거나 전송되지 않습니다."],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="ko" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name: h1, alternateName: ["애국가 타자 연습", "장문 타자 연습"], description, locale: "ko", features: list.map((t) => `${t.title} (${n(t.strokes)}타)`) }), faqNode(path, faq)]} floating>
+  <Stage locale="ko" preset={180} long own={anthem.text} h1={h1} lede="애국가로 시작합니다. 아래에서 다른 글을 고르면 테스트가 바로 그 글로 바뀝니다." />
+  <article class="body"><div class="prose">
+    <h2>글 고르기</h2>
+    <div class="drills">{list.map((t) => <button type="button" data-text={t.text}><b>{t.title}</b><small>{t.by} · {t.note}</small><span>{n(t.strokes)}타</span></button>)}</div>
+
+    <h2>글마다 얼마나 걸릴까요?</h2>
+    <p>한글은 자모 하나를 한 타로 셉니다. 띄어쓰기도 한 타입니다. 아래 시간은 한 번도 틀리지 않고 끝까지 쳤을 때입니다.</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>글</th><th>글자 수</th><th>타수</th><th>분당 200타</th><th>분당 300타</th><th>분당 500타</th></tr></thead><tbody>{list.map((t) => <tr><td>{t.title}</td><td>{n(t.chars)}자</td><td>{n(t.strokes)}타</td>{[200, 300, 500].map((v) => <td>{time(t.strokes, v)}</td>)}</tr>)}</tbody></table></div>
+
+    <h2>긴 글을 끝까지 같은 속도로 치려면</h2>
+    <ol>
+      <li><strong>눈은 손보다 한 어절 앞에 둡니다.</strong> 지금 치는 글자를 보고 있으면 다음 말을 찾느라 멈추게 됩니다.</li>
+      <li><strong>처음 1분을 아낍니다.</strong> 긴 글은 뒤로 갈수록 느려집니다. 낼 수 있는 속도보다 조금 천천히 시작하세요.</li>
+      <li><strong>오타는 그 어절 안에서만 고칩니다.</strong> 이미 지나간 오타를 고치러 돌아가면 흐름이 끊깁니다.</li>
+      <li><strong>자주 틀리는 글자를 따로 연습합니다.</strong> 결과에 나오는 ‘연습할 키’를 <a href="/ko/typing-practice/">타자 연습</a>에서 다시 쳐 보세요.</li>
+    </ol>
+
+    <h2>글 전문</h2>
+    <p>읽고 나서 치고 싶을 때 펼쳐 보세요.</p>
+    <ul class="texts">{list.map((t) => <li><details><summary>{t.title}<small>{t.by} · {n(t.chars)}자</small></summary>{t.lines.map((l) => <p>{l}</p>)}</details></li>)}</ul>
+    <p class="cite">애국가, 윤동주의 ‘별 헤는 밤’, 이효석의 ‘메밀꽃 필 무렵’은 저작권 보호 기간이 끝난 글입니다. <a href="https://ko.wikisource.org/">위키문헌</a>의 글을 바탕으로 지금의 맞춤법에 맞추고 쉼표와 따옴표를 뺐습니다. ‘메밀꽃 필 무렵’은 일부만 실었습니다.</p>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="cta"><a class="key key-main" href="/ko/">기본 타자 테스트</a><a class="key" href="/ko/english-typing/">영타 연습</a><a class="key" href="/ko/typing-practice/">타자 연습</a></p>
+  </div></article>
+</SiteLayout>
+<script>document.querySelectorAll<HTMLButtonElement>("[data-text]").forEach((b) => b.addEventListener("click", () => window.dispatchEvent(new CustomEvent("goat:text", { detail: b.dataset.text }))));</script>

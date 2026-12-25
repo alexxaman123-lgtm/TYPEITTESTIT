@@ -13,8 +13,6 @@ You type, and a goat runs. It is night, there is a moon, and there are mountains
 
 The second material is **chrome**: the loader, the keys that jump out of the pool, the goat among the ranks, the rim of the moon and the hands above the keyboard are all one liquid metal, lit by one studio (`studio()` in `src/chrome/gl.ts`). Its coloured light is the light of the moon, so the metal follows the theme. The same goes for the goat's outline and the glow of the keyboard: one theme, one light. Use it for things you can touch or play with, never as a background for reading.
 
-It also answers to scrolling: liquid metal wells up along both edges of the window, is dragged along with the page and runs off when it stops (`src/chrome/wake.ts`). It stays off the words, and a page at rest shows none of it.
-
 ## The goat earns his metal
 
 What he is made of follows the speed on screen (`FLARES`, `CHROME`, `GOLD` in `src/scene/night.ts`): black below 30 WPM, black with flares from 30, liquid chrome from 50, gold with golden fire from 100. The flares have the colour of the moon, gold is the only colour that is the same in every theme. Falling back takes a drop of 6 WPM, so he doesn't flicker at the limits.

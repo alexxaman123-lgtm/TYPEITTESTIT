@@ -1,0 +1,7 @@
+---
+import EnglishPage from "../../components/page/EnglishPage.astro";
+import { ENGLISH_LOCALES, type EnglishLocale } from "../../i18n/pages/english";
+export const getStaticPaths = () => ENGLISH_LOCALES.map((locale) => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: EnglishLocale };
+---
+<EnglishPage locale={locale} />

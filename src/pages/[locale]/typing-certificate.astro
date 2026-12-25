@@ -1,0 +1,7 @@
+---
+import CertificatePage from "../../components/page/CertificatePage.astro";
+import { CERTIFICATE_LOCALES, type CertificateLocale } from "../../i18n/pages/certificate";
+export const getStaticPaths = () => CERTIFICATE_LOCALES.filter((l) => l !== "en").map((locale) => ({ params: { locale }, props: { locale } }));
+const { locale } = Astro.props as { locale: CertificateLocale };
+---
+<CertificatePage locale={locale} />

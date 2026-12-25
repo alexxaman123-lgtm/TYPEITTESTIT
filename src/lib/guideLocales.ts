@@ -4,11 +4,14 @@ import type { Locale } from "./i18n";
 export type GuideLocale = Exclude<Locale, "en">;
 export const GUIDE_SLUG = "/typing-test-guide/";
 
-export interface GuideCopy { title: string; description: string; h1: string; intro: string; crumb: string; cta: string; keyboard: string; sections: Array<[string, string[]]>; faqTitle: string; faqs: Array<[string, string]> }
+export interface GuideCopy { title: string; description: string; h1: string; intro: string; crumb: string; cta: string; keyboard: string; sections: Array<[string, string[]]>; faqTitle: string; faqs: Array<[string, string]>;
+  /** Table after the third section: three headings, then what 26, 52, 78 and 120 WPM mean. */
+  levels?: string[] }
 
 /** What the test measures and how to use it. Texts may contain links. */
 export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
   es: {
+    levels: ["WPM","Pulsaciones por minuto","En el estudio","una de cada diez personas es más lenta","la media","una de cada diez es más rápida","las más rápidas"],
     title: "Cómo funciona el test de mecanografía: WPM y precisión", crumb: "Guía",
     description: "Qué miden las WPM, por qué cambian de una web a otra, cuál es una buena velocidad de escritura y cómo mejorarla con diez minutos al día.",
     h1: "Cómo entender tu test de mecanografía", intro: "Un test de mecanografía te da un número, pero ese número depende de reglas. Aquí tienes cuáles son, qué resultado es bueno y cómo subirlo.",
@@ -24,6 +27,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Preguntas", faqs: [["¿Conviene corregir los errores?", "Si lo notas en la misma palabra, sí: dos o tres pulsaciones salvan la palabra entera. Si lo notas cinco palabras después, sigue adelante."], ["¿Cuántas WPM piden en una oferta de trabajo?", "Depende del puesto. Para tareas de oficina suele bastar con 35 o 45; para introducir datos piden más. Manda siempre lo que diga la oferta."], ["¿Cuántas pulsaciones por minuto son 50 WPM?", "Son 250 pulsaciones por minuto, espacios incluidos. Solo tienes que multiplicar las WPM por cinco. El resultado del test muestra las dos cifras."]],
   },
   de: {
+    levels: ["WPM","Anschläge pro Minute","In der Studie","jede zehnte Person ist langsamer","Durchschnitt","jede zehnte Person ist schneller","die Schnellsten"],
     title: "Schreibtest verstehen: WPM, Brutto und Genauigkeit", crumb: "Ratgeber",
     description: "Was WPM wirklich misst, warum dein Ergebnis je nach Seite schwankt, welche Tippgeschwindigkeit gut ist und wie du sie in zehn Minuten am Tag steigerst.",
     h1: "Dein Schreibtest, erklärt", intro: "Ein Schreibtest liefert eine Zahl, aber hinter der Zahl stecken Regeln. Hier steht, welche das sind, welches Ergebnis gut ist und wie es besser wird.",
@@ -39,6 +43,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Fragen", faqs: [["Soll ich Fehler korrigieren?", "Wenn du sie noch im selben Wort bemerkst, ja: Zwei, drei Anschläge retten das ganze Wort. Fünf Wörter später lohnt es sich nicht mehr."], ["Wie viele Anschläge pro Minute sind das?", "Multipliziere WPM mit fünf. 50 WPM entsprechen 250 Anschlägen pro Minute."]],
   },
   pt: {
+    levels: ["WPM","Toques por minuto","No estudo","uma em cada dez pessoas é mais lenta","a média","uma em cada dez é mais rápida","as mais rápidas"],
     title: "Como funciona o teste de digitação: WPM e precisão", crumb: "Guia",
     description: "O que os WPM medem, por que mudam de um site para outro, qual é uma boa velocidade de digitação e como melhorar com dez minutos por dia.",
     h1: "Como entender seu teste de digitação", intro: "Um teste de digitação dá um número, mas por trás dele há regras. Veja quais são, que resultado é bom e como aumentar o seu.",
@@ -54,6 +59,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Perguntas", faqs: [["Vale a pena corrigir os erros?", "Se você perceber na mesma palavra, sim: dois ou três toques salvam a palavra inteira. Se perceber cinco palavras depois, siga em frente."], ["Serve como simulador para concurso?", "Serve para treinar. Escolha “Meu texto”, cole um texto do mesmo tipo da prova e use a duração indicada no edital."], ["Quantos toques por minuto são 40 WPM?", "São 200 toques por minuto, contando os espaços. Basta multiplicar os WPM por cinco. O resultado do teste mostra os dois números."]],
   },
   fr: {
+    levels: ["WPM","Caractères par minute","Dans l'étude","une personne sur dix est plus lente","la moyenne","une personne sur dix est plus rapide","les plus rapides"],
     title: "Vitesse de frappe : moyenne, calcul et progrès", crumb: "Guide",
     description: "Comment se calcule la vitesse de frappe, quelle est la moyenne en mots et en caractères par minute, et comment l'améliorer en dix minutes par jour.",
     h1: "Comprendre votre vitesse de frappe", intro: "Un test de frappe donne un chiffre, mais ce chiffre obéit à des règles. Voici lesquelles, quel résultat est bon et comment faire mieux.",
@@ -69,6 +75,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Questions", faqs: [["Faut-il corriger ses fautes ?", "Si vous les voyez dans le mot en cours, oui : deux ou trois frappes sauvent le mot entier. Cinq mots plus loin, continuez."], ["Combien de WPM demande une offre d'emploi ?", "Cela dépend du poste, et beaucoup d'annonces ne donnent aucun chiffre. Si l'annonce parle de caractères ou de frappes par minute, divisez par cinq pour comparer avec votre résultat en WPM."]],
   },
   it: {
+    levels: ["WPM","Battute al minuto","Nello studio","una persona su dieci è più lenta","la media","una persona su dieci è più veloce","i più veloci"],
     title: "Velocità di scrittura: come si calcola e qual è la media", crumb: "Guida",
     description: "Come si calcola la velocità di scrittura alla tastiera, qual è la media in WPM e in battute al minuto e come migliorarla con dieci minuti al giorno.",
     h1: "Capire la tua velocità di scrittura", intro: "Un test di digitazione ti dà un numero, ma dietro quel numero ci sono delle regole. Ecco quali sono, quale risultato è buono e come migliorarlo.",
@@ -84,6 +91,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Domande", faqs: [["Conviene correggere gli errori?", "Se li noti nella stessa parola, sì: due o tre tasti salvano la parola intera. Se te ne accorgi cinque parole dopo, vai avanti."], ["Quante battute al minuto sono 40 WPM?", "Sono 200 battute al minuto, spazi compresi. Alcuni bandi parlano di battute nette: in quel caso gli errori vengono tolti dal totale, quindi leggi bene come."]],
   },
   pl: {
+    levels: ["WPM","Znaki na minutę","W badaniu","co dziesiąta osoba pisze wolniej","średnia","co dziesiąta osoba pisze szybciej","najszybsi"],
     title: "Szybkość pisania na klawiaturze: średnia i jak ją liczyć", crumb: "Poradnik",
     description: "Jak liczy się szybkość pisania na klawiaturze, jaka jest średnia w WPM i znakach na minutę oraz jak ją poprawić, ćwicząc dziesięć minut dziennie.",
     h1: "Szybkość pisania bez tajemnic", intro: "Test pisania daje jedną liczbę, ale stoją za nią zasady. Zobacz, jakie to zasady, jaki wynik jest dobry i jak go poprawić.",
@@ -99,6 +107,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Pytania", faqs: [["Czy poprawiać błędy?", "Jeśli zauważysz je w tym samym słowie, tak: dwa lub trzy naciśnięcia ratują całe słowo. Jeśli pięć słów później, pisz dalej."], ["Czy test po angielsku wypadnie lepiej?", "Często tak, bo odpadają polskie znaki, a słowa są krótsze. Porównuj więc wyniki w tym samym języku. Język tekstu zmienisz nad testem."]],
   },
   tr: {
+    levels: ["WPM","Dakikada vuruş","Araştırmada","on kişiden biri daha yavaş","ortalama","on kişiden biri daha hızlı","en hızlılar"],
     title: "Klavye hızı nasıl hesaplanır? Ortalama ve iyi yazma hızı", crumb: "Rehber",
     description: "WPM ve dakikada vuruş nasıl hesaplanır, ortalama yazma hızı kaçtır, sınavlarda ne isteniyor ve günde on dakikayla nasıl hızlanırsın?",
     h1: "Klavye hızı nasıl hesaplanır?", intro: "Yazma testi sana bir sayı verir ama o sayının arkasında kurallar var. Kurallar neler, hangi sonuç iyi ve nasıl yükselir, hepsi burada.",
@@ -114,6 +123,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Sorular", faqs: [["Hataları düzeltmeli miyim?", "Aynı kelimedeyken fark edersen evet: iki üç tuş bütün kelimeyi kurtarır. Beş kelime sonra fark ettiysen devam et."], ["Dakikada 200 vuruş kaç WPM eder?", "40 WPM. Vuruş sayısını beşe bölmen yeterli."]],
   },
   uk: {
+    levels: ["WPM","Знаків за хвилину","У дослідженні","кожен десятий повільніший","середній результат","кожен десятий швидший","найшвидші"],
     title: "Швидкість друку: середня, добра і як її рахують", crumb: "Посібник",
     description: "Як рахують швидкість друку, яка вона в середньому у WPM і знаках за хвилину, який результат добрий і як друкувати швидше, займаючись по десять хвилин на день.",
     h1: "Як зрозуміти свою швидкість друку", intro: "Тест друку дає одне число, але за ним стоять правила. Тут написано, які саме, який результат добрий і як його поліпшити.",
@@ -129,6 +139,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Запитання", faqs: [["Чи варто виправляти помилки?", "Якщо помітили в тому самому слові, так: два-три натискання рятують ціле слово. Якщо через п'ять слів, друкуйте далі."], ["Скільки знаків за хвилину дає 40 WPM?", "200 знаків за хвилину разом із пробілами."]],
   },
   id: {
+    levels: ["WPM","Ketukan per menit","Dalam penelitian","satu dari sepuluh orang lebih lambat","rata-rata","satu dari sepuluh orang lebih cepat","yang tercepat"],
     title: "Kecepatan mengetik: rata-rata dan cara menghitungnya", crumb: "Panduan",
     description: "Cara menghitung kecepatan mengetik, berapa rata-ratanya dalam WPM dan ketukan per menit, serta cara meningkatkannya dengan latihan sepuluh menit sehari.",
     h1: "Memahami kecepatan mengetik Anda", intro: "Tes mengetik memberi satu angka, tetapi ada aturan di baliknya. Di sini Anda melihat aturannya, hasil seperti apa yang bagus, dan cara menaikkannya.",
@@ -144,6 +155,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "Pertanyaan", faqs: [["Apakah kesalahan perlu diperbaiki?", "Jika terlihat di kata yang sama, ya: dua atau tiga ketukan menyelamatkan seluruh kata. Jika baru terlihat lima kata kemudian, lanjutkan saja."], ["Berapa ketukan per menit dari 40 WPM?", "200 ketukan per menit, termasuk spasi."]],
   },
   zh: {
+    levels: ["WPM","每分钟字符数","在这项研究中","十个人里有一个更慢","平均","十个人里有一个更快","最快的人"],
     title: "打字速度怎么算？平均水平和提速方法", crumb: "指南",
     description: "每分钟字数和 WPM 是怎么算出来的，平均打字速度是多少，多快才算快，以及每天练习十分钟怎样提高打字速度。",
     h1: "打字速度怎么算", intro: "打字测试给出的数字背后有一套规则。这里说明规则是什么、什么样的成绩算好，以及怎样提高。",
@@ -159,6 +171,7 @@ export const GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
     faqTitle: "常见问题", faqs: [["打错了要不要改？", "在同一个词里发现，就改，几下按键能保住整个词。过了好几个词才发现，就继续往下打。"], ["可以测英文打字速度吗？", "可以。在测试上方把语言换成 English 就行，共有 13 种语言可选。"]],
   },
   ko: {
+    levels: ["WPM","분당 타수","연구 결과","열 명 중 한 명은 이보다 느림","평균","열 명 중 한 명은 이보다 빠름","가장 빠른 사람들"],
     title: "타자 속도 계산법: 분당 타수, WPM, 평균", crumb: "가이드",
     description: "분당 타수와 WPM은 어떻게 계산할까요? 한글 타수 세는 법, 평균 타자 속도, 하루 10분으로 빨라지는 연습 방법까지 예를 들어 설명합니다.",
     h1: "타자 속도는 어떻게 계산할까요?", intro: "타자 테스트가 보여 주는 숫자에는 규칙이 있습니다. 어떤 규칙인지, 어느 정도면 빠른 편인지, 어떻게 올릴 수 있는지 정리했습니다.",

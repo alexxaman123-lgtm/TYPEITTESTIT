@@ -1,0 +1,62 @@
+---
+import "../../styles/tools.css";
+import { Print } from "../../chrome/keys";
+import { DRILLS, EVERYDAY } from "../../data/english-drills";
+import { loadPack } from "../../data/packs/types";
+import { STUDY } from "../../i18n/home-copy";
+import { ENGLISH, type EnglishLocale } from "../../i18n/pages/english";
+import { PRACTICE } from "../../i18n/pages/practice";
+import { uiText } from "../../i18n/ui";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { LOCALE_META, withLocalePrefix } from "../../lib/i18n";
+import { PINYIN, PINYIN_LINES } from "../../practice/words";
+import { ENGLISH_ROUTE } from "../../seo/routes";
+import { appNode, faqNode } from "../../seo/site";
+import Stage from "../home/Stage.astro";
+
+/** The typing test in English, with everything around it in the reader's own language. */
+interface Props { locale: EnglishLocale }
+const { locale } = Astro.props, c = ENGLISH[locale], path = withLocalePrefix(locale, "/english-typing/"), home = withLocalePrefix(locale, "/");
+
+// Which places on the keyboard does each language need? Counted by key, not by letter, so it also works for ї, ㅎ and ñ.
+const ROWS = ["KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight", "KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote", "KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash"].map((r) => r.split(" ")), COUNTED = new Set(ROWS.flat());
+const own = new Print(locale), english = ["uk", "ko", "zh"].includes(locale) ? new Print("en") : own;
+const texts = async (l: EnglishLocale | "en") => Object.values((await loadPack(l)).passages).flat(2).join(" "), pinyin = [...PINYIN.split("|"), ...PINYIN_LINES.split("|")].map((p) => p.slice(p.indexOf(" ") + 1)).join(" ");
+const use = (text: string, print: Print) => { const count = new Map<string, number>(); let all = 0; for (const char of text.toLocaleLowerCase(locale === "tr" && print === own && text !== inEnglish ? "tr" : undefined)) { if (!/\p{L}/u.test(char)) continue; for (const { code } of print.strokes(char)) if (COUNTED.has(code)) { count.set(code, (count.get(code) ?? 0) + 1); all++; } } return (code: string) => (100 * (count.get(code) ?? 0)) / all; };
+const inEnglish = await texts("en"), en = use(inEnglish, english), mine = use(locale === "zh" ? pinyin : await texts(locale), own);
+const letter = (print: Print, code: string) => { const face = print.face.get(code) ?? ""; return face === "ß" ? face : face.toLocaleUpperCase(locale === "tr" && print === own ? "tr" : undefined); };
+const wanted = [...COUNTED].filter((code) => /^[a-z]$/.test(english.face.get(code) ?? "") && en(code) > 0.7 && mine(code) < Math.min(3, en(code) * 0.6)).sort((a, b) => en(b) - mine(b) - (en(a) - mine(a))).slice(0, 4);
+const chars = wanted.map((code) => english.face.get(code)!), sum = (f: (code: string) => number) => wanted.reduce((a, code) => a + f(code), 0), number = new Intl.NumberFormat(LOCALE_META[locale].bcp47, { maximumFractionDigits: 1 }), list = chars.map((x) => x.toUpperCase()).join(locale === "zh" ? "、" : ", ");
+const fill = (s: string) => s.replace("{letters}", list).replace("{en}", number.format(sum(en))).replace("{own}", number.format(sum(mine)));
+const boards = [{ label: c.boards[0], print: own, share: mine }, { label: c.boards[1], print: english, share: en }].map((b) => ({ label: b.label, rows: ROWS.map((row) => row.map((code) => ({ key: letter(b.print, code), never: b.share(code) < 0.05, hot: `${Math.min(72, 6 + b.share(code) * 5.2).toFixed(0)}%`, share: `${letter(b.print, code)} ${number.format(b.share(code))}%` }))) }));
+
+// Common English words that are full of exactly those letters.
+const words = [...new Set([...EVERYDAY, ...DRILLS[0].text.split(" "), ...DRILLS[1].text.split(" "), ...DRILLS[4].text.split(" ")])].filter((w) => w.length > 2 && w.length < 11);
+const weight = (w: string) => [...w].filter((x) => chars.includes(x)).length, drill = words.filter((w) => weight(w) > 0).sort((a, b) => weight(b) / b.length - weight(a) / a.length || weight(b) - weight(a) || (a < b ? -1 : 1)).slice(0, 48).map((w, i) => [((i * 29) % 48) + i / 100, w] as const).sort((a, b) => a[0] - b[0]).map(([, w]) => w).join(" ");
+const s = c.sets, sets: Array<[string, string, string]> = [[list, s[0], drill], [DRILLS[1].name.replaceAll("・", ", "), s[1], DRILLS[1].text], [s[2], s[3], DRILLS[2].text], [s[4], s[5], DRILLS[3].text], [s[6], s[7], DRILLS[4].text]];
+---
+<SiteLayout title={c.title} description={c.description} path={path} locale={locale} translations={ENGLISH_ROUTE} modified="2026-12-25" crumbs={[["GOATTYPE", home], [c.h1, path]]} nodes={[appNode({ path, name: c.h1, description: c.description, locale, features: ["WPM", ...sets.map(([name]) => name)] }), faqNode(path, c.faq)]} floating>
+  <Stage locale={locale} language="en" preset={60} h1={c.h1} lede={c.lede} />
+  <article class="body"><div class="prose">
+    <h2>{c.keys[0]}</h2><p>{c.keys[1]}</p>
+    <div class="heat-pair">
+      {boards.map((b) => (
+        <figure>
+          <figcaption>{b.label}</figcaption>
+          <div class="heat is-wide" aria-hidden="true">
+            {b.rows.map((row, r) => <div style={`--row:${r * 1.2}`}>{row.map((k) => <span class:list={[{ never: k.never }]} style={`--hot:${k.hot}`} title={k.share}>{k.key}</span>)}</div>)}
+          </div>
+        </figure>
+      ))}
+    </div>
+    <p>{fill(c.keys[2])}</p>
+    <h2>{c.drills[0]}</h2><p>{c.drills[1]}</p>
+    <div class="drills">{sets.map(([name, why, text]) => <button type="button" data-text={text}><b>{name}</b><small>{why}</small><span>{c.drills[2]}</span></button>)}</div>
+    <h2>{c.tips[0]}</h2><ul>{c.tips[1].map((t) => <li>{t}</li>)}</ul>
+    <h2>{c.speed[0]}</h2><p>{c.speed[1]}</p>
+    <p class="cite">Dhakal, Feit, Kristensson, Oulasvirta: <a href={STUDY} hreflang="en">Observations on Typing from 136 Million Keystrokes</a>, CHI 2018.</p>
+    <h2 id="faq">{c.faqTitle}</h2>{c.faq.map(([q, a]) => <><h3>{q}</h3><p set:html={a} /></>)}
+    <p class="cta"><a class="key key-main" href={home}>{uiText(locale, "test")}</a><a class="key" href={withLocalePrefix(locale, "/typing-practice/")}>{PRACTICE[locale].h1}</a></p>
+  </div></article>
+</SiteLayout>
+<script>document.querySelectorAll<HTMLButtonElement>("[data-text]").forEach((b) => b.addEventListener("click", () => window.dispatchEvent(new CustomEvent("goat:text", { detail: b.dataset.text }))));</script>

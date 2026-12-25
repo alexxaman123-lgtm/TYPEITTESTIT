@@ -7,15 +7,15 @@ import { LOCALE_META, LOCALES, tr, withLocalePrefix, type Locale } from "../../l
 import Tester from "../stage/Tester";
 
 /** The first screen: headline, settings and the test itself. */
-interface Props { locale: Locale; h1: string; lede: string; preset?: number; /** Language to type in, when it isn't the one of the page. */ language?: Locale; /** Small letters and no punctuation. */ bare?: boolean }
-const { locale, h1, lede, preset, language = locale, bare = false } = Astro.props;
-const own = await loadPack(language), pack = bare ? barePack(own, language) : own, first = pack.passages.easy.flat().slice(0, 3).join(" ");
-const initial = language === "ja" ? first.split(" ").slice(0, 12).map((p) => parsePhrase(p).text) : language === "zh" ? splitClauses(first) : first.split(" ").slice(0, 16);
+interface Props { locale: Locale; h1: string; lede: string; preset?: number; /** Language to type in, when it isn't the one of the page. */ language?: Locale; /** Small letters and no punctuation. */ bare?: boolean; /** Offers ten minutes as well. */ long?: boolean; /** Starts with this text instead of one of ours. */ own?: string }
+const { locale, h1, lede, preset, language = locale, bare = false, long = false, own } = Astro.props;
+const loaded = await loadPack(language), pack = bare ? barePack(loaded, language) : loaded, first = pack.passages.easy.flat().slice(0, 3).join(" ");
+const initial = own ? own.split(" ").slice(0, 16) : language === "ja" ? first.split(" ").slice(0, 12).map((p) => parsePhrase(p).text) : language === "zh" ? splitClauses(first) : first.split(" ").slice(0, 16);
 const unit = (seconds: number) => { const minutes = seconds >= 60; return new Intl.NumberFormat(LOCALE_META[locale].bcp47, { style: "unit", unit: minutes ? "minute" : "second", unitDisplay: "short" }).format(minutes ? seconds / 60 : seconds); };
-const durations = [15, 30, 60, 120, 180, 300].map((seconds) => ({ seconds, label: unit(seconds) }));
+const durations = [15, 30, 60, 120, 180, 300, ...(long ? [600] : [])].map((seconds) => ({ seconds, label: unit(seconds) }));
 const languages = LOCALES.map((code) => ({ code, name: LOCALE_META[code].nativeName }));
 ---
 <section class="stage" id="tester" data-stage>
   <div class="stage-head"><h1 class="display" style={`--len:${[...h1].length}`}>{h1}</h1><p>{lede}</p></div>
-  <Tester client:load locale={locale} t={uiStrings(locale)} soundNames={soundNames(locale)} languages={languages} durations={durations} initial={initial} preset={preset} language={language === locale ? undefined : language} bare={bare || undefined} leaderboardHref={withLocalePrefix(locale, "/leaderboard/")} leaderboardLabel={tr(locale, "nav", "leaderboard")} />
+  <Tester client:load locale={locale} t={uiStrings(locale)} soundNames={soundNames(locale)} languages={languages} durations={durations} initial={initial} preset={preset} language={language === locale ? undefined : language} bare={bare || undefined} own={own} leaderboardHref={withLocalePrefix(locale, "/leaderboard/")} leaderboardLabel={tr(locale, "nav", "leaderboard")} />
 </section>

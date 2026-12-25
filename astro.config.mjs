@@ -4,7 +4,7 @@ import preact from "@astrojs/preact";
 /** Small pieces that every page needs travel together instead of in ten separate files. */
 const together = { groups: [
   { name: "base", test: /node_modules[\\/](preact|@astrojs)[\\/]|preload-helper/ },
-  { name: "scene", test: /src[\\/](scene[\\/]|chrome[\\/](gl|fluid|liquid|wake)\.ts|lib[\\/]quiet\.ts|components[\\/]goat-shape)/ },
+  { name: "scene", test: /src[\\/](scene[\\/]|chrome[\\/](gl|fluid|liquid)\.ts|lib[\\/]quiet\.ts|components[\\/]goat-shape)/ },
   { name: "engine", test: /src[\\/]engine[\\/]/ },
 ] };
 

@@ -70,6 +70,7 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
       ["¿De verdad hacen falta los diez dedos?", `No. Un equipo de la Universidad Aalto grabó cómo escribe la gente y vio que <a href="${STUDY}">quienes aprendieron por su cuenta pueden ser tan rápidos como quienes hicieron un curso</a>. Los rápidos mueven poco las manos y usan siempre el mismo dedo para la misma tecla. Los diez dedos son, sencillamente, el camino más fácil para escribir sin mirar.`],
       ["¿Por qué las primeras lecciones son tan raras?", "Porque con cuatro teclas no sale ninguna palabra. Mejora en cada lección y desde la cuarta casi todo son palabras de verdad."],
       ["¿Qué distribución de teclado usa el curso?", "La tuya. Chrome y Edge pueden decirnos qué hay impreso en tus teclas. En otros navegadores se usa el teclado español."],
+      ["¿El curso da un certificado?", "El curso no, pero el <a href=\"/es/typing-certificate/\">examen de mecanografía</a> sí: cinco minutos, gratis y listo para imprimir. No es un certificado oficial."],
     ],
   },
   de: {
@@ -118,6 +119,7 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
       ["Faut-il vraiment utiliser les dix doigts ?", `Non. Des chercheurs de l'université Aalto ont filmé des personnes en train de taper et constaté que <a href="${STUDY}">les autodidactes peuvent être aussi rapides que ceux qui ont suivi un cours</a>. Les plus rapides bougent peu les mains et utilisent toujours le même doigt pour la même touche. Les dix doigts sont simplement le chemin le plus facile pour ne plus regarder.`],
       ["Pourquoi les premières leçons sont-elles si étranges ?", "Parce que quatre touches ne font pas un mot. Dès la troisième leçon, les voyelles arrivent et vous tapez de vrais mots."],
       ["Quelle disposition de clavier le cours utilise-t-il ?", "La vôtre. Chrome et Edge peuvent nous dire ce qui est imprimé sur vos touches. Dans les autres navigateurs, c'est l'AZERTY."],
+      ["Le cours donne-t-il un certificat ?", "Le cours non, mais le <a href=\"/fr/typing-certificate/\">test de dactylographie avec certificat</a> oui : cinq minutes, gratuit et prêt à imprimer. Ce n'est pas un certificat officiel."],
     ],
   },
   it: {
@@ -142,6 +144,7 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
       ["Servono davvero tutte e dieci le dita?", `No. Alcuni ricercatori dell'Università Aalto hanno ripreso molte persone mentre scrivevano e hanno visto che <a href="${STUDY}">chi ha imparato da solo può essere veloce quanto chi ha seguito un corso</a>. I più rapidi tengono ferme le mani e usano sempre lo stesso dito per lo stesso tasto. Le dieci dita sono semplicemente la strada più facile per non guardare più.`],
       ["Perché le prime lezioni sono così strane?", "Perché con quattro tasti non si forma nessuna parola. Migliora a ogni lezione, e dalla quarta scrivi quasi solo parole vere."],
       ["Quale layout di tastiera usa il corso?", "Il tuo. Chrome ed Edge possono dirci che cosa è stampato sui tuoi tasti. Negli altri browser vale la tastiera italiana."],
+      ["Il corso rilascia un attestato valido per le graduatorie ATA?", "No. Nella tabella del Ministero (<a href=\"https://www.leggioggi.it/wp-content/uploads/2021/02/tabella_valutazione_titoli_ata.pdf\">bozza del 2021, PDF</a>) contano gli attestati di corsi professionali istituiti dallo Stato, dalle Regioni o da altri enti pubblici. Controlla sempre il bando in vigore. Qui impari gratis a scrivere a dieci dita, ma non rilasciamo attestati."],
     ],
   },
   pt: {
@@ -166,10 +169,11 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
       ["Preciso mesmo usar os dez dedos?", `Não. Pesquisadores da Universidade Aalto filmaram pessoas digitando e viram que <a href="${STUDY}">quem aprendeu sozinho pode ser tão rápido quanto quem fez curso</a>. Os rápidos mexem pouco as mãos e usam sempre o mesmo dedo para a mesma tecla. Os dez dedos são só o caminho mais fácil para parar de olhar.`],
       ["Por que as primeiras lições são tão estranhas?", "Porque quatro teclas não formam nenhuma palavra. Melhora a cada lição, e a partir da quarta quase tudo o que você digita é palavra de verdade."],
       ["Qual layout de teclado o curso usa?", "O seu. O Chrome e o Edge conseguem informar o que está impresso nas suas teclas. Nos outros navegadores vale o teclado brasileiro ABNT2."],
+      ["O curso dá certificado?", "O curso não, mas o <a href=\"/pt/typing-certificate/\">teste de digitação com certificado</a> dá: cinco minutos, grátis e pronto para imprimir. Não é um documento oficial."],
     ],
   },
   pl: {
-    nav: "Ćwiczenia", title: "Nauka pisania na klawiaturze: darmowy kurs | GOATTYPE",
+    nav: "Ćwiczenia", title: "Bezwzrokowe pisanie na klawiaturze: darmowy kurs | GOATTYPE",
     description: "Naucz się pisać bezwzrokowo w {n} darmowych lekcjach. Każda dodaje kilka klawiszy, pokazuje właściwy palec na klawiaturze 3D i używa prawdziwych słów.",
     h1: "Nauka pisania na klawiaturze", intro: "Naucz się pisać bez patrzenia na ręce. Każda lekcja dodaje kilka klawiszy, a dłonie na klawiaturze pokazują, którym palcem je naciskać.",
     ui: {
@@ -214,11 +218,12 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
       ["Gerçekten on parmak şart mı?", `Hayır. Aalto Üniversitesi'nden araştırmacılar insanları yazarken filme aldı ve <a href="${STUDY}">kendi kendine öğrenenlerin eğitim alanlar kadar hızlı olabildiğini</a> gördü. Hızlı yazanlar ellerini az oynatıyor ve aynı tuşa hep aynı parmakla basıyor. On parmak, bakmadan yazmaya giden en kolay yol, o kadar.`],
       ["İlk dersler neden bu kadar tuhaf?", "Çünkü dört tuştan kelime çıkmıyor. Her derste düzelir, dördüncüden sonra yazdıklarının neredeyse hepsi gerçek kelimedir."],
       ["Kurs hangi klavye düzenini kullanıyor?", "Seninkini. Chrome ve Edge tuşlarında ne yazdığını bize söyleyebiliyor. Diğer tarayıcılarda Türkçe Q klavye geçerli."],
+      ["Kurs sertifika veriyor mu?", "Hayır. Resmî bir belge isteniyorsa halk eğitim merkezlerinin klavye kurslarına bak. Burada ücretsiz öğrenir ve sınava hazırlanırsın."],
     ],
   },
   uk: {
-    nav: "Тренажер", title: "Клавіатурний тренажер: навчання сліпого друку | GOATTYPE",
-    description: "Навчіться друкувати наосліп за {n} безкоштовних уроків. Кожен додає кілька клавіш, показує потрібний палець на 3D-клавіатурі й використовує справжні слова.",
+    nav: "Тренажер", title: "Клавіатурний тренажер онлайн: сліпий друк | GOATTYPE",
+    description: "Навчіться друкувати наосліп українською за {n} безкоштовних уроків. Кожен додає кілька клавіш, показує потрібний палець на 3D-клавіатурі й використовує справжні слова.",
     h1: "Клавіатурний тренажер", intro: "Навчіться друкувати, не дивлячись на руки. Кожен урок додає кілька клавіш, а руки на клавіатурі показують, яким пальцем натискати.",
     ui: {
       lesson: "Урок {n}", newKeys: "Нові клавіші", names: { accents: "Особливі літери", sentences: "Цілі речення", numbers: "Числа" },
@@ -262,6 +267,7 @@ export const PRACTICE: Record<Locale, PracticeCopy> = {
       ["Apakah harus memakai sepuluh jari?", `Tidak. Peneliti di Universitas Aalto merekam cara orang mengetik dan menemukan bahwa <a href="${STUDY}">orang yang belajar sendiri bisa secepat orang yang pernah ikut kursus</a>. Yang cepat jarang menggerakkan tangannya dan selalu memakai jari yang sama untuk tombol yang sama. Sepuluh jari hanyalah jalan termudah untuk mengetik tanpa melihat.`],
       ["Mengapa pelajaran pertama terasa aneh?", "Karena empat tombol tidak bisa membentuk kata. Setiap pelajaran makin baik, dan sejak yang keempat hampir semuanya kata nyata."],
       ["Tata letak keyboard apa yang dipakai?", "Milik Anda. Chrome dan Edge bisa memberi tahu apa yang tercetak di tombol Anda. Di browser lain dipakai tata letak QWERTY."],
+      ["Apakah kursus ini memberi sertifikat?", "Kursusnya tidak, tetapi <a href=\"/id/typing-certificate/\">tes mengetik dengan sertifikat</a> memberi: lima menit, gratis, dan siap dicetak. Itu bukan sertifikat resmi."],
     ],
   },
   zh: {

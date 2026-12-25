@@ -1,0 +1,63 @@
+---
+import "../../styles/tools.css";
+import Stage from "../../components/home/Stage.astro";
+import { loadPack } from "../../data/packs/types";
+import { STUDY } from "../../i18n/home-copy";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { GRADES, LEVELS } from "../../lib/abschrift";
+import { appNode, faqNode } from "../../seo/site";
+
+/** Key presses per minute, the unit German schools and exams use, with the ten-minute exam as a yardstick. */
+const path = "/de/anschlaege-pro-minute/", title = "Anschläge pro Minute: Test und Tabelle | GOATTYPE", h1 = "Anschläge pro Minute testen";
+const description = "Miss deine Anschläge pro Minute online. Mit Umrechnung in WPM, den Zielen der 10-Minuten-Abschrift und der Note, die dein Ergebnis in der Prüfung bekäme.";
+const crumbs: Array<[string, string]> = [["GOATTYPE", "/de/"], [h1, path]];
+const VHS = "https://www.berlin.de/vhs/themen/pruefungen-zertifikate/xpert/lzk_computerschreiben.pdf", IHK = "https://www.ihk-muenchen.de/ihk/documents/Berufliche-Bildung/Fortbildung/Fortbildungspr%C3%BCfungen/Anh%C3%A4nge/FSK_Schreibtechnische-Pr%C3%BCfung.pdf";
+const n = (v: number, digits = 0) => v.toLocaleString("de-DE", { maximumFractionDigits: digits });
+// How many extra key presses does Shift cost in German? Counted in the texts of this site.
+const text = Object.values((await loadPack("de")).passages).flat(2).join(" "), shift = (100 * (text.match(/[A-ZÄÖÜ!"?:;()]/g) ?? []).length) / text.length;
+const rows: Array<[number, string]> = [[80, "Leistungsstufe 800 der Volkshochschulen, auch für Schülerinnen und Schüler"], [100, "Leistungsstufe 1.000"], [120, "Leistungsstufe 1.200, zugleich das Minimum der IHK München"], [150, "Leistungsstufe 1.500, die höchste"], [200, ""], [260, "Durchschnitt in einer Studie mit 168.000 Personen"], [300, ""], [390, "schneller als neun von zehn in dieser Studie"], [600, "die Schnellsten der Studie"]];
+const faq: Array<[string, string]> = [
+  ["Wie viele Anschläge pro Minute sind gut?", "Für die Prüfungen der Volkshochschulen reichen je nach Stufe 80 bis 150 Anschläge pro Minute, dafür aber zehn Minuten lang und fast ohne Fehler. In einer großen Studie lag der Durchschnitt bei 260. Ab etwa 390 gehörst du zum schnellsten Zehntel."],
+  ["Wie rechne ich Anschläge pro Minute in WPM um?", "Teile durch fünf. 200 Anschläge pro Minute sind 40 WPM, 300 sind 60 WPM. Umgekehrt nimmst du WPM mal fünf."],
+  ["Zählen Leerzeichen und Umschalttaste mit?", `Leerzeichen zählen immer. Die Umschalttaste zählt in der 10-Minuten-Abschrift als eigener Anschlag, in WPM dagegen nicht. In deutschen Texten macht das rund ${n(shift)} % aus. Im Feld unter dem Test rechnen wir sie mit, damit du dein Ergebnis mit der Prüfung vergleichen kannst.`],
+  ["Bekomme ich hier ein Zertifikat?", "Nein. Ein anerkanntes Zertifikat gibt es nur mit einer beaufsichtigten Prüfung, zum Beispiel an einer Volkshochschule. Hier kannst du testen, ob du so weit bist."],
+  ["Ist die Geschwindigkeit wichtiger oder die Genauigkeit?", "In der Prüfung die Genauigkeit. Die Anschläge entscheiden nur, ob du die Stufe erreichst. Die Note hängt allein davon ab, wie viele Fehler auf deine Anschläge kommen."],
+];
+---
+<SiteLayout title={title} description={description} path={path} locale="de" modified="2026-12-25" crumbs={crumbs} nodes={[appNode({ path, name: h1, alternateName: ["Anschläge pro Minute Test", "10-Minuten-Abschrift üben"], description, locale: "de", features: ["Anschläge pro Minute", "Umrechnung in WPM", "Note der 10-Minuten-Abschrift", "1 bis 10 Minuten"] }), faqNode(path, faq)]} floating>
+  <Stage locale="de" preset={60} long h1={h1} lede="Schreib eine Minute lang ab, oder zehn wie in der Prüfung. Danach siehst du unten deine Anschläge pro Minute und welche Note das wäre." />
+  <article class="body"><div class="prose">
+    <div class="clerk"><output class="display" id="strokes">260</output><p id="strokes-verdict"><strong>Anschläge pro Minute sind der Durchschnitt.</strong></p><p id="strokes-detail">So viel schafften 168.000 Menschen im Schnitt in einer Studie. Nach dem Test steht hier dein eigenes Ergebnis.</p></div>
+
+    <h2>Tabelle: Anschläge pro Minute, WPM und Prüfung</h2>
+    <div class="scroll-x"><table class="table"><thead><tr><th>Anschläge pro Minute</th><th>WPM</th><th>In 10 Minuten</th><th>Einordnung</th></tr></thead><tbody>{rows.map(([v, what]) => <tr><td>{n(v)}</td><td>{n(v / 5)}</td><td>{n(v * 10)}</td><td>{what || "–"}</td></tr>)}</tbody></table></div>
+    <p class="cite">Quellen: <a href={VHS}>Xpert Business Computerschreiben, Lernzielkatalog und Prüfungsrichtlinien (PDF, Stand Oktober 2015)</a>, <a href={IHK}>IHK für München und Oberbayern, schreibtechnische Prüfung (PDF)</a> und die <a href={STUDY} hreflang="en">Studie der Aalto-Universität (englisch)</a>. Gelesen im Dezember 2026.</p>
+
+    <h2>Die 10-Minuten-Abschrift</h2>
+    <p>In den Prüfungen der Volkshochschulen schreibst du zehn Minuten lang einen gedruckten Text ab. Es gibt vier Leistungsstufen: {LEVELS.map((l) => n(l)).join(", ")} Anschläge. Gezählt wird jeder Tastendruck, auch Leertaste und Umschalttaste. Korrigieren darfst du, solange die Zeit läuft.</p>
+    <p>Die Note richtet sich nur nach den Fehlern. Pro Wort zählt höchstens ein Fehler. So viele sind bei den Leistungsstufen erlaubt:</p>
+    <div class="scroll-x"><table class="table"><thead><tr><th>Anschläge</th>{GRADES.map(([name]) => <th>{name}</th>)}</tr></thead><tbody>{[1000, 1500, 2000, 2600].map((s) => <tr><td>{n(s)}</td>{GRADES.map(([, limit]) => <td>bis {Math.floor((s * limit) / 100)}</td>)}</tr>)}</tbody></table></div>
+    <p>Bei mehr als 0,5 % Fehlern ist die Arbeit nicht ausreichend. Die IHK München ist noch strenger: Sie verlangt mindestens 1.200 Anschläge und erlaubt am Computer höchstens 0,36 % Fehler. Eine andere Schule oder Kammer kann andere Tabellen haben, frag also vorher nach.</p>
+
+    <h2>So kommst du auf mehr Anschläge</h2>
+    <ol>
+      <li><strong>Lerne, ohne Hinsehen zu tippen.</strong> Beim Abschreiben gehören die Augen auf die Vorlage. Jeder Blick auf die Tastatur kostet die Zeile. Der Kurs <a href="/de/typing-practice/">10-Finger-Schreiben lernen</a> fängt bei F und J an.</li>
+      <li><strong>Übe zehn Minuten am Stück.</strong> In der ersten Minute sind fast alle am schnellsten. In der Prüfung zählt der Rest.</li>
+      <li><strong>Tippe gleichmäßig statt schnell.</strong> Schon zwei Fehler kosten bei 1.000 Anschlägen die Note gut.</li>
+      <li><strong>Nimm die Umschalttaste mit der anderen Hand.</strong> Im Deutschen brauchst du sie bei jedem Nomen.</li>
+    </ol>
+
+    <h2 id="faq">Fragen zu Anschlägen pro Minute</h2>
+    {faq.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+    <p class="cta"><a class="key key-main" href="/de/typing-practice/">10-Finger-Schreiben lernen</a><a class="key" href="/de/typing-test-guide/">Dein Schreibtest, erklärt</a></p>
+  </div></article>
+</SiteLayout>
+<script>
+  import type { TestScore } from "../../engine/session";
+  import { gradeOf, levelOf, strokesOf } from "../../lib/abschrift";
+  window.addEventListener("goat:run", (e) => {
+    const { score } = (e as CustomEvent<{ score: TestScore }>).detail, r = strokesOf(score), n = (v: number, digits = 0) => v.toLocaleString("de-DE", { maximumFractionDigits: digits }), ten = Math.round(r.perMinute * 10), level = levelOf(ten), grade = gradeOf(r.percent), put = (id: string, text: string) => { document.getElementById(id)!.textContent = text; };
+    put("strokes", n(Math.round(r.perMinute))); document.querySelector("#strokes-verdict strong")!.textContent = !level ? `Anschläge pro Minute. Für die erste Leistungsstufe fehlen noch ${n(Math.ceil((800 - ten) / 10))} pro Minute.` : grade === "nicht ausreichend" ? `Anschläge pro Minute. Schnell genug für die Leistungsstufe ${n(level)}, aber mit zu vielen Fehlern: nicht ausreichend.` : `Anschläge pro Minute. Das reicht für die Leistungsstufe ${n(level)}, mit der Note ${grade}.`;
+    put("strokes-detail", `Hochgerechnet auf zehn Minuten: ${n(ten)} Anschläge, Leertaste und Umschalttaste mitgezählt. ${r.errors === 1 ? "Ein Wort ist" : `${r.errors ? n(r.errors) : "Kein"} ${r.errors ? "Wörter sind" : "Wort ist"}`} falsch, das sind ${n(r.percent, 2)}\u00a0% Fehler.`);
+  });
+</script>
