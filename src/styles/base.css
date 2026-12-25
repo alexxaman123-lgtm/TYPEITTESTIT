@@ -136,6 +136,8 @@ html:is([lang="ja"], [lang="uk"], [lang="zh"], [lang="ko"]) .display { line-heig
   .top .tool-label { display: none; }
   .tool { padding: 0 7px; }
 }
+/* The narrowest phones: the sign alone, so that the menu keeps its place. */
+@media (max-width: 352px) { .logo b { display: none; } }
 
 /* Fingers need more room than a mouse, iPhones zoom in on fields with small letters, and there are no Esc and Tab keys. */
 @media (pointer: coarse) {

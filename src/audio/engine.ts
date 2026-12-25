@@ -23,6 +23,8 @@ class KeySounds {
   settings: SoundSettings = load();
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  /** For sounds that don't belong to the keys (src/audio/place.ts): the context, and where to plug in. */
+  studio: { ctx: AudioContext; out: AudioNode } | null = null;
   private bank = new Map<string, Promise<Rendered>>();
   private ready = new Map<string, Rendered>();
   private extras = new Map<string, Promise<AudioBuffer>>();
@@ -48,7 +50,7 @@ class KeySounds {
       this.ctx = new C({ latencyHint: "interactive" });
       this.master = this.ctx.createGain(); this.master.gain.value = this.level;
       const limiter = this.ctx.createDynamicsCompressor(); limiter.threshold.value = -9; limiter.ratio.value = 9; limiter.attack.value = 0.002; limiter.release.value = 0.09;
-      this.master.connect(limiter).connect(this.ctx.destination);
+      this.master.connect(limiter).connect(this.ctx.destination); this.studio = { ctx: this.ctx, out: limiter };
       void this.prepare(this.settings.pack); void this.extra("thud"); if (this.settings.error === "bleat") void this.extra("bleat");
     }
     if (this.ctx.state !== "running") void this.ctx.resume().catch(() => undefined);

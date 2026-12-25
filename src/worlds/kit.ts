@@ -21,7 +21,7 @@ export interface View {
 }
 /** Colours of the hour, in linear light. They come from the chosen theme. */
 export interface Look { day: boolean; light: Vec3; core: Vec3; glow: Vec3; air: Vec3; shade: Vec3 }
-export const blend = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t) as Vec3, times = (a: number[], k: number) => a.map((v) => v * k) as Vec3, plus = (a: number[], b: number[]) => a.map((v, i) => v + b[i]) as Vec3;
+const blend = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t) as Vec3, times = (a: number[], k: number) => a.map((v) => v * k) as Vec3, plus = (a: number[], b: number[]) => a.map((v, i) => v + b[i]) as Vec3;
 /** The tones a camera would give, for a single colour. The same curve as film() in AIR. */
 export const film = (c: number[]) => c.map((v) => Math.max(0, Math.min(1, (v * (2.51 * v + 0.03)) / (v * (2.43 * v + 0.59) + 0.14))) ** 0.4545);
 /**

@@ -113,6 +113,8 @@ export class Night {
   private resize: ResizeObserver;
   private onTheme = () => { this.pal = readPalette(); this.moonR = 0; this.world?.theme(); if (this.still) this.frame(0); };
   private onPointer = (e: PointerEvent) => { if (e.pointerType !== "touch") { this.pointer.tx = e.clientX / window.innerWidth - 0.5; this.pointer.ty = e.clientY / window.innerHeight - 0.5; if (this.world) { const b = this.canvas.getBoundingClientRect(); this.lure = { x: (e.clientX - b.left - this.w / 2) / this.h, y: 0.45 - (e.clientY - b.top) / this.h, until: this.time + 2.5 }; } } };
+  /** A click into the open sky startles the birds. */
+  private onPress = (e: PointerEvent) => { if (!this.wantRun && !(e.target as Element | null)?.closest?.("a, button, input, select, summary, details, textarea")) this.world?.slip(); };
   private onLost = (e: Event) => { e.preventDefault(); this.kit = null; this.world = null; };
   private onBack = () => void this.begin();
 
@@ -121,7 +123,7 @@ export class Night {
     this.cruise = this.pace = opt.cruise ?? 0; if (this.cruise && !this.still) for (let i = 0; i < 40; i++) { this.goat.speed = this.cruise * PER_WPM; this.goat.update(1 / 60); }
     if (this.still) for (let i = 0; i < 90; i++) this.goat.update(1 / 60);
     const rnd = random(7); this.motes = Array.from({ length: 44 }, () => ({ x: rnd(), y: rnd(), z: 0.25 + rnd() * 0.75, r: 0.6 + rnd() * 1.7, s: rnd() * 6.28 }));
-    window.addEventListener("themechange", this.onTheme); window.addEventListener("pointermove", this.onPointer, { passive: true });
+    window.addEventListener("themechange", this.onTheme); window.addEventListener("pointermove", this.onPointer, { passive: true }); window.addEventListener("pointerdown", this.onPress, { passive: true });
     this.resize = new ResizeObserver(() => { if (this.still) this.frame(0); }); this.resize.observe(canvas);
     this.gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
     canvas.addEventListener("webglcontextlost", this.onLost); canvas.addEventListener("webglcontextrestored", this.onBack); void this.begin();
@@ -129,7 +131,7 @@ export class Night {
 
   destroy() {
     this.gone = true; this.stop(); this.resize.disconnect(); this.canvas.removeEventListener("webglcontextlost", this.onLost); this.canvas.removeEventListener("webglcontextrestored", this.onBack);
-    window.removeEventListener("themechange", this.onTheme); window.removeEventListener("pointermove", this.onPointer); this.gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    window.removeEventListener("themechange", this.onTheme); window.removeEventListener("pointermove", this.onPointer); window.removeEventListener("pointerdown", this.onPress); this.gl?.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
   /** Start or end the run. */
@@ -164,11 +166,11 @@ export class Night {
    * `from` is where on the screen it opens. False means it could not be fetched.
    */
   async setWorld(name: WorldName, from?: { x: number; y: number }): Promise<boolean> {
-    this.place = name; if (!this.gl || !this.kit) return true; if (!this.world && name === "night") return true;
+    const before = this.place; this.place = name; if (!this.gl || !this.kit) return true; if (!this.world && name === "night") return true;
     try {
       if (!this.world) { const { Backdrop } = await import("../worlds/backdrop"); if (this.gone || !this.kit) return true; this.world ??= new Backdrop(this.gl); }
-      const b = this.canvas.getBoundingClientRect(); this.world.from = from ? { x: from.x - b.left, y: from.y - b.top } : null; await this.world.show(this.place); this.canvas.dataset.world = this.world.wanted; if (this.still) this.frame(0); return true;
-    } catch { if (this.place === name) this.place = "night"; return false; }
+      const b = this.canvas.getBoundingClientRect(); this.world.from = from ? { x: from.x - b.left, y: from.y - b.top } : null; if (await this.world.show(name)) { this.canvas.dataset.world = name; if (this.still) this.frame(0); } return true;
+    } catch { if (this.place === name) this.place = before; return false; }
   }
   setScroll(progress: number) { this.scroll = progress; }
 

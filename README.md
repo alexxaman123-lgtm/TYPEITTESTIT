@@ -10,6 +10,7 @@ A free typing test in thirteen languages. You type, and a goat runs up the mount
 - Japanese typed in romaji (all common spellings) or kana, Chinese and Korean through the normal input method
 - A 3D keyboard with your hands on it that shows the next key, with speed, time and accuracy live
 - A goat that throws flares from 30 WPM, turns to liquid chrome at 50 and to gold at 100
+- Five places to type in, drawn live: the night, a sea of clouds with birds, snowy mountains, a waterfall and the sea, with wind and water to listen to
 - A typing course in every language: each lesson adds a few keys and uses only words you can already type
 - A number pad test, a code test, a speed calculator, a certificate and a comparison of keyboard layouts
 - Standard WPM, raw speed, accuracy and consistency, with a second-by-second chart
@@ -51,6 +52,7 @@ On Windows you can also double-click `START-TYPEITTESTIT.bat`.
 | --- | --- |
 | `src/engine` | Scoring, romaji, text streams and one typing run. No page code, fully tested |
 | `src/scene` | The goat, the mountains and the moon |
+| `src/worlds` | Other places to type in: clouds, mountains, waterfall, sea. Their pictures come from `scripts/worlds` |
 | `src/chrome` | Everything in 3D chrome: keyboard, hands, goat, liquid, loader. No 3D library |
 | `src/audio` | Key sounds |
 | `src/components/stage` | The typing test itself |

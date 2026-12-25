@@ -43,7 +43,6 @@ export class Flock {
     this.buffer = gl.createBuffer()!; this.shape = gl.createVertexArray()!; gl.bindVertexArray(this.shape); gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer); gl.bufferData(gl.ARRAY_BUFFER, this.data.byteLength, gl.DYNAMIC_DRAW);
     for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null);
   }
-  get count() { return this.birds.length; }
   /** One more bird, arriving from the left like everything here that catches up with the goat. */
   private hatch(wide: number, early: boolean) {
     const r = Math.random, z = 1.9 + r() * r() * 4; this.birds.push({ x: early ? (r() - 0.5) * wide * z * 0.8 : -(wide * 0.5 + 0.1) * z, y: (this.low + (r() - 0.3) * 0.2) * z, z, vx: 0.3 + r() * 0.2, vy: 0, vz: 0, phase: r() * 6.28, beat: 9 + r() * 4.5, amp: 0.5, glide: r() * 6, roll: 0, size: 0.12 + r() * 0.065, seen: 0, fright: 0, leave: false });

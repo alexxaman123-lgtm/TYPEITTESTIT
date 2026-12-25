@@ -19,6 +19,15 @@ What he is made of follows the speed on screen (`FLARES`, `CHROME`, `GOLD` in `s
 
 If a new section could sit on any other website, it isn't finished.
 
+## Places to type
+
+The night with the red moon is home. Whoever wants can take the goat somewhere else: above the clouds, into snowy mountains, to a waterfall, to the sea (`src/worlds`). The lenses below the test are the only control; while someone types they are gone until the mouse moves.
+
+- A place is drawn live, never a video: the clouds, peaks and cliffs were computed once with real light and shadow (`scripts/worlds`) and are lit again for the sun of the chosen theme. Light themes are day, dark themes dusk. Nothing has a colour of its own.
+- The goat, his ridge and the coloured edge stay in front, everywhere. The sun stands low and never behind the text; behind the text bright parts are dimmed as far as reading needs it.
+- Waiting, the place keeps its distance. When a test begins, the camera moves in. Every word adds a bird to the flock; a wrong key startles it.
+- Nothing is fetched before a place is picked: then 20 KB of code and 40 to 185 KB of pictures. On a weak graphics chip a picture takes about 5 of 16 milliseconds. Keep it that way.
+- Wind and water (`src/audio/place.ts`) are off until someone turns them on.
 ## Colour
 
 Red moon, near-black sky (`#050203`), warm white ink (`#fdf3f0`), one accent (`#ff2548`). The accent marks what is live: the current choice, the main button, the goat's rim light. It is not decoration.

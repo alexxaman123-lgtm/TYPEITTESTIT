@@ -38,6 +38,7 @@ const TABLE = {
   worldMountains: ["Mountains", "Montañas", "Berge", "Montagnes", "Montagne", "Montanhas", "Góry", "Dağlar", "Гори", "Pegunungan", "雪山", "雪山", "설산"],
   worldWaterfall: ["Waterfall", "Cascada", "Wasserfall", "Cascade", "Cascata", "Cachoeira", "Wodospad", "Şelale", "Водоспад", "Air terjun", "瀑布", "滝", "폭포"],
   worldOcean: ["Sea", "Mar", "Meer", "Mer", "Mare", "Mar", "Morze", "Deniz", "Море", "Laut", "大海", "海", "바다"],
+  placeSound: ["Ambient sound", "Sonido ambiente", "Umgebungsgeräusche", "Son d'ambiance", "Suono ambientale", "Som ambiente", "Dźwięki otoczenia", "Ortam sesi", "Звуки довкілля", "Suara latar", "环境音", "環境音", "주변 소리"],
   romajiGuide: ["Romaji guide", "Guía romaji", "Romaji-Hilfe", "Guide romaji", "Guida romaji", "Guia romaji", "Podpowiedź romaji", "Romaji kılavuzu", "Підказка ромадзі", "Panduan romaji", "罗马字提示", "ローマ字ガイド", "로마자 안내"],
   plain: ["Without accents", "Sin acentos", "Ohne Umlaute und ß", "Sans accents", "Senza accenti", "Sem acentos", "Bez polskich znaków", "Aksansız", "Без діакритики", "Tanpa aksen", "不带重音符号", "アクセント記号なし", "악센트 없이"],
   bare: ["No capitals or punctuation", "Sin mayúsculas ni puntuación", "Ohne Großbuchstaben und Satzzeichen", "Sans majuscules ni ponctuation", "Senza maiuscole né punteggiatura", "Sem maiúsculas nem pontuação", "Bez wielkich liter i interpunkcji", "Büyük harf ve noktalama olmadan", "Без великих літер і розділових знаків", "Tanpa huruf besar dan tanda baca", "不要大写和标点", "大文字と句読点なし", "대문자와 문장 부호 없이"],

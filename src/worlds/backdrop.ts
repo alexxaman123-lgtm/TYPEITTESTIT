@@ -48,24 +48,25 @@ export interface Front {
 
 export class Backdrop {
   private shared: Record<keyof typeof SHARED, Program> | null = null;
+  /** Programs of every place visited so far, so that going back is quick. */
+  private kits = new Map<WorldName, Record<string, Program>>();
   private now: Layer | null = null; private next: Layer | null = null; private leaving = false;
   private flock: Flock | null = null; private look: Look = lookNow(); private ticket = 0; private words = 0; private hall: WebGLVertexArrayObject;
   /** Where the next world opens from, in CSS pixels: the lens that was pressed. Without one it grows out of the sun. */
   from: { x: number; y: number } | null = null;
   /** The mouse on the stage, while it is moving. */
   lure: { x: number; y: number } | null = null;
-  wanted: WorldName = "night";
   constructor(private gl: WebGL2RenderingContext) { this.hall = gl.createVertexArray()!; }
 
   /** Nothing of the night can be seen any more, so it need not be drawn. */
   get covers() { return !!this.now && this.now.open === 1 && !this.leaving; }
   get active() { return !!(this.now || this.next); }
 
-  /** Fetches a world, hands it to the graphics driver and lets it open. The old one stays until then. */
+  /** Fetches a world, hands it to the graphics driver and lets it open. The old one stays until then. False: somebody has picked another one meanwhile. */
   async show(name: WorldName): Promise<boolean> {
-    const ticket = ++this.ticket, { gl } = this; this.wanted = name; if (name === "night") { this.drop(this.next); this.next = null; this.leaving = !!this.now; return true; }
+    const ticket = ++this.ticket, { gl } = this; if (name === "night") { this.drop(this.next); this.next = null; this.leaving = !!this.now; return true; }
     if (this.now?.name === name) { this.drop(this.next); this.next = null; this.leaving = false; return true; }
-    const module = (await LOAD[name]()).default, [shared, own] = await Promise.all([this.shared ?? programs(gl, SHARED), programs(gl, module.sources)]), world = await module.open(gl, own); if (ticket !== this.ticket || gl.isContextLost()) { world.destroy(); return false; }
+    const module = (await LOAD[name]()).default, [shared, own] = await Promise.all([this.shared ?? programs(gl, SHARED), this.kits.get(name) ?? programs(gl, module.sources)]), world = await module.open(gl, own); this.kits.set(name, own); if (ticket !== this.ticket || gl.isContextLost()) { world.destroy(); return false; }
     this.shared = shared; this.flock ??= new Flock(gl, shared.birds); this.drop(this.next); this.next = { name, module, world, plate: null, age: 0, open: 0 }; return true;
   }
   private drop(layer: Layer | null) { if (!layer) return; layer.world.destroy(); layer.plate?.free(); }
@@ -73,7 +74,6 @@ export class Backdrop {
   word() { this.words++; }
   slip() { this.flock?.startle(0.55); }
   restart() { this.words = 0; }
-  get birds() { return this.flock?.count ?? 0; }
 
   /** Paints the worlds on the side. Call it before anything goes to the screen. */
   prepare(view: Omit<View, "look">, f: Front) {

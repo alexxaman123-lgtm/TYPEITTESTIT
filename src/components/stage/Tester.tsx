@@ -208,7 +208,7 @@ export default function Tester({ locale, t, soundNames, languages, durations, le
         shown = now; const wpm = s.speed();
         if (speed.current) speed.current.textContent = s.elapsed > 1.2 ? String(Math.round(wpm)) : "0";
         // The goat turns to chrome and gold with the number on screen, once it has settled.
-        if (s.elapsed > 2) night.setRank(wpm);
+        if (s.elapsed > 2) { night.setRank(wpm); window.dispatchEvent(new CustomEvent("goat:pace", { detail: wpm })); }
         if (right.current) right.current.textContent = `${Math.round(accuracy(s.correctKeys, s.wrongKeys))}%`;
         if (conf.current.ghost && best.current) night.setGhost(((best.current.wpm - wpm) / 60) * s.elapsed);
       }
